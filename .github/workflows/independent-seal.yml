@@ -1,0 +1,134 @@
+name: Independent Lean seal
+
+on:
+  workflow_dispatch:
+    inputs:
+      jobs_per_runner:
+        description: Lean processes per 16 GB runner
+        required: true
+        type: choice
+        default: "2"
+        options: ["1", "2", "3", "4"]
+      max_object_bytes:
+        description: Maximum expanded input object bytes
+        default: "6442450944"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  MAX_OBJECT_BYTES: ${{ inputs.max_object_bytes }}
+  LEAN_JOBS: ${{ inputs.jobs_per_runner }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - name: Free disk on the GitHub-hosted Ubuntu runner
+        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+        run: |
+          test "${GITHUB_ACTIONS:-}" = true
+          . /etc/os-release
+          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
+          echo 'Disk before cleanup'
+          df -h / "$RUNNER_TEMP"
+          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
+            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
+              sudo rm -rf --one-file-system -- "$path"
+            fi
+          done
+          echo 'Disk after cleanup'
+          df -h / "$RUNNER_TEMP"
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
+      - name: Validate source manifest and runner
+        id: plan
+        run: |
+          test "$(nproc)" -ge 4
+          awk '/^MemTotal:/ { exit !($2 >= 14336000) }' /proc/meminfo
+          python3 -B check_tree.py
+          plan="$(python3 -B replay.py plan)"
+          echo "$plan"
+          echo "shards=$(jq -c '.shards' <<< "$plan")" >> "$GITHUB_OUTPUT"
+          echo "count=$(jq '.shards | length' <<< "$plan")" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/proof
+        with:
+          stage: base
+
+  shards:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        k: ${{ fromJSON(needs.base.outputs.shards) }}
+    steps:
+      - name: Free disk on the GitHub-hosted Ubuntu runner
+        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+        run: |
+          test "${GITHUB_ACTIONS:-}" = true
+          . /etc/os-release
+          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
+          echo 'Disk before cleanup'
+          df -h / "$RUNNER_TEMP"
+          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
+            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
+              sudo rm -rf --one-file-system -- "$path"
+            fi
+          done
+          echo 'Disk after cleanup'
+          df -h / "$RUNNER_TEMP"
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
+      - uses: ./.github/actions/proof
+        with:
+          stage: leaves
+          shard: ${{ matrix.k }}/${{ needs.base.outputs.count }}
+
+  seal:
+    needs: [base, shards]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Free disk on the GitHub-hosted Ubuntu runner
+        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+        run: |
+          test "${GITHUB_ACTIONS:-}" = true
+          . /etc/os-release
+          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
+          echo 'Disk before cleanup'
+          df -h / "$RUNNER_TEMP"
+          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
+            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
+              sudo rm -rf --one-file-system -- "$path"
+            fi
+          done
+          echo 'Disk after cleanup'
+          df -h / "$RUNNER_TEMP"
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
+      - uses: ./.github/actions/proof
+        with:
+          stage: final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-receipts
+          path: |
+            ../cloud-work/join/audit-receipt.json
+            ../cloud-work/join/seal.json
+            ../cloud-work/join/logs/final-*.log
+          if-no-files-found: warn
+          retention-days: 7
