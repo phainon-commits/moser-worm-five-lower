@@ -1,0 +1,18 @@
+import Cloud.JointBox.B10bbac81cb25498ecced
+import Cloud.JointBox.B61f1afc52fb569e0bde4
+import Cloud.JointBox.B6a5a68c422d3903564b3
+import Cloud.Late.Archive14FourB721935f1afb29b80
+import Cloud.Next113.Four5b5371a62977a38171
+import Cloud.Next113.Four7c30148ecb80b0dee4
+import Cloud.Next113.Four8046400f962f95ac5c
+import Cloud.Next113.Four8e1ba7ce81c802f9d3
+import Cloud.Next113.Fourb5920efdcb7eb338da
+import Cloud.Next113.Fourc61fec27deedb884e5
+import Cloud.Next113.Fourd252487058652283a6
+import Cloud.Next113.Fourda15b7d07a144f544d
+import Cloud.Next113.Fourda42835d688e0cb9a5
+namespace FifthStrict.CloudNext113.BindHole630
+theorem reaches : FifthStrict.CloudLate.Reaches FifthStrict.CloudLate.Part0113.hole630 :=
+  FifthStrict.CloudLate.Four14B721935f1afb29b80.reaches FifthStrict.CloudNext113.Four5b5371a62977a38171.reaches FifthStrict.CloudNext113.Fourc61fec27deedb884e5.reaches FifthStrict.CloudNext113.Four7c30148ecb80b0dee4.reaches FifthStrict.CloudJointBox.B10bbac81cb25498ecced.reaches FifthStrict.CloudNext113.Fourda15b7d07a144f544d.reaches FifthStrict.CloudNext113.Fourb5920efdcb7eb338da.reaches FifthStrict.CloudNext113.Fourd252487058652283a6.reaches FifthStrict.CloudNext113.Four8e1ba7ce81c802f9d3.reaches FifthStrict.CloudNext113.Four8046400f962f95ac5c.reaches FifthStrict.CloudJointBox.B6a5a68c422d3903564b3.reaches FifthStrict.CloudJointBox.B61f1afc52fb569e0bde4.reaches FifthStrict.CloudNext113.Fourda42835d688e0cb9a5.reaches
+#print axioms reaches
+end FifthStrict.CloudNext113.BindHole630

@@ -1,0 +1,274 @@
+import CropRoute
+open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
+namespace FifthStrict.CloudRoute.Crop.P768L30187S15O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14958332363542032,-14278408165199213),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30187 15 0,.corner [1,72057594037927936,9,0,9,6,2,7,1,11,12,4,2,0,4,1,1,9,1,0,2,2,5,1,1,12,1,0,0] [0]],[0,1,-9,-61318850798455]⟩
+def localLedger : Ledger := fun key => if key = (768,30187,15,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14958332363542032,-14278408165199213),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,-61318850798455)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30187S15O0
+namespace FifthStrict.CloudRoute.Crop.P768L30187S20O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14958332363542032,-14278408165199213),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30187 20 0,.corner [1,72057594037927936,8,0,6,2,7,1,11,12,4,1,1,0] [0]],[0,1,-9,-97180474199251]⟩
+def localLedger : Ledger := fun key => if key = (768,30187,20,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14958332363542032,-14278408165199213),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,-97180474199251)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30187S20O0
+namespace FifthStrict.CloudRoute.Crop.P768L30187S21O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14958332363542032,-14278408165199213),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-1359848396685640,0),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30187 21 0,.corner [1,72057594037927936,8,0,6,2,7,1,11,12,4,1,1,0] [0]],[0,1,-9,-131837294627733]⟩
+def localLedger : Ledger := fun key => if key = (768,30187,21,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14958332363542032,-14278408165199213),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-1359848396685640,0),(-2152720621883098,-131837294627733)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30187S21O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S2O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 2 0,.corner [1,72057594037927936,7,9,6,2,7,1,12,0,2,1,4,1,1,2,1,0,0] [0]],[0,1,-9,-648797929806218]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,2,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-2152720621883098,-648797929806218)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S2O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S3O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 3 0,.corner [1,72057594037927936,6,0,6,2,7,1,12,0] [0]],[0,1,-9,-618726134086370]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,3,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,-618726134086370)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S3O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S9O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 9 0,.corner [1,72057594037927936,7,0,6,2,7,10,1,12,0] [0]],[0,1,-9,-586875236369725]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,9,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,-586875236369725)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S9O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S14O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(10611356628042660,14148475504056880),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-4305441243766195,-2152720621883098)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 14 0,.corner [1,72057594037927936,8,0,9,6,2,7,1,11,4,0] [0]],[0,1,-9,-2452651710154687]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,14,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(10611356628042660,14148475504056880),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-4305441243766195,-2452651710154687)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S14O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S16O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 16 0,.corner [1,72057594037927936,8,9,6,2,7,1,11,12,0,0] [0]],[0,1,-9,-364585485098061]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,16,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-2152720621883098,-364585485098061)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S16O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S17O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 17 0,.corner [1,72057594037927936,8,0,9,6,2,7,1,11,12,1,6,0] [0]],[0,1,-9,-30693652756395]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,17,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,-30693652756395)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S17O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S22O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 22 0,.corner [1,72057594037927936,8,0,6,2,7,1,11,12,4,2,0,4,1,1,6,1,0,0] [0]],[0,1,-9,-68921647545397]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,22,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,-68921647545397)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S22O0
+namespace FifthStrict.CloudRoute.Crop.P768L30191S23O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-1359848396685640,0),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30191 23 0,.corner [1,72057594037927936,8,0,6,2,7,1,11,12,4,1,1,0] [0]],[0,1,-9,-104013695841868]⟩
+def localLedger : Ledger := fun key => if key = (768,30191,23,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-13598483966856393,-12238635570170754),(-10763603109415486,-9687242798473938),(-1359848396685640,0),(-2152720621883098,-104013695841868)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30191S23O0
+namespace FifthStrict.CloudRoute.Crop.P768L30192S3O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30192 3 0,.corner [1,72057594037927936,6,0,6,2,7,1,12,0] [0]],[0,1,-9,-586883162705069]⟩
+def localLedger : Ledger := fun key => if key = (768,30192,3,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(0,3537118876014220),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,-586883162705069)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30192S3O0
+namespace FifthStrict.CloudRoute.Crop.P768L30192S8O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(10611356628042660,14148475504056880),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-4305441243766195,-2152720621883098)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30192 8 0,.corner [1,72057594037927936,8,0,9,6,2,7,1,11,4,0] [0]],[0,1,-9,-2630916433196998]⟩
+def localLedger : Ledger := fun key => if key = (768,30192,8,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(10611356628042660,14148475504056880),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-4305441243766195,-2630916433196998)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30192S8O0
+namespace FifthStrict.CloudRoute.Crop.P768L30192S10O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30192 10 0,.corner [1,72057594037927936,8,9,6,2,7,1,11,12,0,0] [0]],[0,1,-9,-451602235658263]⟩
+def localLedger : Ledger := fun key => if key = (768,30192,10,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-5439393586742557,-4079545190056918),(-2152720621883098,-451602235658263)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30192S10O0
+namespace FifthStrict.CloudRoute.Crop.P768L30192S11O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30192 11 0,.corner [1,72057594037927936,8,0,9,6,2,7,1,11,12,1,6,0] [0]],[0,1,-9,-30701579091739]⟩
+def localLedger : Ledger := fun key => if key = (768,30192,11,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-4079545190056918,-2719696793371279),(-2152720621883098,-30701579091739)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30192S11O0
+namespace FifthStrict.CloudRoute.Crop.P768L30192S16O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def box : Box := [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,0)]
+def packet : CropRoute.Packet := ⟨#[.land 768 30192 16 0,.corner [1,72057594037927936,8,0,6,2,7,1,11,12,4,2,0,4,1,1,6,1,0,0] [0]],[0,1,-9,-68928853304801]⟩
+def localLedger : Ledger := fun key => if key = (768,30192,16,0) then some [(73100456770960552,75458536021636699),(348406209287400683,350174768725407793),(7074237752028440,10611356628042660),(-14278408165199213,-13598483966856393),(-8610882487532389,-7534522176590841),(-12238635570170754,-10878787173485114),(-10763603109415486,-9687242798473938),(-2719696793371279,-1359848396685640),(-2152720621883098,-68928853304801)] else (none)
+theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
+/-- Links must establish exact destination ledger membership and boxes. -/
+theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
+    (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) dest := by
+  rcases CropRoute.packet_sound localLedger packet box topology area p w inside with yes | ⟨k,b,h,mem⟩
+  · exact .inl yes
+  · exact .inr ⟨k,b,links k b h,mem⟩
+end FifthStrict.CloudRoute.Crop.P768L30192S16O0

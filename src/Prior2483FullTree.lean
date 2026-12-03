@@ -1,0 +1,103 @@
+import Prior2483FirstFan
+import Prior2483Leaf001
+import Prior2483Leaf002
+import Prior2483Leaf003
+import Prior2483Leaf004
+import Prior2483Refined000
+import Prior2483Refined001
+import Prior2483Refined002
+import Prior2483Refined003
+import Prior2483Refined004
+import Prior2483Refined005
+import Prior2483Refined006
+import Prior2483Leaf006
+import Prior2483Leaf007
+import Prior2483Leaf008
+import Prior2483Leaf009
+import Prior2483Leaf010
+import Prior2483Leaf011
+import Prior2483Leaf012
+import Prior2483Leaf013
+import Prior2483Leaf014
+import Prior2483Leaf015
+import Prior2483Leaf016
+import Prior2483Leaf017
+import Prior2483Leaf018
+import Prior2483Leaf019
+import Prior2483Leaf020
+import Prior2483Leaf021
+import Prior2483Leaf022
+import Prior2483Leaf023
+import Prior2483Refined007
+import Prior2483Refined008
+import Prior2483Refined009
+import Prior2483Refined010
+import Prior2483Refined011
+import Prior2483Refined012
+import Prior2483Refined013
+import Prior2483Refined014
+import Prior2483Refined015
+import Prior2483Refined016
+import Prior2483Refined017
+import Prior2483Refined018
+import Prior2483Refined019
+import Prior2483Refined020
+import Prior2483Refined021
+import Prior2483Refined022
+import Prior2483Leaf025
+import Prior2483Leaf026
+import Prior2483Leaf027
+import Prior2483Leaf028
+import Prior2483Leaf029
+import Prior2483Leaf030
+import Prior2483Leaf031
+import Prior2483Leaf032
+import Prior2483Leaf033
+import Prior2483Leaf034
+import Prior2483Leaf035
+import Prior2483Leaf036
+import Prior2483Leaf037
+import Prior2483Leaf038
+import Prior2483Leaf039
+import Prior2483Leaf040
+import Prior2483Leaf041
+import Prior2483Leaf042
+import Prior2483Leaf043
+import Prior2483Leaf044
+import Prior2483Leaf045
+import Prior2483Leaf046
+import Prior2483Leaf047
+import Prior2483Leaf048
+import Prior2483Leaf049
+import Prior2483Leaf050
+import Prior2483Leaf051
+import Prior2483Leaf052
+import Prior2483Leaf053
+import Prior2483Leaf054
+import Prior2483Leaf055
+import Prior2483Leaf056
+import Prior2483Leaf057
+import Prior2483Leaf058
+import Prior2483Leaf059
+import Prior2483Leaf060
+import Prior2483Leaf061
+import Prior2483Leaf062
+import Prior2483Leaf063
+import Prior2483Leaf064
+import Prior2483Leaf065
+import Prior2483Leaf066
+import Prior2483Leaf067
+import Prior2483Leaf068
+import Prior2483Leaf069
+open MoserWorm MoserWorm.LowerBound MoserWorm.LowerBound.Certificate FifthStrict FifthStrict.HistoricalFan
+namespace Prior2483FullTree
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def root : PlacementBox := #v[⟨66026219018932111,68384298269608258⟩,⟨341331971535372243,343100530973379353⟩,⟨0,14148475504056880⟩,⟨0,1359848396685639⟩,⟨-7534522176590841,-6458161865649292⟩,⟨-2719696793371279,-1359848396685640⟩,⟨-9687242798473938,-8610882487532389⟩,⟨0,5439393586742556⟩,⟨-8610882487532389,0⟩]
+def tree : BoxTree 9 Leaf := (.split ⟨8,by decide⟩ (.leaf Prior2483FirstFan.fan) (.split ⟨2,by decide⟩ (.split ⟨7,by decide⟩ (.split ⟨8,by decide⟩ (.split ⟨2,by decide⟩ (.leaf Prior2483Leaf001.fan) (.split ⟨7,by decide⟩ (.leaf Prior2483Leaf002.fan) (.leaf Prior2483Leaf003.fan))) (.split ⟨2,by decide⟩ (.leaf Prior2483Leaf004.fan) (.split ⟨7,by decide⟩ (.split ⟨8,by decide⟩ (.split ⟨2,by decide⟩ (.split ⟨3,by decide⟩ (.split ⟨5,by decide⟩ (.leaf Prior2483Refined000.fan) (.split ⟨7,by decide⟩ (.split ⟨4,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Refined001.fan) (.leaf Prior2483Refined002.fan)) (.leaf Prior2483Refined003.fan)) (.leaf Prior2483Refined004.fan))) (.split ⟨5,by decide⟩ (.leaf Prior2483Refined005.fan) (.leaf Prior2483Refined006.fan))) (.split ⟨3,by decide⟩ (.split ⟨5,by decide⟩ (.split ⟨7,by decide⟩ (.split ⟨4,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Leaf006.fan) (.split ⟨8,by decide⟩ (.leaf Prior2483Leaf007.fan) (.leaf Prior2483Leaf008.fan))) (.leaf Prior2483Leaf009.fan)) (.leaf Prior2483Leaf010.fan)) (.split ⟨7,by decide⟩ (.split ⟨4,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Leaf011.fan) (.split ⟨8,by decide⟩ (.split ⟨0,by decide⟩ (.leaf Prior2483Leaf012.fan) (.split ⟨1,by decide⟩ (.split ⟨2,by decide⟩ (.split ⟨5,by decide⟩ (.split ⟨3,by decide⟩ (.leaf Prior2483Leaf013.fan) (.split ⟨7,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Leaf014.fan) (.split ⟨4,by decide⟩ (.split ⟨8,by decide⟩ (.leaf Prior2483Leaf015.fan) (.leaf Prior2483Leaf016.fan)) (.leaf Prior2483Leaf017.fan))) (.leaf Prior2483Leaf018.fan))) (.split ⟨3,by decide⟩ (.leaf Prior2483Leaf019.fan) (.split ⟨7,by decide⟩ (.leaf Prior2483Leaf020.fan) (.leaf Prior2483Leaf021.fan)))) (.leaf Prior2483Leaf022.fan)) (.split ⟨2,by decide⟩ (.split ⟨5,by decide⟩ (.leaf Prior2483Leaf023.fan) (.split ⟨3,by decide⟩ (.split ⟨7,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Refined007.fan) (.split ⟨4,by decide⟩ (.split ⟨8,by decide⟩ (.split ⟨0,by decide⟩ (.leaf Prior2483Refined008.fan) (.split ⟨1,by decide⟩ (.leaf Prior2483Refined009.fan) (.leaf Prior2483Refined010.fan))) (.split ⟨0,by decide⟩ (.leaf Prior2483Refined011.fan) (.split ⟨1,by decide⟩ (.leaf Prior2483Refined012.fan) (.leaf Prior2483Refined013.fan)))) (.leaf Prior2483Refined014.fan))) (.split ⟨6,by decide⟩ (.leaf Prior2483Refined015.fan) (.split ⟨4,by decide⟩ (.split ⟨8,by decide⟩ (.split ⟨0,by decide⟩ (.leaf Prior2483Refined016.fan) (.split ⟨1,by decide⟩ (.leaf Prior2483Refined017.fan) (.leaf Prior2483Refined018.fan))) (.split ⟨0,by decide⟩ (.leaf Prior2483Refined019.fan) (.split ⟨1,by decide⟩ (.leaf Prior2483Refined020.fan) (.leaf Prior2483Refined021.fan)))) (.leaf Prior2483Refined022.fan)))) (.split ⟨7,by decide⟩ (.leaf Prior2483Leaf025.fan) (.leaf Prior2483Leaf026.fan)))) (.leaf Prior2483Leaf027.fan)))) (.leaf Prior2483Leaf028.fan))) (.leaf Prior2483Leaf029.fan)) (.leaf Prior2483Leaf030.fan))) (.split ⟨5,by decide⟩ (.split ⟨7,by decide⟩ (.split ⟨4,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Leaf031.fan) (.split ⟨8,by decide⟩ (.leaf Prior2483Leaf032.fan) (.leaf Prior2483Leaf033.fan))) (.leaf Prior2483Leaf034.fan)) (.leaf Prior2483Leaf035.fan)) (.split ⟨7,by decide⟩ (.split ⟨4,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Leaf036.fan) (.split ⟨8,by decide⟩ (.split ⟨0,by decide⟩ (.leaf Prior2483Leaf037.fan) (.split ⟨1,by decide⟩ (.split ⟨2,by decide⟩ (.split ⟨3,by decide⟩ (.split ⟨5,by decide⟩ (.split ⟨7,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Leaf038.fan) (.split ⟨4,by decide⟩ (.split ⟨8,by decide⟩ (.leaf Prior2483Leaf039.fan) (.leaf Prior2483Leaf040.fan)) (.leaf Prior2483Leaf041.fan))) (.leaf Prior2483Leaf042.fan)) (.split ⟨7,by decide⟩ (.leaf Prior2483Leaf043.fan) (.leaf Prior2483Leaf044.fan))) (.split ⟨5,by decide⟩ (.split ⟨7,by decide⟩ (.split ⟨6,by decide⟩ (.leaf Prior2483Leaf045.fan) (.split ⟨4,by decide⟩ (.split ⟨8,by decide⟩ (.leaf Prior2483Leaf046.fan) (.leaf Prior2483Leaf047.fan)) (.leaf Prior2483Leaf048.fan))) (.leaf Prior2483Leaf049.fan)) (.split ⟨7,by decide⟩ (.leaf Prior2483Leaf050.fan) (.leaf Prior2483Leaf051.fan)))) (.leaf Prior2483Leaf052.fan)) (.split ⟨2,by decide⟩ (.split ⟨3,by decide⟩ (.split ⟨5,by decide⟩ (.leaf Prior2483Leaf053.fan) (.split ⟨7,by decide⟩ (.leaf Prior2483Leaf054.fan) (.leaf Prior2483Leaf055.fan))) (.split ⟨5,by decide⟩ (.leaf Prior2483Leaf056.fan) (.split ⟨7,by decide⟩ (.leaf Prior2483Leaf057.fan) (.leaf Prior2483Leaf058.fan)))) (.leaf Prior2483Leaf059.fan)))) (.leaf Prior2483Leaf060.fan))) (.leaf Prior2483Leaf061.fan)) (.leaf Prior2483Leaf062.fan))))) (.leaf Prior2483Leaf063.fan)) (.leaf Prior2483Leaf064.fan)))) (.split ⟨8,by decide⟩ (.leaf Prior2483Leaf065.fan) (.leaf Prior2483Leaf066.fan))) (.split ⟨7,by decide⟩ (.split ⟨8,by decide⟩ (.leaf Prior2483Leaf067.fan) (.leaf Prior2483Leaf068.fan)) (.leaf Prior2483Leaf069.fan))))
+theorem checked : BoxTree.check aboveScreen root tree = true := by
+  simp only [tree,BoxTree.check,Bool.and_eq_true]
+  exact ⟨Prior2483FirstFan.accepted,⟨⟨⟨⟨Prior2483Leaf001.accepted,⟨Prior2483Leaf002.accepted,Prior2483Leaf003.accepted⟩⟩,⟨Prior2483Leaf004.accepted,⟨⟨⟨⟨⟨Prior2483Refined000.accepted,⟨⟨⟨Prior2483Refined001.accepted,Prior2483Refined002.accepted⟩,Prior2483Refined003.accepted⟩,Prior2483Refined004.accepted⟩⟩,⟨Prior2483Refined005.accepted,Prior2483Refined006.accepted⟩⟩,⟨⟨⟨⟨⟨Prior2483Leaf006.accepted,⟨Prior2483Leaf007.accepted,Prior2483Leaf008.accepted⟩⟩,Prior2483Leaf009.accepted⟩,Prior2483Leaf010.accepted⟩,⟨⟨⟨Prior2483Leaf011.accepted,⟨⟨Prior2483Leaf012.accepted,⟨⟨⟨⟨Prior2483Leaf013.accepted,⟨⟨Prior2483Leaf014.accepted,⟨⟨Prior2483Leaf015.accepted,Prior2483Leaf016.accepted⟩,Prior2483Leaf017.accepted⟩⟩,Prior2483Leaf018.accepted⟩⟩,⟨Prior2483Leaf019.accepted,⟨Prior2483Leaf020.accepted,Prior2483Leaf021.accepted⟩⟩⟩,Prior2483Leaf022.accepted⟩,⟨⟨Prior2483Leaf023.accepted,⟨⟨⟨Prior2483Refined007.accepted,⟨⟨⟨Prior2483Refined008.accepted,⟨Prior2483Refined009.accepted,Prior2483Refined010.accepted⟩⟩,⟨Prior2483Refined011.accepted,⟨Prior2483Refined012.accepted,Prior2483Refined013.accepted⟩⟩⟩,Prior2483Refined014.accepted⟩⟩,⟨Prior2483Refined015.accepted,⟨⟨⟨Prior2483Refined016.accepted,⟨Prior2483Refined017.accepted,Prior2483Refined018.accepted⟩⟩,⟨Prior2483Refined019.accepted,⟨Prior2483Refined020.accepted,Prior2483Refined021.accepted⟩⟩⟩,Prior2483Refined022.accepted⟩⟩⟩,⟨Prior2483Leaf025.accepted,Prior2483Leaf026.accepted⟩⟩⟩,Prior2483Leaf027.accepted⟩⟩⟩,Prior2483Leaf028.accepted⟩⟩,Prior2483Leaf029.accepted⟩,Prior2483Leaf030.accepted⟩⟩,⟨⟨⟨⟨Prior2483Leaf031.accepted,⟨Prior2483Leaf032.accepted,Prior2483Leaf033.accepted⟩⟩,Prior2483Leaf034.accepted⟩,Prior2483Leaf035.accepted⟩,⟨⟨⟨Prior2483Leaf036.accepted,⟨⟨Prior2483Leaf037.accepted,⟨⟨⟨⟨⟨⟨Prior2483Leaf038.accepted,⟨⟨Prior2483Leaf039.accepted,Prior2483Leaf040.accepted⟩,Prior2483Leaf041.accepted⟩⟩,Prior2483Leaf042.accepted⟩,⟨Prior2483Leaf043.accepted,Prior2483Leaf044.accepted⟩⟩,⟨⟨⟨Prior2483Leaf045.accepted,⟨⟨Prior2483Leaf046.accepted,Prior2483Leaf047.accepted⟩,Prior2483Leaf048.accepted⟩⟩,Prior2483Leaf049.accepted⟩,⟨Prior2483Leaf050.accepted,Prior2483Leaf051.accepted⟩⟩⟩,Prior2483Leaf052.accepted⟩,⟨⟨⟨Prior2483Leaf053.accepted,⟨Prior2483Leaf054.accepted,Prior2483Leaf055.accepted⟩⟩,⟨Prior2483Leaf056.accepted,⟨Prior2483Leaf057.accepted,Prior2483Leaf058.accepted⟩⟩⟩,Prior2483Leaf059.accepted⟩⟩⟩,Prior2483Leaf060.accepted⟩⟩,Prior2483Leaf061.accepted⟩,Prior2483Leaf062.accepted⟩⟩⟩⟩,Prior2483Leaf063.accepted⟩,Prior2483Leaf064.accepted⟩⟩⟩,⟨Prior2483Leaf065.accepted,Prior2483Leaf066.accepted⟩⟩,⟨⟨Prior2483Leaf067.accepted,Prior2483Leaf068.accepted⟩,Prior2483Leaf069.accepted⟩⟩⟩
+theorem strict_five (p : Placement) (w : ℂ ≃ᵢ ℂ) (h : root.Mem (placementCoordinates p)) : U4 < normArea5 p w := at_tree root tree checked p w h
+#print axioms strict_five
+end Prior2483FullTree

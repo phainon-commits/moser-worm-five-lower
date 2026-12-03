@@ -1,0 +1,86 @@
+import Cloud.Late.Part0000Holes
+import Cloud.Late.Part0000B000
+import Cloud.Late.Part0000B001
+import Cloud.Late.Part0000B002
+import Cloud.Late.Part0000B003
+import Cloud.Late.Part0000B004
+import Cloud.Late.Part0000B005
+import Cloud.Late.Part0000B006
+import Cloud.Late.Part0000B007
+import Cloud.Late.Part0000B008
+import Cloud.Late.Part0000B009
+import Cloud.Late.Part0000B010
+import Cloud.Late.Part0000B011
+import Cloud.Late.Part0000B012
+import Cloud.Late.Part0000B013
+import Cloud.Late.Part0000B014
+import Cloud.Late.Part0000B015
+import Cloud.Late.Part0000B016
+import Cloud.Late.Part0000B017
+import Cloud.Late.Part0000B018
+import Cloud.Late.Part0000B019
+import Cloud.Late.Part0000B020
+import Cloud.Late.Part0000B021
+import Cloud.Late.Part0000B022
+import Cloud.Late.Part0000B023
+import Cloud.Late.Part0000B024
+import Cloud.Late.Part0000B025
+import Cloud.Late.Part0000B026
+import Cloud.Late.Part0000B027
+import Cloud.Late.Part0000B028
+import Cloud.Late.Part0000B029
+import Cloud.Late.Part0000B030
+import Cloud.Late.Part0000B031
+import Cloud.Late.Part0000B032
+import Cloud.Late.Part0000B033
+import Cloud.Late.Part0000B034
+import Cloud.Late.Part0000B035
+import Cloud.Late.Part0000B036
+import Cloud.Late.Part0000B037
+import Cloud.Late.Part0000B038
+import Cloud.Late.Part0000B039
+import Cloud.Late.Part0000B040
+import Cloud.Late.Part0000B041
+import Cloud.Late.Part0000B042
+import Cloud.Late.Part0000B043
+import Cloud.Late.Part0000B044
+import Cloud.Late.Part0000B045
+import Cloud.Late.Part0000B046
+import Cloud.Late.Part0000B047
+import Cloud.Late.Part0000B048
+import Cloud.Late.Part0000B049
+import Cloud.Late.Part0000B050
+import Cloud.Late.Part0000B051
+import Cloud.Late.Part0000B052
+import Cloud.Late.Part0000B053
+import Cloud.Late.Part0000B054
+import Cloud.Late.Part0000B055
+import Cloud.Late.Part0000B056
+import Cloud.Late.Part0000B057
+import Cloud.Late.Part0000B058
+import Cloud.Late.Part0000B059
+import Cloud.Late.Part0000B060
+import Cloud.Late.Part0000B061
+import Cloud.Late.Part0000B062
+import Cloud.Late.Part0000B063
+import Cloud.Late.Part0000B064
+import Cloud.Late.Part0000B065
+import Cloud.Late.Part0000B066
+import Cloud.Late.Part0000B067
+import Cloud.Late.Part0000B068
+import Cloud.Late.Part0000B069
+import Cloud.Late.Part0000B070
+import Cloud.Late.Part0000B071
+open MoserWorm WormCoverage WormCoverage.GlobalData WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
+open FifthStrict.TerminalCutArea.Registry
+namespace FifthStrict.CloudLate
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+namespace Part0000
+def rows : List (WormCoverage.Historical.Later.SourceId × Box) := batch000 ++ batch001 ++ batch002 ++ batch003 ++ batch004 ++ batch005 ++ batch006 ++ batch007 ++ batch008 ++ batch009 ++ batch010 ++ batch011 ++ batch012 ++ batch013 ++ batch014 ++ batch015 ++ batch016 ++ batch017 ++ batch018 ++ batch019 ++ batch020 ++ batch021 ++ batch022 ++ batch023 ++ batch024 ++ batch025 ++ batch026 ++ batch027 ++ batch028 ++ batch029 ++ batch030 ++ batch031 ++ batch032 ++ batch033 ++ batch034 ++ batch035 ++ batch036 ++ batch037 ++ batch038 ++ batch039 ++ batch040 ++ batch041 ++ batch042 ++ batch043 ++ batch044 ++ batch045 ++ batch046 ++ batch047 ++ batch048 ++ batch049 ++ batch050 ++ batch051 ++ batch052 ++ batch053 ++ batch054 ++ batch055 ++ batch056 ++ batch057 ++ batch058 ++ batch059 ++ batch060 ++ batch061 ++ batch062 ++ batch063 ++ batch064 ++ batch065 ++ batch066 ++ batch067 ++ batch068 ++ batch069 ++ batch070 ++ batch071
+theorem exactRows : decode 0 = rows := by native_decide
+theorem route (stop : Holes) : Good (decode 0) := by
+  rw [exactRows]
+  exact goodAppend (batchGood000) (goodAppend (batchGood001) (goodAppend (batchGood002) (goodAppend (batchGood003) (goodAppend (batchGood004) (goodAppend (batchGood005) (goodAppend (batchGood006) (goodAppend (batchGood007) (goodAppend (batchGood008) (goodAppend (batchGood009) (goodAppend (batchGood010) (goodAppend (batchGood011) (goodAppend (batchGood012) (goodAppend (batchGood013) (goodAppend (batchGood014) (goodAppend (batchGood015) (goodAppend (batchGood016) (goodAppend (batchGood017) (goodAppend (batchGood018) (goodAppend (batchGood019) (goodAppend (batchGood020) (goodAppend (batchGood021) (goodAppend (batchGood022) (goodAppend (batchGood023) (goodAppend (batchGood024) (goodAppend (batchGood025) (goodAppend (batchGood026) (goodAppend (batchGood027) (goodAppend (batchGood028) (goodAppend (batchGood029) (goodAppend (batchGood030) (goodAppend (batchGood031) (goodAppend (batchGood032) (goodAppend (batchGood033) (goodAppend (batchGood034) (goodAppend (batchGood035) (goodAppend (batchGood036) (goodAppend (batchGood037) (goodAppend (batchGood038) (goodAppend (batchGood039) (goodAppend (batchGood040) (goodAppend (batchGood041) (goodAppend (batchGood042) (goodAppend (batchGood043) (goodAppend (batchGood044) (goodAppend (batchGood045) (goodAppend (batchGood046) (goodAppend (batchGood047) (goodAppend (batchGood048) (goodAppend (batchGood049) (goodAppend (batchGood050) (goodAppend (batchGood051) (goodAppend (batchGood052) (goodAppend (batchGood053) (goodAppend (batchGood054) (goodAppend (batchGood055) (goodAppend (batchGood056) (goodAppend (batchGood057) (goodAppend (batchGood058) (goodAppend (batchGood059) (goodAppend (batchGood060) (goodAppend (batchGood061) (goodAppend (batchGood062) (goodAppend (batchGood063) (goodAppend (batchGood064) (goodAppend (batchGood065) (goodAppend (batchGood066) (goodAppend (batchGood067) (goodAppend (batchGood068) (goodAppend (batchGood069) (goodAppend (batchGood070) (batchGood071)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+end Part0000
+end FifthStrict.CloudLate

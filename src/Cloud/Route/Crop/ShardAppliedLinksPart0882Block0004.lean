@@ -1,0 +1,62 @@
+import Cloud.Route.Crop.AppliedLinksPart0882Block0004
+open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
+open FifthStrict.CloudRoute.Crop
+namespace FifthStrict.CloudRoute.Crop.ShardAppliedLinksPart0882Block0004
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def rows : List CropIntegerSnapshot.Entry := [((882,3974,4,0),P882L3974S4O0.box),((882,3974,5,0),P882L3974S5O0.box),((882,3974,6,0),P882L3974S6O0.box),((882,3974,7,0),P882L3974S7O0.box),((882,3976,0,0),P882L3976S0O0.box),((882,3976,1,0),P882L3976S1O0.box),((882,3976,2,0),P882L3976S2O0.box),((882,3976,6,0),P882L3976S6O0.box),((882,3976,8,0),P882L3976S8O0.box)]
+def source : Ledger := CropIntegerSnapshot.ledger rows
+theorem sourceP882L3974S4O0 : source (882,3974,4,0) = some P882L3974S4O0.box := by decide +kernel
+theorem sourceP882L3974S5O0 : source (882,3974,5,0) = some P882L3974S5O0.box := by decide +kernel
+theorem sourceP882L3974S6O0 : source (882,3974,6,0) = some P882L3974S6O0.box := by decide +kernel
+theorem sourceP882L3974S7O0 : source (882,3974,7,0) = some P882L3974S7O0.box := by decide +kernel
+theorem sourceP882L3976S0O0 : source (882,3976,0,0) = some P882L3976S0O0.box := by decide +kernel
+theorem sourceP882L3976S1O0 : source (882,3976,1,0) = some P882L3976S1O0.box := by decide +kernel
+theorem sourceP882L3976S2O0 : source (882,3976,2,0) = some P882L3976S2O0.box := by decide +kernel
+theorem sourceP882L3976S6O0 : source (882,3976,6,0) = some P882L3976S6O0.box := by decide +kernel
+theorem sourceP882L3976S8O0 : source (882,3976,8,0) = some P882L3976S8O0.box := by decide +kernel
+theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (882,3974,4,0) ∨ k = (882,3974,5,0) ∨ k = (882,3974,6,0) ∨ k = (882,3974,7,0) ∨ k = (882,3976,0,0) ∨ k = (882,3976,1,0) ∨ k = (882,3976,2,0) ∨ k = (882,3976,6,0) ∨ k = (882,3976,8,0) := by
+  simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
+  aesop
+
+theorem carries (p : Placement) (w : ℂ ≃ᵢ ℂ) (hit : member (nativeCoord p) source) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0882.ledger := by
+  obtain ⟨k,b,found,inside⟩ := hit
+  rcases source_cases k b found with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8
+  · subst k
+    have same : P882L3974S4O0.box = b := Option.some.inj (sourceP882L3974S4O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3974S4O0 p w inside
+  · subst k
+    have same : P882L3974S5O0.box = b := Option.some.inj (sourceP882L3974S5O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3974S5O0 p w inside
+  · subst k
+    have same : P882L3974S6O0.box = b := Option.some.inj (sourceP882L3974S6O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3974S6O0 p w inside
+  · subst k
+    have same : P882L3974S7O0.box = b := Option.some.inj (sourceP882L3974S7O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3974S7O0 p w inside
+  · subst k
+    have same : P882L3976S0O0.box = b := Option.some.inj (sourceP882L3976S0O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3976S0O0 p w inside
+  · subst k
+    have same : P882L3976S1O0.box = b := Option.some.inj (sourceP882L3976S1O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3976S1O0 p w inside
+  · subst k
+    have same : P882L3976S2O0.box = b := Option.some.inj (sourceP882L3976S2O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3976S2O0 p w inside
+  · subst k
+    have same : P882L3976S6O0.box = b := Option.some.inj (sourceP882L3976S6O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3976S6O0 p w inside
+  · subst k
+    have same : P882L3976S8O0.box = b := Option.some.inj (sourceP882L3976S8O0.symm.trans found)
+    subst b
+    exact AppliedLinksPart0882Block0004.rowP882L3976S8O0 p w inside
+end FifthStrict.CloudRoute.Crop.ShardAppliedLinksPart0882Block0004

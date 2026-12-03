@@ -1,0 +1,52 @@
+import Cloud.Route.Crop.LinksPart0270Block0033
+open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
+namespace FifthStrict.CloudRoute.Crop.AppliedLinksPart0270Block0033
+theorem rowP270L8533S4O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8533S4O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8533S4O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8533S4O0 p w inside
+theorem rowP270L8545S0O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8545S0O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8545S0O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8545S0O0 p w inside
+theorem rowP270L8552S0O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8552S0O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8552S0O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8552S0O0 p w inside
+theorem rowP270L8552S1O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8552S1O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8552S1O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8552S1O0 p w inside
+theorem rowP270L8552S2O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8552S2O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8552S2O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8552S2O0 p w inside
+theorem rowP270L8552S5O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8552S5O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8552S5O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8552S5O0 p w inside
+theorem rowP270L8552S7O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8552S7O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8552S7O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8552S7O0 p w inside
+theorem rowP270L8554S0O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8554S0O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8554S0O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8554S0O0 p w inside
+theorem rowP270L8554S1O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8554S1O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8554S1O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8554S1O0 p w inside
+theorem rowP270L8554S5O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8554S5O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8554S5O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8554S5O0 p w inside
+theorem rowP270L8554S17O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8554S17O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8554S17O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8554S17O0 p w inside
+theorem rowP270L8555S0O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8555S0O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8555S0O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8555S0O0 p w inside
+theorem rowP270L8555S1O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8555S1O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8555S1O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8555S1O0 p w inside
+theorem rowP270L8555S5O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8555S5O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8555S5O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8555S5O0 p w inside
+theorem rowP270L8555S6O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8555S6O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8555S6O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8555S6O0 p w inside
+theorem rowP270L8555S15O0 (p : Placement) (w : ℂ ≃ᵢ ℂ) (inside : Endpoint.NativeInside p FifthStrict.CloudRoute.Crop.P270L8555S15O0.box) :
+    U4 < normArea5 p w ∨ member (nativeCoord p) Target0270.ledger :=
+  FifthStrict.CloudRoute.Crop.P270L8555S15O0.route Target0270.ledger FifthStrict.CloudRoute.Crop.LinksPart0270Block0033.linksP270L8555S15O0 p w inside
+end FifthStrict.CloudRoute.Crop.AppliedLinksPart0270Block0033

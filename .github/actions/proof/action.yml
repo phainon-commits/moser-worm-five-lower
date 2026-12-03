@@ -1,0 +1,10 @@
+name: Lean replay and volume transfer
+description: Runs the proof stage with the runner Artifact credentials available only to this action and its children.
+inputs:
+  stage:
+    required: true
+  shard:
+    required: false
+runs:
+  using: node24
+  main: main.cjs

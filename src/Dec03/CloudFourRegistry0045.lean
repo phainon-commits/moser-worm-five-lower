@@ -1,0 +1,59 @@
+import Dec03.CloudFourRegistrySupport
+import Dec03.CloudFourWeightedFloor0555
+import Dec03.CloudFourWeightedFloor0556
+import Dec03.CloudFourWeightedFloor0557
+import Dec03.CloudFourWeightedFloor0558
+import Dec03.CloudFourWeightedFloor0559
+import Dec03.CloudFourWeightedFloor0560
+import Dec03.CloudFourWeightedFloor0561
+import Dec03.CloudFourWeightedFloor0562
+import Dec03.CloudFourWeightedFloor0563
+import Dec03.CloudFourWeightedFloor0564
+import Dec03.CloudFourWeightedFloor0565
+import Dec03.CloudFourWeightedFloor0566
+import Dec03.CloudFourWeightedFloor0567
+import Dec03.CloudFourWeightedFloor0568
+import Dec03.CloudFourWeightedFloor0569
+import Dec03.CloudFourWeightedFloor0570
+import Dec03.CloudFourWeightedFloor0571
+import Dec03.CloudFourWeightedFloor0572
+import Dec03.CloudFourWeightedFloor0573
+import Dec03.CloudFourWeightedFloor0574
+import Dec03.CloudFourWeightedFloor0575
+import Dec03.CloudFourWeightedFloor0576
+import Dec03.CloudFourWeightedFloor0577
+import Dec03.CloudFourWeightedFloor0578
+import Dec03.CloudFourWeightedFloor0579
+import Dec03.CloudFourWeightedFloor0580
+import Dec03.CloudFourWeightedFloor0581
+import Dec03.CloudFourWeightedFloor0582
+import Dec03.CloudFourWeightedFloor0583
+import Dec03.CloudFourWeightedFloor0584
+import Dec03.CloudFourWeightedFloor0585
+import Dec03.CloudFourWeightedFloor0586
+import Dec03.CloudFourWeightedFloor0587
+import Dec03.CloudFourWeightedFloor0588
+import Dec03.CloudFourWeightedFloor0589
+import Dec03.CloudFourWeightedFloor0590
+import Dec03.CloudFourWeightedFloor0591
+import Dec03.CloudFourWeightedFloor0592
+import Dec03.CloudFourWeightedFloor0593
+import Dec03.CloudFourWeightedFloor0594
+import Dec03.CloudFourWeightedFloor0595
+import Dec03.CloudFourWeightedFloor0596
+import Dec03.CloudFourWeightedFloor0597
+import Dec03.CloudFourWeightedFloor0598
+import Dec03.CloudFourWeightedFloor0599
+import Dec03.CloudFourWeightedFloor0600
+import Dec03.CloudFourWeightedFloor0601
+import Dec03.CloudFourWeightedFloor0602
+open MoserWorm WormCoverage WormCoverage.TerminalCuts
+open MoserWorm.LowerBound.Certificate.Chord
+open FifthStrict.TerminalFourNative
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+namespace FifthStrict.CloudFourRegistry0045
+def cuts : List Cut := CloudFourWeightedFloor0555.cuts ++ CloudFourWeightedFloor0556.cuts ++ CloudFourWeightedFloor0557.cuts ++ CloudFourWeightedFloor0558.cuts ++ CloudFourWeightedFloor0559.cuts ++ CloudFourWeightedFloor0560.cuts ++ CloudFourWeightedFloor0561.cuts ++ CloudFourWeightedFloor0562.cuts ++ CloudFourWeightedFloor0563.cuts ++ CloudFourWeightedFloor0564.cuts ++ CloudFourWeightedFloor0565.cuts ++ CloudFourWeightedFloor0566.cuts ++ CloudFourWeightedFloor0567.cuts ++ CloudFourWeightedFloor0568.cuts ++ CloudFourWeightedFloor0569.cuts ++ CloudFourWeightedFloor0570.cuts ++ CloudFourWeightedFloor0571.cuts ++ CloudFourWeightedFloor0572.cuts ++ CloudFourWeightedFloor0573.cuts ++ CloudFourWeightedFloor0574.cuts ++ CloudFourWeightedFloor0575.cuts ++ CloudFourWeightedFloor0576.cuts ++ CloudFourWeightedFloor0577.cuts ++ CloudFourWeightedFloor0578.cuts ++ CloudFourWeightedFloor0579.cuts ++ CloudFourWeightedFloor0580.cuts ++ CloudFourWeightedFloor0581.cuts ++ CloudFourWeightedFloor0582.cuts ++ CloudFourWeightedFloor0583.cuts ++ CloudFourWeightedFloor0584.cuts ++ CloudFourWeightedFloor0585.cuts ++ CloudFourWeightedFloor0586.cuts ++ CloudFourWeightedFloor0587.cuts ++ CloudFourWeightedFloor0588.cuts ++ CloudFourWeightedFloor0589.cuts ++ CloudFourWeightedFloor0590.cuts ++ CloudFourWeightedFloor0591.cuts ++ CloudFourWeightedFloor0592.cuts ++ CloudFourWeightedFloor0593.cuts ++ CloudFourWeightedFloor0594.cuts ++ CloudFourWeightedFloor0595.cuts ++ CloudFourWeightedFloor0596.cuts ++ CloudFourWeightedFloor0597.cuts ++ CloudFourWeightedFloor0598.cuts ++ CloudFourWeightedFloor0599.cuts ++ CloudFourWeightedFloor0600.cuts ++ CloudFourWeightedFloor0601.cuts ++ CloudFourWeightedFloor0602.cuts
+theorem covers : ∀ c ∈ cuts, StrictCut c := CloudFourRegistrySupport.append CloudFourWeightedFloor0555.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0556.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0557.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0558.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0559.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0560.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0561.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0562.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0563.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0564.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0565.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0566.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0567.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0568.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0569.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0570.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0571.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0572.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0573.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0574.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0575.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0576.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0577.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0578.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0579.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0580.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0581.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0582.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0583.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0584.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0585.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0586.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0587.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0588.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0589.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0590.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0591.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0592.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0593.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0594.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0595.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0596.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0597.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0598.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0599.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0600.covers (CloudFourRegistrySupport.append CloudFourWeightedFloor0601.covers (CloudFourWeightedFloor0602.covers)))))))))))))))))))))))))))))))))))))))))))))))
+#print axioms covers
+end FifthStrict.CloudFourRegistry0045

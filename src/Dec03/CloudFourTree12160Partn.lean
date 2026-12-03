@@ -1,0 +1,22 @@
+import Dec03.CloudFourSplit
+open MoserWorm WormCoverage WormCoverage.TerminalCuts
+open MoserWorm.LowerBound.Certificate.Chord
+open FifthStrict.TerminalFourNative
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+namespace FifthStrict.CloudFourTree12160
+def cn0 : Cut := ⟨12160,[(56593902016227524,58951981266903670),(360786125353450453,367860363105478894),(0,7074237752028440),(-21757574346970227,-19037877553598949),(-12750193507092259,-10763603109415486),(-21757574346970227,-19037877553598949),(-12916323731298583,-10045671682737398),(-2719696793371279,0),(-4305441243766195,-2152720621883098)]⟩
+def fn0 : AnnotatedLeaf := [⟨⟨72057594037927936,[2, 10, 1, 4, 5, 6]⟩,(.cut 1 4 true (.side 1 true) .terminal .terminal)⟩]
+def tn0 : CornerProof.Search := .done
+theorem checkn0 : CornerKernel.rawCheck fn0 tn0 cn0.box = true := by decide +kernel
+theorem arean0 : StrictCut cn0 := physical cn0 fn0 tn0 checkn0
+def cn1 : Cut := ⟨12160,[(56593902016227524,58951981266903670),(360786125353450453,367860363105478894),(0,7074237752028440),(-21757574346970227,-19037877553598949),(-12750193507092259,-10763603109415486),(-19037877553598949,-16318180760227671),(-12916323731298583,-10045671682737398),(-2719696793371279,0),(-4305441243766195,-2152720621883098)]⟩
+def fn1 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 2, 10, 1, 4]⟩,.terminal⟩]
+def tn1 : CornerProof.Search := (.branch (2,3) .done .done)
+theorem checkn1 : CornerKernel.rawCheck fn1 tn1 cn1.box = true := by decide +kernel
+theorem arean1 : StrictCut cn1 := physical cn1 fn1 tn1 checkn1
+def cn : Cut := ⟨12160,[(56593902016227524,58951981266903670),(360786125353450453,367860363105478894),(0,7074237752028440),(-21757574346970227,-19037877553598949),(-12750193507092259,-10763603109415486),(-21757574346970227,-16318180760227671),(-12916323731298583,-10045671682737398),(-2719696793371279,0),(-4305441243766195,-2152720621883098)]⟩
+theorem splitn : WormCoverage.split cn.box 5 (-19037877553598949) = some (cn0.box,cn1.box) := by decide +kernel
+theorem arean : StrictCut cn :=
+  CloudFourSplit.join cn cn0 cn1 5 (-19037877553598949) splitn arean0 arean1
+end FifthStrict.CloudFourTree12160

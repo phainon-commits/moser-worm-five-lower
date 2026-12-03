@@ -1,0 +1,12 @@
+import HistoricalFanTree
+open MoserWorm MoserWorm.LowerBound MoserWorm.LowerBound.Certificate FifthStrict FifthStrict.HistoricalFan
+namespace Prior2483Leaf027
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+-- Source route 10011001010010111.
+def box : PlacementBox := #v[⟨67205258644270184,68384298269608258⟩,⟨342216251254375798,343100530973379353⟩,⟨6189958033024885,7074237752028440⟩,⟨0,679924198342819⟩,⟨-7534522176590841,-6996342021120067⟩,⟨-2039772595028460,-1359848396685640⟩,⟨-9149062643003164,-8610882487532389⟩,⟨0,679924198342819⟩,⟨-2152720621883098,-1614540466412324⟩]
+def fan : Leaf := [⟨72057594037927936,[7,1,11,4,12,0,9,6,2]⟩]
+theorem accepted : aboveScreen box fan = true := by decide +kernel
+theorem strict_five (p : Placement) (w : ℂ ≃ᵢ ℂ) (h : box.Mem (placementCoordinates p)) : U4 < normArea5 p w := at_leaf box fan accepted p w h
+#print axioms strict_five
+end Prior2483Leaf027

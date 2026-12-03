@@ -1,0 +1,22 @@
+import Dec03.CloudFourSplit
+open MoserWorm WormCoverage WormCoverage.TerminalCuts
+open MoserWorm.LowerBound.Certificate.Chord
+open FifthStrict.TerminalFourNative
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+namespace FifthStrict.CloudFourTree37671
+def cn100 : Cut := ⟨37671,[(61899580330248853,62194340236583371),(84890853024341283,86659412462348393),(5305678314021330,5526748243772218),(16318180760227669,16998104958570488),(-7534522176590841,-6458161865649292),(5439393586742556,6119317785085375),(-10763603109415486,-9687242798473938),(2039772595028458,2719696793371278),(-2152720621883098,-1076360310941549)]⟩
+def fn100 : AnnotatedLeaf := [⟨⟨41274053720957777,[0, 9, 2, 5, 10, 1, 4, 12]⟩,(.cut 0 4 true (.side 9 true) .terminal .terminal)⟩,⟨⟨12722134468347684,[0, 5, 3, 1, 11, 7, 12]⟩,(.cut 1 4 true (.side 3 true) .terminal .terminal)⟩,⟨⟨9031162947033428,[0, 9, 5, 3, 1, 7, 12]⟩,(.cut 1 5 true (.side 5 true) .terminal .terminal)⟩,⟨⟨4867261775222151,[0, 8, 2, 3, 1, 11, 7, 12]⟩,(.cut 1 5 true (.side 2 true) .terminal .terminal)⟩,⟨⟨4162981126366896,[0, 8, 2, 5, 3, 11, 4, 12]⟩,(.cut 1 5 true (.side 2 true) .terminal .terminal)⟩]
+def tn100 : CornerProof.Search := (.branch (1,1) .done (.branch (1,0) .done .done))
+theorem checkn100 : CornerKernel.rawCheck fn100 tn100 cn100.box = true := by decide +kernel
+theorem arean100 : StrictCut cn100 := physical cn100 fn100 tn100 checkn100
+def cn101 : Cut := ⟨37671,[(61899580330248853,62194340236583371),(84890853024341283,86659412462348393),(5526748243772218,5747818173523107),(16318180760227669,16998104958570488),(-7534522176590841,-6458161865649292),(5439393586742556,6119317785085375),(-10763603109415486,-9687242798473938),(2039772595028458,2719696793371278),(-2152720621883098,-1076360310941549)]⟩
+def fn101 : AnnotatedLeaf := [⟨⟨72057594037927936,[12, 0, 9, 2, 10, 1, 11, 4]⟩,(.cut 0 4 true (.side 0 true) .terminal .terminal)⟩]
+def tn101 : CornerProof.Search := .done
+theorem checkn101 : CornerKernel.rawCheck fn101 tn101 cn101.box = true := by decide +kernel
+theorem arean101 : StrictCut cn101 := physical cn101 fn101 tn101 checkn101
+def cn10 : Cut := ⟨37671,[(61899580330248853,62194340236583371),(84890853024341283,86659412462348393),(5305678314021330,5747818173523107),(16318180760227669,16998104958570488),(-7534522176590841,-6458161865649292),(5439393586742556,6119317785085375),(-10763603109415486,-9687242798473938),(2039772595028458,2719696793371278),(-2152720621883098,-1076360310941549)]⟩
+theorem splitn10 : WormCoverage.split cn10.box 2 (5526748243772218) = some (cn100.box,cn101.box) := by decide +kernel
+theorem arean10 : StrictCut cn10 :=
+  CloudFourSplit.join cn10 cn100 cn101 2 (5526748243772218) splitn10 arean100 arean101
+end FifthStrict.CloudFourTree37671

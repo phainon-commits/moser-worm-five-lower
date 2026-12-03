@@ -1,0 +1,21 @@
+import Cloud.Adaptive.Core
+import Cloud.Route.Crop.SparsePart0737
+open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
+open FifthStrict.CloudRoute.Crop
+namespace FifthStrict.CloudRoute.Crop.HistoricalPart0737
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+/-- Every entry in the literal destination shard retains its true part index. -/
+theorem target_scope : Target0737.rows.all (fun e => decide (e.1.1 = 737)) = true := by decide +kernel
+
+theorem partOK : CloudAdaptive.partOK mixedView stationaryView 737 := by
+  intro k b hk found p w inside
+  have atSource : SnapshotShard0737.source k = some b := by
+    rw [← SnapshotShard0737.source_lookup k hk]
+    exact found
+  rcases SparsePart0737.carries p w ⟨k,b,atSource,inside⟩ with high | ⟨j,z,hit,located⟩
+  · exact .inl high
+  · have mem := SparseInteger.lookup_mem Target0737.rows j z hit
+    have hj : j.1 = 737 := of_decide_eq_true ((List.all_eq_true.mp target_scope) (j,z) mem)
+    exact .inr ⟨j,z,by simpa [SnapshotShard0737.target_lookup j hj] using hit,located⟩
+end FifthStrict.CloudRoute.Crop.HistoricalPart0737

@@ -1,0 +1,58 @@
+import Dec03.CloudFourSplit
+open MoserWorm WormCoverage WormCoverage.TerminalCuts
+open MoserWorm.LowerBound.Certificate.Chord
+open FifthStrict.TerminalFourNative
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+namespace FifthStrict.CloudFourTree23244
+def cn00 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(208690013684838987,210458573122846097),(3537118876014220,7074237752028440),(14958332363542030,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-3229080932824647,-2690900777353873)]⟩
+def fn00 : AnnotatedLeaf := [⟨⟨26253843753707008,[10, 1, 11, 6, 12, 0, 9, 7, 8]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 0 true) .terminal .terminal))⟩,⟨⟨11669456148554752,[1, 4, 12, 0, 9, 2, 10]⟩,(.cut 0 4 true (.side 4 true) .terminal .terminal)⟩,⟨⟨5072247623929344,[12, 0, 9, 7, 2, 8, 10, 1, 6]⟩,(.cut 1 6 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩,⟨⟨2250129177180928,[4, 0, 9, 2, 10, 1]⟩,.terminal⟩,⟨⟨12847225007850496,[10, 1, 3, 6, 12, 0, 9, 7, 2, 8]⟩,(.cut 0 5 true (.side 1 true) (.cut 0 3 true (.side 1 true) .terminal .terminal) (.cut 2 5 true (.side 2 true) .terminal .terminal))⟩,⟨⟨676283937131776,[10, 1, 11, 6, 12, 0, 9, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal .terminal)⟩,⟨⟨13288408389573632,[3, 6, 12, 0, 9, 2, 8, 10, 1]⟩,(.cut 2 7 true (.side 0 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩]
+def tn00 : CornerProof.Search := .done
+theorem checkn00 : CornerKernel.rawCheck fn00 tn00 cn00.box = true := by decide +kernel
+theorem arean00 : StrictCut cn00 := physical cn00 fn00 tn00 checkn00
+def cn010 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(208690013684838987,210458573122846097),(3537118876014220,7074237752028440),(14958332363542030,15638256561884849),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-2690900777353873,-2152720621883098)]⟩
+def fn010 : AnnotatedLeaf := [⟨⟨26253843753707008,[10, 1, 11, 6, 12, 0, 9, 7, 8]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 0 true) .terminal .terminal))⟩,⟨⟨11669456148554752,[1, 4, 12, 0, 9, 2, 10]⟩,(.cut 0 4 true (.side 4 true) .terminal .terminal)⟩,⟨⟨5072247623929344,[12, 0, 9, 7, 2, 8, 10, 1, 6]⟩,(.cut 1 6 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩,⟨⟨2250129177180928,[4, 0, 9, 2, 10, 1]⟩,.terminal⟩,⟨⟨12847225007850496,[10, 1, 3, 6, 12, 0, 9, 7, 2, 8]⟩,(.cut 0 5 true (.side 1 true) (.cut 0 3 true (.side 1 true) .terminal .terminal) (.cut 2 5 true (.side 2 true) .terminal .terminal))⟩,⟨⟨676283937131776,[10, 1, 11, 6, 12, 0, 9, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal .terminal)⟩,⟨⟨13288408389573632,[3, 6, 12, 0, 9, 2, 8, 10, 1]⟩,(.cut 2 7 true (.side 0 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩]
+def tn010 : CornerProof.Search := .done
+theorem checkn010 : CornerKernel.rawCheck fn010 tn010 cn010.box = true := by decide +kernel
+theorem arean010 : StrictCut cn010 := physical cn010 fn010 tn010 checkn010
+def cn011 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(208690013684838987,210458573122846097),(3537118876014220,7074237752028440),(15638256561884849,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-2690900777353873,-2152720621883098)]⟩
+def fn011 : AnnotatedLeaf := [⟨⟨44195603111089427,[12, 0, 9, 7, 2, 8, 10, 1, 6]⟩,(.cut 1 6 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩,⟨⟨16026296371560940,[10, 1, 11, 6, 12, 0, 9, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal .terminal)⟩,⟨⟨8960581823671789,[0, 9, 2, 1, 11, 6, 12]⟩,(.cut 1 5 true (.side 2 true) .terminal .terminal)⟩,⟨⟨2122603006560115,[0, 9, 7, 2, 10, 1, 3, 6, 12]⟩,(.cut 0 4 true (.side 9 true) .terminal (.cut 0 3 true (.side 1 true) .terminal .terminal))⟩,⟨⟨752509725045665,[0, 9, 7, 2, 1, 6, 12]⟩,(.rotate 4 .terminal)⟩]
+def tn011 : CornerProof.Search := .done
+theorem checkn011 : CornerKernel.rawCheck fn011 tn011 cn011.box = true := by decide +kernel
+theorem arean011 : StrictCut cn011 := physical cn011 fn011 tn011 checkn011
+def cn01 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(208690013684838987,210458573122846097),(3537118876014220,7074237752028440),(14958332363542030,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-2690900777353873,-2152720621883098)]⟩
+theorem splitn01 : WormCoverage.split cn01.box 3 (15638256561884849) = some (cn010.box,cn011.box) := by decide +kernel
+theorem arean01 : StrictCut cn01 :=
+  CloudFourSplit.join cn01 cn010 cn011 3 (15638256561884849) splitn01 arean010 arean011
+def cn0 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(208690013684838987,210458573122846097),(3537118876014220,7074237752028440),(14958332363542030,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-3229080932824647,-2152720621883098)]⟩
+theorem splitn0 : WormCoverage.split cn0.box 8 (-2690900777353873) = some (cn00.box,cn01.box) := by decide +kernel
+theorem arean0 : StrictCut cn0 :=
+  CloudFourSplit.join cn0 cn00 cn01 8 (-2690900777353873) splitn0 arean00 arean01
+def cn10 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(210458573122846097,212227132560853208),(3537118876014220,7074237752028440),(14958332363542030,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-3229080932824647,-2690900777353873)]⟩
+def fn10 : AnnotatedLeaf := [⟨⟨26253843753707008,[10, 1, 11, 6, 12, 0, 9, 7, 8]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 0 true) .terminal .terminal))⟩,⟨⟨11669456148554752,[1, 4, 12, 0, 9, 2, 10]⟩,(.cut 0 4 true (.side 4 true) .terminal .terminal)⟩,⟨⟨5072247623929344,[12, 0, 9, 7, 2, 8, 10, 1, 6]⟩,(.cut 1 6 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩,⟨⟨2250129177180928,[4, 0, 9, 2, 10, 1]⟩,.terminal⟩,⟨⟨12847225007850496,[10, 1, 3, 6, 12, 0, 9, 7, 2, 8]⟩,(.cut 0 5 true (.side 1 true) (.cut 0 3 true (.side 1 true) .terminal .terminal) (.cut 2 5 true (.side 2 true) .terminal .terminal))⟩,⟨⟨676283937131776,[10, 1, 11, 6, 12, 0, 9, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal .terminal)⟩,⟨⟨13288408389573632,[3, 6, 12, 0, 9, 2, 8, 10, 1]⟩,(.cut 2 7 true (.side 0 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩]
+def tn10 : CornerProof.Search := .done
+theorem checkn10 : CornerKernel.rawCheck fn10 tn10 cn10.box = true := by decide +kernel
+theorem arean10 : StrictCut cn10 := physical cn10 fn10 tn10 checkn10
+def cn110 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(210458573122846097,212227132560853208),(3537118876014220,7074237752028440),(14958332363542030,15638256561884849),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-2690900777353873,-2152720621883098)]⟩
+def fn110 : AnnotatedLeaf := [⟨⟨26253843753707008,[10, 1, 11, 6, 12, 0, 9, 7, 8]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 0 true) .terminal .terminal))⟩,⟨⟨11669456148554752,[1, 4, 12, 0, 9, 2, 10]⟩,(.cut 0 4 true (.side 4 true) .terminal .terminal)⟩,⟨⟨5072247623929344,[12, 0, 9, 7, 2, 8, 10, 1, 6]⟩,(.cut 1 6 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩,⟨⟨2250129177180928,[4, 0, 9, 2, 10, 1]⟩,.terminal⟩,⟨⟨12847225007850496,[10, 1, 3, 6, 12, 0, 9, 7, 2, 8]⟩,(.cut 0 5 true (.side 1 true) (.cut 0 3 true (.side 1 true) .terminal .terminal) (.cut 2 5 true (.side 2 true) .terminal .terminal))⟩,⟨⟨676283937131776,[10, 1, 11, 6, 12, 0, 9, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal .terminal)⟩,⟨⟨13288408389573632,[3, 6, 12, 0, 9, 2, 8, 10, 1]⟩,(.cut 2 7 true (.side 0 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩]
+def tn110 : CornerProof.Search := .done
+theorem checkn110 : CornerKernel.rawCheck fn110 tn110 cn110.box = true := by decide +kernel
+theorem arean110 : StrictCut cn110 := physical cn110 fn110 tn110 checkn110
+def cn111 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(210458573122846097,212227132560853208),(3537118876014220,7074237752028440),(15638256561884849,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-2690900777353873,-2152720621883098)]⟩
+def fn111 : AnnotatedLeaf := [⟨⟨21221655640229955,[12, 0, 9, 7, 2, 8, 10, 1, 6]⟩,(.cut 1 6 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩,⟨⟨20920150808832088,[0, 9, 7, 2, 8, 1, 6, 12]⟩,(.cut 1 5 true (.side 7 true) .terminal .terminal)⟩,⟨⟨16891585733092366,[0, 9, 7, 2, 8, 10, 1, 11, 6]⟩,(.cut 0 5 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) .terminal)⟩,⟨⟨6568905937751337,[10, 1, 3, 6, 12, 0, 9, 7, 2, 8]⟩,(.cut 0 5 true (.side 1 true) (.cut 0 3 true (.side 1 true) .terminal .terminal) (.cut 2 5 true (.side 2 true) .terminal .terminal))⟩,⟨⟨6455295918022190,[0, 9, 7, 2, 10, 1, 3, 6, 12]⟩,(.cut 0 4 true (.side 9 true) .terminal (.cut 0 3 true (.side 1 true) .terminal .terminal))⟩]
+def tn111 : CornerProof.Search := .done
+theorem checkn111 : CornerKernel.rawCheck fn111 tn111 cn111.box = true := by decide +kernel
+theorem arean111 : StrictCut cn111 := physical cn111 fn111 tn111 checkn111
+def cn11 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(210458573122846097,212227132560853208),(3537118876014220,7074237752028440),(14958332363542030,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-2690900777353873,-2152720621883098)]⟩
+theorem splitn11 : WormCoverage.split cn11.box 3 (15638256561884849) = some (cn110.box,cn111.box) := by decide +kernel
+theorem arean11 : StrictCut cn11 :=
+  CloudFourSplit.join cn11 cn110 cn111 3 (15638256561884849) splitn11 arean110 arean111
+def cn1 : Cut := ⟨23244,[(63668139768255964,66026219018932111),(210458573122846097,212227132560853208),(3537118876014220,7074237752028440),(14958332363542030,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-3229080932824647,-2152720621883098)]⟩
+theorem splitn1 : WormCoverage.split cn1.box 8 (-2690900777353873) = some (cn10.box,cn11.box) := by decide +kernel
+theorem arean1 : StrictCut cn1 :=
+  CloudFourSplit.join cn1 cn10 cn11 8 (-2690900777353873) splitn1 arean10 arean11
+def cn : Cut := ⟨23244,[(63668139768255964,66026219018932111),(208690013684838987,212227132560853208),(3537118876014220,7074237752028440),(14958332363542030,16318180760227669),(-8610882487532389,-7534522176590841),(6799241983428195,8159090380113834),(-9687242798473938,-8610882487532389),(2719696793371278,4079545190056917),(-3229080932824647,-2152720621883098)]⟩
+theorem splitn : WormCoverage.split cn.box 1 (210458573122846097) = some (cn0.box,cn1.box) := by decide +kernel
+theorem arean : StrictCut cn :=
+  CloudFourSplit.join cn cn0 cn1 1 (210458573122846097) splitn arean0 arean1
+end FifthStrict.CloudFourTree23244

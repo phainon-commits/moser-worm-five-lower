@@ -1,0 +1,29 @@
+import Dec03.CloudFourTree15195Partn0
+import Dec03.CloudFourTree15195Partn100
+import Dec03.CloudFourTree15195Partn101
+import Dec03.CloudFourTree15195Partn11
+open MoserWorm WormCoverage WormCoverage.TerminalCuts
+open MoserWorm.LowerBound.Certificate.Chord
+open FifthStrict.TerminalFourNative
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+namespace FifthStrict.CloudFourTree15195
+def cn10 : Cut := ⟨15195,[(70742377520284405,73100456770960552),(344869090411386463,346637649849393573),(3537118876014220,7074237752028440),(-13598483966856393,-12238635570170754),(-7534522176590841,-6996342021120067),(-16318180760227671,-13598483966856393),(-9149062643003164,-8610882487532389),(-5439393586742557,-2719696793371279),(-2152720621883098,0)]⟩
+theorem splitn10 : WormCoverage.split cn10.box 5 (-14958332363542032) = some (cn100.box,cn101.box) := by decide +kernel
+theorem arean10 : StrictCut cn10 :=
+  CloudFourSplit.join cn10 cn100 cn101 5 (-14958332363542032) splitn10 arean100 arean101
+def cn1 : Cut := ⟨15195,[(70742377520284405,73100456770960552),(344869090411386463,346637649849393573),(3537118876014220,7074237752028440),(-13598483966856393,-10878787173485114),(-7534522176590841,-6996342021120067),(-16318180760227671,-13598483966856393),(-9149062643003164,-8610882487532389),(-5439393586742557,-2719696793371279),(-2152720621883098,0)]⟩
+theorem splitn1 : WormCoverage.split cn1.box 3 (-12238635570170754) = some (cn10.box,cn11.box) := by decide +kernel
+theorem arean1 : StrictCut cn1 :=
+  CloudFourSplit.join cn1 cn10 cn11 3 (-12238635570170754) splitn1 arean10 arean11
+def cn : Cut := ⟨15195,[(70742377520284405,73100456770960552),(344869090411386463,346637649849393573),(0,7074237752028440),(-13598483966856393,-10878787173485114),(-7534522176590841,-6996342021120067),(-16318180760227671,-13598483966856393),(-9149062643003164,-8610882487532389),(-5439393586742557,-2719696793371279),(-2152720621883098,0)]⟩
+theorem splitn : WormCoverage.split cn.box 2 (3537118876014220) = some (cn0.box,cn1.box) := by decide +kernel
+theorem arean : StrictCut cn :=
+  CloudFourSplit.join cn cn0 cn1 2 (3537118876014220) splitn arean0 arean1
+def cuts : List Cut := [cn]
+theorem covers (c : Cut) (h : c ∈ cuts) : StrictCut c := by
+  have hc : c = cn := List.mem_singleton.mp h
+  subst c
+  exact arean
+#print axioms covers
+end FifthStrict.CloudFourTree15195

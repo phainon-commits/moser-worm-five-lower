@@ -1,0 +1,23 @@
+import Cloud.Entry.Mixed0528B000
+open MoserWorm WormCoverage WormCoverage.GlobalData WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
+namespace FifthStrict.CloudEntry.Mixed0528
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+def b4 : Box := [(0,18864634005409174),(226375608064910089,282969510081137611),(0,56593902016227522),(-43515148693940453,0),(-34443529950129554,0),(-43515148693940453,0),(-34443529950129554,0),(0,21757574346970226),(-34443529950129554,0)]
+theorem t4 : SemanticRoute.Enters reachableHybrid b4 :=
+  join b4 b5 b6 7 (by decide +kernel) t5 t6
+def b3 : Box := [(0,18864634005409174),(226375608064910089,282969510081137611),(0,56593902016227522),(-43515148693940453,0),(-34443529950129554,0),(-43515148693940453,0),(-34443529950129554,0),(0,43515148693940453),(-34443529950129554,0)]
+theorem t3 : SemanticRoute.Enters reachableHybrid b3 :=
+  join b3 b4 b7 7 (by decide +kernel) t4 t7
+def b2 : Box := [(0,18864634005409174),(226375608064910089,282969510081137611),(0,113187804032455044),(-43515148693940453,0),(-34443529950129554,0),(-43515148693940453,0),(-34443529950129554,0),(0,43515148693940453),(-34443529950129554,0)]
+theorem t2 : SemanticRoute.Enters reachableHybrid b2 :=
+  join b2 b3 b8 2 (by decide +kernel) t3 t8
+def b1 : Box := [(0,37729268010818349),(226375608064910089,282969510081137611),(0,113187804032455044),(-43515148693940453,0),(-34443529950129554,0),(-43515148693940453,0),(-34443529950129554,0),(0,43515148693940453),(-34443529950129554,0)]
+theorem t1 : SemanticRoute.Enters reachableHybrid b1 :=
+  join b1 b2 b9 0 (by decide +kernel) t2 t9
+def b0 : Box := [(0,75458536021636699),(226375608064910089,282969510081137611),(0,113187804032455044),(-43515148693940453,0),(-34443529950129554,0),(-43515148693940453,0),(-34443529950129554,0),(0,43515148693940453),(-34443529950129554,0)]
+theorem t0 : SemanticRoute.Enters reachableHybrid b0 :=
+  join b0 b1 b10 0 (by decide +kernel) t1 t10
+theorem located : AngleRoots.atRoot 528 = some b0 := by decide +kernel
+theorem enters : SemanticRoute.Enters reachableHybrid b0 := t0
+end FifthStrict.CloudEntry.Mixed0528

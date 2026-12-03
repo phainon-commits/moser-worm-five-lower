@@ -1,0 +1,11 @@
+import Dec03.NativePartition
+open MoserWorm WormCoverage WormCoverage.Historical FifthStrict
+open FifthStrict.NativePartition
+set_option maxHeartbeats 0
+set_option maxRecDepth 131072
+namespace FifthStrict.Native270a17854b17914
+def bxb17872_17879 : Box := [(9432317002704587,14148475504056880),(141484755040568805,155633230544625685),(7074237752028440,14148475504056880),(-16318180760227671,-10878787173485114),(0,8610882487532388),(-10878787173485114,0),(0,17221764975064777),(-8159090380113836,-5439393586742557),(0,4305441243766194)]
+def tgb17872_17879 : Plan := (.split 5 (.split 1 (.split 7 (.reject (.plain [⟨⟨44213295393350656,[8, 1, 6, 4, 12, 9]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩,⟨⟨18062648569387008,[2, 1, 6, 4, 12, 9]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩,⟨⟨9781650075190272,[12, 9, 2, 1, 11, 4]⟩,.terminal⟩])) (.split 8 (.split 2 (.split 3 (.reject (.corner [⟨⟨72057594037927936,[4, 12, 9, 2, 8, 10, 1, 6]⟩,(.cut 0 4 true (.side 12 true) .terminal .terminal)⟩] (.branch (1,0) .done .done))) (.reject (.plain [⟨⟨72057594037927936,[6, 4, 7, 12, 9, 2, 8, 1]⟩,(.cut 2 6 true (.side 12 true) .terminal .terminal)⟩]))) (.split 6 (.reject (.plain [⟨⟨54243751198706432,[0, 9, 2, 8, 1, 6, 4]⟩,(.cut 0 4 true (.side 9 true) .terminal .terminal)⟩,⟨⟨14774960910333184,[2, 1, 6, 4, 12, 9]⟩,(.rotate 4 .terminal)⟩,⟨⟨3038881928888320,[8, 1, 11, 6, 4, 12, 0, 9]⟩,.terminal⟩])) (.reject (.plain [⟨⟨72057594037927936,[1, 6, 4, 7, 0, 2]⟩,(.cut 0 4 true (.side 6 true) .terminal .terminal)⟩])))) (.reject (.plain [⟨⟨35727890540062720,[2, 1, 11, 4, 12, 9]⟩,.terminal⟩,⟨⟨10058733277402368,[1, 6, 4, 12, 9, 2]⟩,(.rotate 5 .terminal)⟩,⟨⟨26270970220462848,[8, 1, 6, 4, 12, 9]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩])))) (.reject (.plain [⟨⟨45780432706035456,[8, 1, 6, 4, 12, 9]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩,⟨⟨18115735800344064,[1, 6, 4, 12, 9, 2]⟩,(.cut 0 3 true (.side 6 true) .terminal .terminal)⟩,⟨⟨8161425531548416,[2, 1, 11, 4, 12, 9]⟩,(.rotate 4 .terminal)⟩]))) (.reject (.plain [⟨⟨51627944396741376,[9, 8, 1, 6, 4]⟩,.terminal⟩,⟨⟨20429649641186560,[2, 1, 6, 4, 12, 9]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩])))
+theorem okb17872_17879 : valid tgb17872_17879 bxb17872_17879 = true := by decide +kernel
+#print axioms okb17872_17879
+end FifthStrict.Native270a17854b17914

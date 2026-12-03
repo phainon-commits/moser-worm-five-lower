@@ -1,0 +1,109 @@
+import Cloud.Late.Part0768Holes
+import Cloud.LateUnion.Core
+import Dec03.CloudFourWeightedCorner0899
+import Dec03.CloudFourWeightedFloor0209
+import Dec03.CloudFourWeightedFloor0603
+import Dec03.CloudFourWeightedFloor0708
+open MoserWorm WormCoverage WormCoverage.TerminalCuts WormCoverage.GlobalData WormCoverage.Historical.Later
+open FifthStrict.TerminalCutArea FifthStrict.CloudGeometry
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+namespace FifthStrict.CloudLateUnion
+namespace P0768H009
+def bank : List Cut := [⟨4684,[(71067360526655314,71355590902807024),(344604553604916212,344869090411386463),(3537118876014220,3597886077638097),(-14958332363542032,-13598483966856393),(-8610882487532389,-7534522176590841),(-14958332363542032,-13598483966856393),(-9687242798473938,-8610882487532389),(-4079545190056918,-2719696793371279),(-2152720621883098,-1076360310941549)]⟩,⟨4686,[(71067360526655314,71355590902807024),(344604553604916212,344869090411386463),(3597886077638097,3886116453789807),(-14958332363542032,-13935491528299065),(-8610882487532389,-7534522176590841),(-14958332363542032,-13598483966856393),(-9687242798473938,-8610882487532389),(-4079545190056918,-2719696793371279),(-2152720621883098,-1076360310941549)]⟩,⟨4688,[(71067360526655314,71355590902807024),(344604553604916212,344869090411386463),(3597886077638097,3886116453789807),(-13935491528299065,-13647261152147355),(-8610882487532389,-7623028441388459),(-14958332363542032,-13598483966856393),(-9687242798473938,-8610882487532389),(-4079545190056918,-2719696793371279),(-2152720621883098,-1076360310941549)]⟩,⟨4692,[(71067360526655314,71355590902807024),(344604553604916212,344869090411386463),(3597886077638097,3886116453789807),(-13935491528299065,-13647261152147355),(-7623028441388459,-7534522176590841),(-14361341137461124,-14073110761309414),(-9106757289762995,-8818526913611285),(-4079545190056918,-3417015353110497),(-2152720621883098,-1076360310941549)]⟩]
+theorem bank_sound : Sound bank := (cons_ok (FifthStrict.CloudFourWeightedFloor0603.area4684) (cons_ok (FifthStrict.CloudFourWeightedCorner0899.area4686) (cons_ok (FifthStrict.CloudFourWeightedFloor0708.area4688) (cons_ok (FifthStrict.CloudFourWeightedFloor0209.area4692) nil_ok))))
+def t0 : Program := .cut 4 (-7623028441388459) (.hit 2) (.hit 3)
+def t1 : Program := .cut 3 (-13842846050250301) t0 t0
+def t2 : Program := .cut 3 (-13935491528299065) (.hit 1) t1
+def t3 : Program := .cut 3 (-13935491528299065) (.hit 1) t0
+def t4 : Program := .cut 8 (-1319120378695543) t2 t3
+def t5 : Program := .cut 8 (-1319120378695543) t1 t0
+def t6 : Program := .cut 1 (344728080908981231) t5 t5
+def t7 : Program := .cut 1 (344769256677002903) t6 t5
+def t8 : Program := .cut 3 (-13935491528299065) (.hit 1) t7
+def t9 : Program := .cut 0 (71190887830720333) t4 t8
+def t10 : Program := .cut 0 (71331897332953441) t1 t0
+def t11 : Program := .cut 3 (-13935491528299065) (.hit 1) t10
+def t12 : Program := .cut 0 (71331897332953441) t0 t0
+def t13 : Program := .cut 3 (-13935491528299065) (.hit 1) t12
+def t14 : Program := .cut 8 (-1319120378695543) t11 t13
+def t15 : Program := .cut 0 (71232063598742005) t9 t14
+def t16 : Program := .cut 2 (3597886077638097) (.hit 0) t15
+def t17 : Program := .cut 8 (-1319120378695543) t0 t0
+def t18 : Program := .cut 3 (-13770788456212374) t17 t17
+def t19 : Program := .cut 1 (344728080908981231) t17 t18
+def t20 : Program := .cut 1 (344769256677002903) t19 t17
+def t21 : Program := .cut 0 (71190887830720333) t17 t20
+def t22 : Program := .cut 3 (-13811964224234046) t9 t21
+def t23 : Program := .cut 0 (71232063598742005) t22 t14
+def t24 : Program := .cut 3 (-13842846050250301) t3 t0
+def t25 : Program := .cut 8 (-1319120378695543) t24 t3
+def t26 : Program := .cut 1 (344728080908981231) t4 t25
+def t27 : Program := .cut 1 (344769256677002903) t26 t4
+def t28 : Program := .cut 0 (71190887830720333) t4 t27
+def t29 : Program := .cut 0 (71232063598742005) t28 t14
+def t30 : Program := .cut 2 (3762589149724788) t23 t29
+def t31 : Program := .cut 2 (3721413381703116) t16 t30
+def t32 : Program := .cut 3 (-13739906630196119) t0 t0
+def t33 : Program := .cut 8 (-1319120378695543) t32 t0
+def t34 : Program := .cut 1 (344697199082964976) t0 t0
+def t35 : Program := .cut 3 (-13739906630196119) t0 t34
+def t36 : Program := .cut 8 (-1319120378695543) t35 t0
+def t37 : Program := .cut 2 (3690531555686861) t0 t0
+def t38 : Program := .cut 1 (344697199082964976) t0 t37
+def t39 : Program := .cut 8 (-1319120378695543) t38 t0
+def t40 : Program := .cut 3 (-13731468253159610) t36 t39
+def t41 : Program := .cut 0 (71160006004704078) t33 t40
+def t42 : Program := .cut 8 (-1319120378695543) t37 t0
+def t43 : Program := .cut 3 (-13731468253159610) t33 t42
+def t44 : Program := .cut 1 (344769256677002903) t43 t43
+def t45 : Program := .cut 1 (344728080908981231) t40 t44
+def t46 : Program := .cut 0 (71331897332953441) t35 t0
+def t47 : Program := .cut 8 (-1319120378695543) t46 t12
+def t48 : Program := .cut 0 (71325588415674487) t38 t0
+def t49 : Program := .cut 0 (71325588415674487) t0 t0
+def t50 : Program := .cut 8 (-1319120378695543) t48 t49
+def t51 : Program := .cut 3 (-13731468253159610) t47 t50
+def t52 : Program := .cut 0 (71232063598742005) t45 t51
+def t53 : Program := .cut 0 (71190887830720333) t41 t52
+def t54 : Program := .cut 2 (3597886077638097) (.hit 0) t53
+def t55 : Program := .cut 2 (3805649158271576) t34 t34
+def t56 : Program := .cut 8 (-1319120378695543) t55 t0
+def t57 : Program := .cut 3 (-13731468253159610) t36 t56
+def t58 : Program := .cut 0 (71160006004704078) t33 t57
+def t59 : Program := .cut 3 (-13731468253159610) t33 t17
+def t60 : Program := .cut 2 (3805649158271576) t0 t0
+def t61 : Program := .cut 8 (-1319120378695543) t60 t0
+def t62 : Program := .cut 3 (-13731468253159610) t33 t61
+def t63 : Program := .cut 2 (3762589149724788) t59 t62
+def t64 : Program := .cut 1 (344769256677002903) t63 t62
+def t65 : Program := .cut 1 (344728080908981231) t57 t64
+def t66 : Program := .cut 0 (71325588415674487) t55 t0
+def t67 : Program := .cut 3 (-13731468253159610) t46 t66
+def t68 : Program := .cut 3 (-13731468253159610) t12 t49
+def t69 : Program := .cut 8 (-1319120378695543) t67 t68
+def t70 : Program := .cut 0 (71232063598742005) t65 t69
+def t71 : Program := .cut 0 (71190887830720333) t58 t70
+def t72 : Program := .cut 2 (3721413381703116) t54 t71
+def t73 : Program := .cut 3 (-13768465016442098) t31 t72
+def t74 : Program := .cut 0 (71160006004704078) t0 t60
+def t75 : Program := .cut 0 (71160006004704078) t0 t0
+def t76 : Program := .cut 8 (-1319120378695543) t74 t75
+def t77 : Program := .cut 3 (-13935491528299065) (.hit 1) t76
+def t78 : Program := .cut 3 (-13768465016442098) t77 t76
+def t79 : Program := .cut 0 (71232063598742005) t0 t0
+def t80 : Program := .cut 2 (3805649158271576) t79 t79
+def t81 : Program := .cut 0 (71325588415674487) t80 t0
+def t82 : Program := .cut 8 (-1319120378695543) t81 t49
+def t83 : Program := .cut 3 (-13935491528299065) (.hit 1) t82
+def t84 : Program := .cut 0 (71325588415674487) t60 t0
+def t85 : Program := .cut 0 (71232063598742005) t60 t84
+def t86 : Program := .cut 8 (-1319120378695543) t85 t49
+def t87 : Program := .cut 3 (-13768465016442098) t83 t86
+def t88 : Program := .cut 0 (71190887830720333) t78 t87
+def t89 : Program := .cut 2 (3597886077638097) (.hit 0) t88
+def t90 : Program := .cut 1 (344857067785495492) t73 t89
+theorem reaches : CloudLate.Reaches CloudLate.Part0768.hole9 :=
+  applies bank bank_sound CloudLate.Part0768.hole9 t90 (by native_decide)
+end P0768H009
+end FifthStrict.CloudLateUnion

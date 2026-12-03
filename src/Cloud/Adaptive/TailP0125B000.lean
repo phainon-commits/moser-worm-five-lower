@@ -1,0 +1,15 @@
+import Cloud.Adaptive.Core
+import Coverage.Historical.Snapshots.tailAdaptiveView
+
+open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream
+open WormCoverage.Historical.Later
+namespace FifthStrict.CloudAdaptive.TailP0125B000
+set_option maxHeartbeats 0
+set_option maxRecDepth 131072
+def rows : List Row := [
+⟨[(0,18864634005409174),(81353734148327062,83122293586334172),(0,14148475504056880),(0,5439393586742556),(4305441243766194,8610882487532388),(0,5439393586742556),(6458161865649291,8610882487532388),(0,5439393586742556),(-4305441243766195,0)],⟨#[.corner [1,72057594037927936,6,0,9,5,10,1,4,1,5,0] [0],.corner [1,72057594037927936,4,0,5,1,7,0] [0],.corner [1,72057594037927936,7,0,9,2,5,10,1,4,1,6,0] [0]],[9,10,9,11,6,1,0]⟩⟩,
+⟨[(0,18864634005409174),(81353734148327062,83122293586334172),(0,14148475504056880),(5439393586742556,10878787173485113),(4305441243766194,8610882487532388),(5439393586742556,10878787173485113),(6458161865649291,8610882487532388),(0,5439393586742556),(-4305441243766195,0)],⟨#[.corner [1,72057594037927936,4,0,5,1,7,0] [0],.corner [1,72057594037927936,5,0,5,1,6,4,0] [0],.corner [2,46292235196679936,6,0,5,10,1,6,4,0,25765358841248000,6,4,0,9,5,10,1,0] [0],.corner [1,72057594037927936,7,0,9,5,10,1,6,4,2,1,5,1,1,5,1,0,0] [0],.corner [1,72057594037927936,7,0,9,5,10,1,6,4,2,1,5,1,1,5,1,0,0] [10,0,2,12,0,0,0]],[9,10,11,6,1,9,12,13,6,1,0]⟩⟩]
+def q : Ledger := localLookup (DirectRoute.table tailAdaptiveView 125) 125
+theorem checked : batchCheck q rows = true := by native_decide
+theorem sound : Sound tailAdaptiveView (inputs rows) := checked_batch (part_link tailAdaptiveView 125) checked
+end FifthStrict.CloudAdaptive.TailP0125B000

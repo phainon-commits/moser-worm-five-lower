@@ -1,0 +1,21 @@
+import Dec03.DirectRoute
+import Coverage.Historical.Snapshots.stationaryView
+import Coverage.Historical.Snapshots.tailAdaptiveView
+
+open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream
+open WormCoverage.Historical.Later FifthStrict
+namespace FifthStrict.CloudMiddle.LateFirstP0894B001
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+def boxR00 : Box := [(4716158501352293,9432317002704587),(389083076361564214,396157314113592655),(17685594380071100,21222713256085320),(16318180760227669,19037877553598947),(8610882487532388,10763603109415485),(10878787173485113,16318180760227669),(12916323731298582,15010667613947793),(0,2719696793371278),(4305441243766194,6458161865649291)]
+
+def ruleR00 : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 1, 8]⟩,.terminal⟩] .done
+
+theorem geometryR00 : EfficientHigh.check ruleR00 boxR00 = true := by decide +kernel
+
+theorem areaR00 (p : Placement) (w : ℂ ≃ᵢ ℂ)
+    (hit : Endpoint.NativeInside p boxR00) : U4 < normArea5 p w :=
+  FullHigh.rule_strict _ _ _ _ ((EfficientHigh.check_eq ruleR00 boxR00).symm.trans geometryR00) hit
+
+theorem source_R00 : stationaryView.lookup (894,4842,1,0) = some boxR00 := by native_decide
+end FifthStrict.CloudMiddle.LateFirstP0894B001

@@ -1,0 +1,59 @@
+import Dec03.CloudFourRegistrySupport
+import Dec03.CloudFourWeightedCorner0946
+import Dec03.CloudFourWeightedCorner0947
+import Dec03.CloudFourWeightedCorner0948
+import Dec03.CloudFourWeightedCorner0949
+import Dec03.CloudFourWeightedCorner0950
+import Dec03.CloudFourWeightedCorner0951
+import Dec03.CloudFourWeightedCorner0952
+import Dec03.CloudFourWeightedCorner0953
+import Dec03.CloudFourWeightedCorner0954
+import Dec03.CloudFourWeightedCorner0955
+import Dec03.CloudFourWeightedCorner0956
+import Dec03.CloudFourWeightedCorner0957
+import Dec03.CloudFourWeightedCorner0958
+import Dec03.CloudFourWeightedCorner0959
+import Dec03.CloudFourWeightedCorner0960
+import Dec03.CloudFourWeightedCorner0961
+import Dec03.CloudFourWeightedCorner0962
+import Dec03.CloudFourWeightedCorner0963
+import Dec03.CloudFourWeightedCorner0964
+import Dec03.CloudFourWeightedCorner0965
+import Dec03.CloudFourWeightedCorner0966
+import Dec03.CloudFourWeightedCorner0967
+import Dec03.CloudFourWeightedCorner0968
+import Dec03.CloudFourWeightedCorner0969
+import Dec03.CloudFourWeightedCorner0970
+import Dec03.CloudFourWeightedCorner0971
+import Dec03.CloudFourWeightedCorner0972
+import Dec03.CloudFourWeightedCorner0973
+import Dec03.CloudFourWeightedCorner0974
+import Dec03.CloudFourWeightedCorner0975
+import Dec03.CloudFourWeightedCorner0976
+import Dec03.CloudFourWeightedCorner0977
+import Dec03.CloudFourWeightedCorner0978
+import Dec03.CloudFourWeightedCorner0979
+import Dec03.CloudFourWeightedCorner0980
+import Dec03.CloudFourWeightedCorner0981
+import Dec03.CloudFourWeightedCorner0982
+import Dec03.CloudFourWeightedCorner0983
+import Dec03.CloudFourWeightedCorner0984
+import Dec03.CloudFourWeightedCorner0985
+import Dec03.CloudFourWeightedCorner0986
+import Dec03.CloudFourWeightedCorner0987
+import Dec03.CloudFourWeightedCorner0988
+import Dec03.CloudFourWeightedCorner0989
+import Dec03.CloudFourWeightedCorner0990
+import Dec03.CloudFourWeightedCorner0991
+import Dec03.CloudFourWeightedCorner0992
+import Dec03.CloudFourWeightedCorner0993
+open MoserWorm WormCoverage WormCoverage.TerminalCuts
+open MoserWorm.LowerBound.Certificate.Chord
+open FifthStrict.TerminalFourNative
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+namespace FifthStrict.CloudFourRegistry0031
+def cuts : List Cut := CloudFourWeightedCorner0946.cuts ++ CloudFourWeightedCorner0947.cuts ++ CloudFourWeightedCorner0948.cuts ++ CloudFourWeightedCorner0949.cuts ++ CloudFourWeightedCorner0950.cuts ++ CloudFourWeightedCorner0951.cuts ++ CloudFourWeightedCorner0952.cuts ++ CloudFourWeightedCorner0953.cuts ++ CloudFourWeightedCorner0954.cuts ++ CloudFourWeightedCorner0955.cuts ++ CloudFourWeightedCorner0956.cuts ++ CloudFourWeightedCorner0957.cuts ++ CloudFourWeightedCorner0958.cuts ++ CloudFourWeightedCorner0959.cuts ++ CloudFourWeightedCorner0960.cuts ++ CloudFourWeightedCorner0961.cuts ++ CloudFourWeightedCorner0962.cuts ++ CloudFourWeightedCorner0963.cuts ++ CloudFourWeightedCorner0964.cuts ++ CloudFourWeightedCorner0965.cuts ++ CloudFourWeightedCorner0966.cuts ++ CloudFourWeightedCorner0967.cuts ++ CloudFourWeightedCorner0968.cuts ++ CloudFourWeightedCorner0969.cuts ++ CloudFourWeightedCorner0970.cuts ++ CloudFourWeightedCorner0971.cuts ++ CloudFourWeightedCorner0972.cuts ++ CloudFourWeightedCorner0973.cuts ++ CloudFourWeightedCorner0974.cuts ++ CloudFourWeightedCorner0975.cuts ++ CloudFourWeightedCorner0976.cuts ++ CloudFourWeightedCorner0977.cuts ++ CloudFourWeightedCorner0978.cuts ++ CloudFourWeightedCorner0979.cuts ++ CloudFourWeightedCorner0980.cuts ++ CloudFourWeightedCorner0981.cuts ++ CloudFourWeightedCorner0982.cuts ++ CloudFourWeightedCorner0983.cuts ++ CloudFourWeightedCorner0984.cuts ++ CloudFourWeightedCorner0985.cuts ++ CloudFourWeightedCorner0986.cuts ++ CloudFourWeightedCorner0987.cuts ++ CloudFourWeightedCorner0988.cuts ++ CloudFourWeightedCorner0989.cuts ++ CloudFourWeightedCorner0990.cuts ++ CloudFourWeightedCorner0991.cuts ++ CloudFourWeightedCorner0992.cuts ++ CloudFourWeightedCorner0993.cuts
+theorem covers : ∀ c ∈ cuts, StrictCut c := CloudFourRegistrySupport.append CloudFourWeightedCorner0946.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0947.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0948.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0949.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0950.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0951.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0952.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0953.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0954.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0955.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0956.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0957.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0958.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0959.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0960.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0961.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0962.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0963.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0964.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0965.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0966.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0967.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0968.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0969.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0970.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0971.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0972.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0973.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0974.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0975.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0976.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0977.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0978.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0979.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0980.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0981.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0982.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0983.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0984.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0985.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0986.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0987.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0988.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0989.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0990.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0991.covers (CloudFourRegistrySupport.append CloudFourWeightedCorner0992.covers (CloudFourWeightedCorner0993.covers)))))))))))))))))))))))))))))))))))))))))))))))
+#print axioms covers
+end FifthStrict.CloudFourRegistry0031
