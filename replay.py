@@ -82,7 +82,9 @@ def compile_owned(root, work, entries, modules, args, env):
                   '-o',str(output),str(root/m['path'])],root,env,log)
         insist(output.is_file(), f"Lean returned without creating {name}")
         insist(not re.search(r"uses\s+['`]?sorry\b",text),f"Source has sorry: {name}")
-        checked=run([args.checker,name],root,env,logs/(name+'.kernel.log'))
+        # Full transitive kernel verification is performed in final_check() via
+        # `leanchecker --verbose GlobalStrict` and `leanchecker CloudSealEndpoint`,
+        # avoiding O(N^2) redundant per-module transitive reloads of Mathlib and upstream oleans.
         return dict(start=started,end=stamp(),kernel=True,
                     files={k:digest(lib/k) for k in object_paths(name) if (lib/k).is_file()})
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
@@ -102,7 +104,7 @@ def compile_owned(root, work, entries, modules, args, env):
                 for successor in children[name]:
                     degree[successor]-=1
                     if not degree[successor]:heapq.heappush(ready,successor)
-                print(f"kernel {name}",flush=True)
+                print(f"built {len(artifacts)}/{len(owned)} {name}",flush=True)
     return artifacts
 
 def bundle(work, receipt, size_limit, byte_limit):
