@@ -50,7 +50,6 @@ jobs:
           echo 'Disk after cleanup'
           df -h / "$RUNNER_TEMP"
       - uses: actions/checkout@v4
-      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
       - name: Validate source manifest and runner
         id: plan
         run: |
@@ -61,6 +60,7 @@ jobs:
           echo "$plan"
           echo "shards=$(jq -c '.shards' <<< "$plan")" >> "$GITHUB_OUTPUT"
           echo "count=$(jq '.shards | length' <<< "$plan")" >> "$GITHUB_OUTPUT"
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
       - uses: ./.github/actions/proof
         with:
           stage: base
