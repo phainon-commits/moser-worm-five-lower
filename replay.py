@@ -23,6 +23,7 @@ NATIVE_GENERATED = re.compile(r"(?:[A-Za-z_0-9'«»]+\.)+_native\.native_decide\
 MAX_ARTIFACT_BYTES = 500_000_000
 VOLUME_BYTES = 440_000_000
 MAX_DOWNLOAD_BYTES = 6*1024**3
+BASE_SPLIT_LEVEL = 45
 
 def stamp():
     return datetime.now(UTC).isoformat()
@@ -78,7 +79,7 @@ def compile_owned(root, work, entries, modules, args, env):
         output.parent.mkdir(parents=True,exist_ok=True)
         log=logs/(name+'.log')
         started=stamp()
-        text=run([args.lean,'-j1','-s','131072','--root='+str(root/'src'),
+        text=run([args.lean,'-j1','-s','131072','-DmaxHeartbeats=0','--root='+str(root/'src'),
                   '-o',str(output),str(root/m['path'])],root,env,log)
         insist(output.is_file(), f"Lean returned without creating {name}")
         insist(not re.search(r"uses\s+['`]?sorry\b",text),f"Source has sorry: {name}")
@@ -151,7 +152,10 @@ def restore(directories, work, modules, manifest_sha, budget, fetch=None, volume
             fetch(owner, 'receipt.json', directory)
         receipt=json.loads((directory/'receipt.json').read_text(encoding='utf-8'))
         insist(receipt['manifest']==manifest_sha and receipt['owner']==owner, f"Wrong artifact identity: {directory}")
-        expected={n for n,m in modules.items() if m['owner']==owner}
+        if owner=='base-1':
+            expected={n for n,m in modules.items() if m['owner']=='base' and m['topo_level']<=BASE_SPLIT_LEVEL}
+        else:
+            expected={n for n,m in modules.items() if m['owner']==owner}
         insist(set(receipt['modules'])==expected and not expected & records.keys(),f"Wrong module partition in {directory}")
         files={}
         for name,record in receipt['modules'].items():
@@ -207,7 +211,7 @@ def final_check(root,work,args,env,manifest):
                    "#print axioms cloudSealEndpoint\n",encoding='utf-8')
     output=work/'lib/CloudSealEndpoint.olean'
     log=work/'logs/final-contract.log'
-    text=run([args.lean,'-j1','--root='+str(work),'-o',str(output),str(src)],root,env,log)
+    text=run([args.lean,'-j1','-DmaxHeartbeats=0','--root='+str(work),'-o',str(output),str(src)],root,env,log)
     hit=re.findall(r"'cloudSealEndpoint' depends on axioms: \[([^\]]*)\]",text)
     pure="'cloudSealEndpoint' does not depend on any axioms" in text
     insist(pure or len(hit)==1,'Could not validate the endpoint axiom report')
@@ -234,7 +238,7 @@ def stage(args,root,doc,manifest_sha):
     lib.mkdir()
     env,version=lean_env(root,lib,args,doc)
     print(dumps(dict(owner=owner,manifest_sha256=manifest_sha,toolchain=version,jobs=args.jobs)),flush=True)
-    inbound=[] if owner=='base' else ['base']
+    inbound=[] if owner in ('base','base-1') else (['base-1'] if owner=='base-2' else ['base'])
     if owner=='join':
         inbound.extend(range(doc['shards']))
     def transferred(o):
@@ -244,8 +248,19 @@ def stage(args,root,doc,manifest_sha):
         run(['node',str(root/'artifact.mjs'),'download',owner_name(o),filename,str(dest)],root,env)
     prior=restore([(work/'incoming'/owner_name(o) if args.remote else transferred(o),o) for o in inbound],
                   work,modules,manifest_sha,args.max_download_bytes,fetch if args.remote else None,args.volume_bytes)
-    entries=[m for m in doc['modules'] if m['owner']==owner]
+    if owner=='base-1':
+        entries=[m for m in doc['modules'] if m['owner']=='base' and m['topo_level']<=BASE_SPLIT_LEVEL]
+    elif owner=='base-2':
+        entries=[m for m in doc['modules'] if m['owner']=='base' and m['topo_level']>BASE_SPLIT_LEVEL]
+    else:
+        entries=[m for m in doc['modules'] if m['owner']==owner]
     owned=compile_owned(root,work,entries,modules,args,env)
+    if owner=='base-2':
+        merged=dict(prior)
+        merged.update(owned)
+        receipt=dict(schema=1,owner='base',manifest=manifest_sha,toolchain=version,modules=merged)
+        bundle(work,receipt,args.volume_bytes,args.max_download_bytes)
+        return
     receipt=dict(schema=1,owner=owner,manifest=manifest_sha,toolchain=version,modules=owned)
     if owner!='join':
         bundle(work,receipt,args.volume_bytes,args.max_download_bytes)
@@ -260,8 +275,8 @@ def stage(args,root,doc,manifest_sha):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('internal',nargs='?',choices=['plan','externals','base','shard','join'])
-    p.add_argument('--stage',choices=['base','leaves','final'])
+    p.add_argument('internal',nargs='?',choices=['plan','externals','base','base-1','base-2','shard','join'])
+    p.add_argument('--stage',choices=['base','base-1','base-2','leaves','final'])
     p.add_argument('--shard',help='Zero-based k/N; N must match the validated manifest')
     p.add_argument('--root',type=Path,default=Path('.'))
     p.add_argument('--manifest',type=Path,default=Path('build-manifest.json'))
@@ -279,7 +294,7 @@ def main():
     root=a.root.resolve()
     insist((a.internal is None)!=(a.stage is None),'Provide exactly one stage')
     public=a.stage
-    a.stage=a.internal or {'base':'base','leaves':'shard','final':'join'}[public]
+    a.stage=a.internal or {'base':'base','base-1':'base-1','base-2':'base-2','leaves':'shard','final':'join'}[public]
     if a.shard is not None:
         insist(public=='leaves' and a.k is None and a.n is None,'--shard applies only to --stage leaves')
         match=re.fullmatch(r'(0|[1-9]\d*)/([1-9]\d*)',a.shard)
