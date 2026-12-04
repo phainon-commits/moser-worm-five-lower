@@ -11,7 +11,7 @@ on:
         options: ["1", "2", "3", "4"]
       max_object_bytes:
         description: Maximum expanded input object bytes
-        default: "6442450944"
+        default: "17179869184"
         required: true
         type: string
 
@@ -27,7 +27,7 @@ defaults:
     shell: bash
 
 jobs:
-  base:
+  base-1:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     outputs:
@@ -63,17 +63,43 @@ jobs:
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
       - uses: ./.github/actions/proof
         with:
-          stage: base
+          stage: base-1
+
+  base-2:
+    needs: base-1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Free disk on the GitHub-hosted Ubuntu runner
+        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+        run: |
+          test "${GITHUB_ACTIONS:-}" = true
+          . /etc/os-release
+          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
+          echo 'Disk before cleanup'
+          df -h / "$RUNNER_TEMP"
+          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
+            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
+              sudo rm -rf --one-file-system -- "$path"
+            fi
+          done
+          echo 'Disk after cleanup'
+          df -h / "$RUNNER_TEMP"
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
+      - uses: ./.github/actions/proof
+        with:
+          stage: base-2
 
   shards:
-    needs: base
+    needs: [base-1, base-2]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
-      fail-fast: true
+      fail-fast: false
       max-parallel: 20
       matrix:
-        k: ${{ fromJSON(needs.base.outputs.shards) }}
+        k: ${{ fromJSON(needs.base-1.outputs.shards) }}
     steps:
       - name: Free disk on the GitHub-hosted Ubuntu runner
         if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
@@ -95,10 +121,10 @@ jobs:
       - uses: ./.github/actions/proof
         with:
           stage: leaves
-          shard: ${{ matrix.k }}/${{ needs.base.outputs.count }}
+          shard: ${{ matrix.k }}/${{ needs.base-1.outputs.count }}
 
   seal:
-    needs: [base, shards]
+    needs: [base-1, base-2, shards]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
