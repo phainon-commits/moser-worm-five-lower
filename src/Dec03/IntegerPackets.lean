@@ -40,6 +40,29 @@ structure IntegerPacket where
   actions : Array IntegerAction
   code : List Nat
 
+private def parseNatList (s : String) : List Nat :=
+  if s.isEmpty then [] else (s.splitOn ",").map String.toNat!
+
+private def parseAction (s : String) : IntegerAction :=
+  match s.splitOn ":" with
+  | ["f", ns] => .fan (parseNatList ns)
+  | ["c", ns, ag] => .corner (parseNatList ns) (parseNatList ag)
+  | ["h"] => .cheap
+  | ["d", ns] =>
+    match parseNatList ns with
+    | [a, b, c, d] => .chord a b c d
+    | _ => .cheap
+  | ["k", n] => .known n.toNat!
+  | ["l", ns] =>
+    match parseNatList ns with
+    | [p, l, s, o] => .land p l s o
+    | _ => .cheap
+  | _ => .cheap
+
+def parsePacket (acts code : String) : IntegerPacket :=
+  let a := if acts.isEmpty then #[] else ((acts.splitOn "|").map parseAction).toArray
+  ⟨a, parseNatList code⟩
+
 def integerStep (actions : Array IntegerAction) (stack : List Plan) (n : Nat) : Option (List Plan) := do
   if n < 9 then
     let r :: l :: rest := stack | none
