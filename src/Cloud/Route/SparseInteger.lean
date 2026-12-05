@@ -17,7 +17,7 @@ theorem lookup_mem (rows : List Entry) (k : Endpoint.Key) (b : Box)
     · subst j
       have hz : z = b := by simpa [tab, CropIntegerSnapshot.ledger, List.findSome?_cons] using h
       subst z
-      exact List.mem_cons_self _ _
+      exact List.mem_cons_self
     · have hr : tab rest k = some b := by
         simpa [tab, CropIntegerSnapshot.ledger, List.findSome?_cons, same] using h
       exact List.mem_cons_of_mem _ (ih hr)
