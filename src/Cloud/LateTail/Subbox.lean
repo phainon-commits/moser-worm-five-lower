@@ -5,5 +5,5 @@ namespace FifthStrict.CloudLate.LateTail
  theorem reachSubbox (small large : Box) (ok : contained small large = true)
     (proof : Reaches large) : Reaches small := by
   intro p w hp
-  exact proof p w (contained_sound nativeReal (nativeCoord p) 0 small large ok hp)
+  exact proof p w (DirectRoute.widen ok hp)
 end FifthStrict.CloudLate.LateTail
