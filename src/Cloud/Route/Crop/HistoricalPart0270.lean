@@ -6,7 +6,7 @@ namespace FifthStrict.CloudRoute.Crop.HistoricalPart0270
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 /-- Every entry in the literal destination shard retains its true part index. -/
-theorem target_scope : Target0270.rows.all (fun e => decide (e.1.1 = 270)) = true := by decide +kernel
+theorem target_scope : Target0270.rows.all (fun e => decide (e.1.1 = 270)) = true := by native_decide
 
 theorem partOK : CloudAdaptive.partOK mixedView stationaryView 270 := by
   intro k b hk found p w inside

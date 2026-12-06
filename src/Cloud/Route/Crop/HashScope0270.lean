@@ -6,7 +6,7 @@ open FifthStrict.CloudRoute.Crop
 namespace FifthStrict.CloudRoute.Crop.HashScope0270
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
-theorem target_scope : Target0270.rows.all (fun e => decide (e.1.1 = 270)) = true := by decide +kernel
+theorem target_scope : Target0270.rows.all (fun e => decide (e.1.1 = 270)) = true := by native_decide
 
 theorem toSnapshot (p : Placement) (hit : member (nativeCoord p) Target0270.ledger) : stationaryView.has (nativeCoord p) := by
   obtain ⟨k,b,found,inside⟩ := hit

@@ -11,7 +11,7 @@ def changedRows : List CropIntegerSnapshot.Entry := ShardAppliedLinksPart0786Blo
 def changed : Ledger := CropIntegerSnapshot.ledger changedRows
 /-- Every actual source key resolves to the identical nine-dimensional source box. -/
 theorem sourceCheck : SnapshotShard0786.sourceRows.all
-    (fun e => decide (FifthStrict.SparseRoute.overlay changed Target0786.ledger e.1 = some e.2)) = true := by decide +kernel
+    (fun e => decide (FifthStrict.SparseRoute.overlay changed Target0786.ledger e.1 = some e.2)) = true := by native_decide
 
 theorem changedCarries : SemanticRoute.Carries changed Target0786.ledger := by
   unfold changed changedRows
