@@ -24,6 +24,7 @@ MAX_ARTIFACT_BYTES = 500_000_000
 VOLUME_BYTES = 440_000_000
 MAX_DOWNLOAD_BYTES = 6*1024**3
 BASE_SPLIT_LEVEL = 45
+BASE_SPLIT_LEVEL_2 = 57
 
 def stamp():
     return datetime.now(UTC).isoformat()
@@ -154,6 +155,8 @@ def restore(directories, work, modules, manifest_sha, budget, fetch=None, volume
         insist(receipt['manifest']==manifest_sha and receipt['owner']==owner, f"Wrong artifact identity: {directory}")
         if owner=='base-1':
             expected={n for n,m in modules.items() if m['owner']=='base' and m['topo_level']<=BASE_SPLIT_LEVEL}
+        elif owner=='base-2':
+            expected={n for n,m in modules.items() if m['owner']=='base' and m['topo_level']<=BASE_SPLIT_LEVEL_2}
         else:
             expected={n for n,m in modules.items() if m['owner']==owner}
         insist(set(receipt['modules'])==expected and not expected & records.keys(),f"Wrong module partition in {directory}")
@@ -238,7 +241,7 @@ def stage(args,root,doc,manifest_sha):
     lib.mkdir()
     env,version=lean_env(root,lib,args,doc)
     print(dumps(dict(owner=owner,manifest_sha256=manifest_sha,toolchain=version,jobs=args.jobs)),flush=True)
-    inbound=[] if owner in ('base','base-1') else (['base-1'] if owner=='base-2' else ['base'])
+    inbound=[] if owner in ('base','base-1') else (['base-1'] if owner=='base-2' else (['base-2'] if owner=='base-3' else ['base']))
     if owner=='join':
         inbound.extend(range(doc['shards']))
     def transferred(o):
@@ -251,14 +254,17 @@ def stage(args,root,doc,manifest_sha):
     if owner=='base-1':
         entries=[m for m in doc['modules'] if m['owner']=='base' and m['topo_level']<=BASE_SPLIT_LEVEL]
     elif owner=='base-2':
-        entries=[m for m in doc['modules'] if m['owner']=='base' and m['topo_level']>BASE_SPLIT_LEVEL]
+        entries=[m for m in doc['modules'] if m['owner']=='base' and BASE_SPLIT_LEVEL<m['topo_level']<=BASE_SPLIT_LEVEL_2]
+    elif owner=='base-3':
+        entries=[m for m in doc['modules'] if m['owner']=='base' and m['topo_level']>BASE_SPLIT_LEVEL_2]
     else:
         entries=[m for m in doc['modules'] if m['owner']==owner]
     owned=compile_owned(root,work,entries,modules,args,env)
-    if owner=='base-2':
+    if owner in ('base-2','base-3'):
         merged=dict(prior)
         merged.update(owned)
-        receipt=dict(schema=1,owner='base',manifest=manifest_sha,toolchain=version,modules=merged)
+        out_owner='base-2' if owner=='base-2' else 'base'
+        receipt=dict(schema=1,owner=out_owner,manifest=manifest_sha,toolchain=version,modules=merged)
         bundle(work,receipt,args.volume_bytes,args.max_download_bytes)
         return
     receipt=dict(schema=1,owner=owner,manifest=manifest_sha,toolchain=version,modules=owned)
@@ -275,8 +281,8 @@ def stage(args,root,doc,manifest_sha):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('internal',nargs='?',choices=['plan','externals','base','base-1','base-2','shard','join'])
-    p.add_argument('--stage',choices=['base','base-1','base-2','leaves','final'])
+    p.add_argument('internal',nargs='?',choices=['plan','externals','base','base-1','base-2','base-3','shard','join'])
+    p.add_argument('--stage',choices=['base','base-1','base-2','base-3','leaves','final'])
     p.add_argument('--shard',help='Zero-based k/N; N must match the validated manifest')
     p.add_argument('--root',type=Path,default=Path('.'))
     p.add_argument('--manifest',type=Path,default=Path('build-manifest.json'))
@@ -294,7 +300,7 @@ def main():
     root=a.root.resolve()
     insist((a.internal is None)!=(a.stage is None),'Provide exactly one stage')
     public=a.stage
-    a.stage=a.internal or {'base':'base','base-1':'base-1','base-2':'base-2','leaves':'shard','final':'join'}[public]
+    a.stage=a.internal or {'base':'base','base-1':'base-1','base-2':'base-2','base-3':'base-3','leaves':'shard','final':'join'}[public]
     if a.shard is not None:
         insist(public=='leaves' and a.k is None and a.n is None,'--shard applies only to --stage leaves')
         match=re.fullmatch(r'(0|[1-9]\d*)/([1-9]\d*)',a.shard)

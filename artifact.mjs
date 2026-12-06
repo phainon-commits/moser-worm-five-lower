@@ -3,7 +3,7 @@ import {readdir, stat} from 'node:fs/promises'
 import {join, resolve} from 'node:path'
 
 const [mode, owner, arg, destination] = process.argv.slice(2)
-if (!/^(base|base-1|lane-[0-9]{2})$/.test(owner)) throw Error('Invalid owner')
+if (!/^(base|base-1|base-2|lane-[0-9]{2})$/.test(owner)) throw Error('Invalid owner')
 const client = new DefaultArtifactClient()
 const tag = file => {
   if (!/^(receipt\.json|objects-[0-9]{4}\.zip)$/.test(file)) throw Error('Invalid volume')
