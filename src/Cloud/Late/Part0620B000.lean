@@ -11,7 +11,7 @@ theorem row0 : Reaches b0 :=
   SemanticRoute.closed_root CloudMiddle.LateFirstP0620B000.areaR00
 def b1 : Box := [(9432317002704587,14148475504056880),(261746796825052290,268821034577080730),(0,14148475504056880),(8159090380113834,9518938776799473),(2152720621883097,4305441243766194),(0,5439393586742556),(4305441243766194,8610882487532388),(-5439393586742557,0),(-2152720621883098,0)]
 theorem row1 : Reaches b1 :=
-  land b1 b1 (620,105,1,0) (by decide +kernel) (by decide +kernel)
+  land b1 b1 (620,105,1,0) (by native_decide) (by native_decide)
 def batch000 : List (WormCoverage.Historical.Later.SourceId × Box) := [((620,105,0,0),b0),((620,105,1,0),b1)]
 theorem batchGood000 : Good batch000 :=
   goodCons _ _ (row0) (goodCons _ _ (row1) (goodNil))
