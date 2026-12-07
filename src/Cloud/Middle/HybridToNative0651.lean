@@ -21,7 +21,7 @@ def rows002 : List (WormCoverage.Historical.Later.SourceId × Box) := [((651,324
 theorem okrows002 : ∀ x ∈ rows002, hybridView.lookup x.1 = some x.2 ∧
     (∀ p w, Endpoint.NativeInside p x.2 → U4 < normArea5 p w ∨ native3View.has (nativeCoord p)) :=
   (List.forall_mem_cons.mpr ⟨⟨FifthStrict.CloudMiddle.Native3P0651B002.source_R00,FifthStrict.CloudMiddle.Native3P0651B002.areaR00⟩,(by simp)⟩)
-def rows : List (WormCoverage.Historical.Later.SourceId × Box) := rows000 ++ rows001 ++ rows002
+def rows : List (WormCoverage.Historical.Later.SourceId × Box) := rows000 ++ (rows001 ++ (rows002))
 theorem rows_sound : ∀ x ∈ rows, hybridView.lookup x.1 = some x.2 ∧
     (∀ p w, Endpoint.NativeInside p x.2 → U4 < normArea5 p w ∨ native3View.has (nativeCoord p)) := by
   simp only [rows, List.forall_mem_append]
