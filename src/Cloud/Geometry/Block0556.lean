@@ -48,6 +48,6 @@ def p2 : List Cut := [⟨16389,[(73100456770960552,74279496396298625),(345753370
 theorem p2_ok (h : OpenCuts) : Sound p2 :=
   (cons_ok (FifthStrict.CloudFourWeightedCorner0050.area16389) (cons_ok (FifthStrict.CloudFourWeightedCorner0332.area17006) (cons_ok (FifthStrict.CloudFourWeightedCorner0284.area26114) (cons_ok (FifthStrict.CloudFourWeightedCorner0064.area27477) (cons_ok (FifthStrict.CloudFourWeightedFloor0191.area35229) nil_ok)))))
 theorem sound (h : OpenCuts) : Sound TerminalIntegerCutBlock0556.catalog.toList := by
-  change Sound (p0 ++ p1 ++ p2 ++ [])
+  change Sound (p0 ++ (p1 ++ (p2 ++ ([]))))
   exact (append_ok (p0_ok h) (append_ok (p1_ok h) (append_ok (p2_ok h) nil_ok)))
 end FifthStrict.CloudGeometry.Block0556

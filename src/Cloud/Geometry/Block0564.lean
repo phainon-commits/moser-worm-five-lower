@@ -47,6 +47,6 @@ def p1 : List Cut := [⟨27446,[(16506554754733027,18864634005409174),(353711887
 theorem p1_ok (h : OpenCuts) : Sound p1 :=
   (cons_ok (FifthStrict.CloudFourWeightedCorner0461.area27446) (cons_ok (FifthStrict.CloudFourWeightedFloor0552.area30374) (cons_ok (FifthStrict.CloudFourWeightedCorner0721.area30428) (cons_ok (FifthStrict.CloudFourWeightedFloor0365.area32077) (cons_ok (FifthStrict.CloudFourWeightedCorner0557.area32079) (cons_ok (FifthStrict.CloudFourWeightedCorner0182.area32082) (cons_ok (FifthStrict.CloudFourTree32083.arean) (cons_ok (FifthStrict.CloudFourWeightedFloor0587.area33956) (cons_ok (FifthStrict.CloudFourWeightedCorner0139.area33957) (cons_ok (FifthStrict.CloudFourWeightedFloor0587.area33958) (cons_ok (FifthStrict.CloudFourWeightedFloor0588.area34050) (cons_ok (FifthStrict.CloudFourWeightedFloor0386.area34051) (cons_ok (FifthStrict.CloudFourWeightedFloor0386.area34052) (cons_ok (FifthStrict.CloudFourPrimaryFloor0062.area35283) (cons_ok (FifthStrict.CloudFourWeightedFloor0192.area35284) nil_ok)))))))))))))))
 theorem sound (h : OpenCuts) : Sound TerminalIntegerCutBlock0564.catalog.toList := by
-  change Sound (p0 ++ p1 ++ [])
+  change Sound (p0 ++ (p1 ++ ([])))
   exact (append_ok (p0_ok h) (append_ok (p1_ok h) nil_ok))
 end FifthStrict.CloudGeometry.Block0564
