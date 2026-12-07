@@ -11,7 +11,7 @@ def boxR00 : Box := [(73100456770960552,75458536021636699),(344869090411386463,3
 
 def ruleR00 : FullHigh.Rule := .corner [⟨⟨72057594037927936,[8, 5, 0, 6, 2, 7, 1]⟩,.terminal⟩] .done
 
-theorem geometryR00 : EfficientHigh.check ruleR00 boxR00 = true := by decide +kernel
+theorem geometryR00 : EfficientHigh.check ruleR00 boxR00 = true := by native_decide
 
 theorem areaR00 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR00) : U4 < normArea5 p w :=
@@ -23,7 +23,7 @@ def boxR01 : Box := [(66026219018932111,70742377520284405),(344869090411386463,3
 
 def ruleR01 : FullHigh.Rule := .corner [⟨⟨50088277704516352,[7, 1, 8, 5, 0, 6, 2]⟩,.terminal⟩,⟨⟨11216538516903424,[4, 0, 6, 2, 7, 10, 11]⟩,.terminal⟩,⟨⟨10752777816508160,[1, 4, 0, 6, 2, 7, 10]⟩,.terminal⟩] .done
 
-theorem geometryR01 : EfficientHigh.check ruleR01 boxR01 = true := by decide +kernel
+theorem geometryR01 : EfficientHigh.check ruleR01 boxR01 = true := by native_decide
 
 theorem areaR01 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR01) : U4 < normArea5 p w :=
@@ -35,7 +35,7 @@ def boxR02 : Box := [(66026219018932111,70742377520284405),(346637649849393573,3
 
 def ruleR02 : FullHigh.Rule := .corner [⟨⟨2065178253074944,[7, 1, 11, 4, 0, 9, 6, 2]⟩,.terminal⟩,⟨⟨46775308171974144,[7, 1, 8, 5, 0, 6, 2]⟩,.terminal⟩,⟨⟨23217107612878848,[7, 1, 11, 4, 0, 6, 2]⟩,.terminal⟩] .done
 
-theorem geometryR02 : EfficientHigh.check ruleR02 boxR02 = true := by decide +kernel
+theorem geometryR02 : EfficientHigh.check ruleR02 boxR02 = true := by native_decide
 
 theorem areaR02 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR02) : U4 < normArea5 p w :=
@@ -47,7 +47,7 @@ def boxR03 : Box := [(66026219018932111,70742377520284405),(346637649849393573,3
 
 def ruleR03 : FullHigh.Rule := .corner [⟨⟨25282285865954048,[7, 1, 11, 4, 0, 9, 6, 2]⟩,.terminal⟩,⟨⟨46775308171973888,[7, 1, 8, 5, 0, 6, 2]⟩,.terminal⟩] .done
 
-theorem geometryR03 : EfficientHigh.check ruleR03 boxR03 = true := by decide +kernel
+theorem geometryR03 : EfficientHigh.check ruleR03 boxR03 = true := by native_decide
 
 theorem areaR03 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR03) : U4 < normArea5 p w :=
@@ -59,7 +59,7 @@ def boxR04 : Box := [(71921417145622478,73100456770960552),(348406209287400683,3
 
 def ruleR04 : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 10, 1, 12]⟩,(.rotate 1 .terminal)⟩] .done
 
-theorem geometryR04 : EfficientHigh.check ruleR04 boxR04 = true := by decide +kernel
+theorem geometryR04 : EfficientHigh.check ruleR04 boxR04 = true := by native_decide
 
 theorem areaR04 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR04) : U4 < normArea5 p w :=
@@ -71,7 +71,7 @@ def boxR05 : Box := [(73100456770960552,75458536021636699),(348848349146902460,3
 
 def ruleR05 : FullHigh.Rule := .corner [⟨⟨37723702535207936,[2, 7, 1, 11, 4, 0, 9, 6]⟩,.terminal⟩,⟨⟨34333891502720000,[6, 2, 7, 10, 1, 11, 8, 4, 0]⟩,.terminal⟩] .done
 
-theorem geometryR05 : EfficientHigh.check ruleR05 boxR05 = true := by decide +kernel
+theorem geometryR05 : EfficientHigh.check ruleR05 boxR05 = true := by native_decide
 
 theorem areaR05 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR05) : U4 < normArea5 p w :=
@@ -83,7 +83,7 @@ def boxR06 : Box := [(73100456770960552,75458536021636699),(348406209287400683,3
 
 def ruleR06 : FullHigh.Rule := .corner [⟨⟨37770282606270976,[2, 7, 1, 11, 4, 0, 9, 6]⟩,.terminal⟩,⟨⟨34287311431656960,[6, 2, 7, 10, 1, 11, 8, 4, 0]⟩,.terminal⟩] .done
 
-theorem geometryR06 : EfficientHigh.check ruleR06 boxR06 = true := by decide +kernel
+theorem geometryR06 : EfficientHigh.check ruleR06 boxR06 = true := by native_decide
 
 theorem areaR06 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR06) : U4 < normArea5 p w :=
@@ -99,7 +99,7 @@ def boxR07LL : Box := [(73100456770960552,75458536021636699),(346637649849393573
 
 def ruleR07LL : FullHigh.Rule := .corner [⟨⟨61329810812109568,[7, 1, 3, 4, 0, 6, 2]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩,⟨⟨8171688549285376,[7, 1, 8, 4, 0, 6, 2]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩,⟨⟨2556094676532992,[4, 0, 6, 2, 7, 1]⟩,.terminal⟩] .done
 
-theorem geometryR07LL : EfficientHigh.check ruleR07LL boxR07LL = true := by decide +kernel
+theorem geometryR07LL : EfficientHigh.check ruleR07LL boxR07LL = true := by native_decide
 
 theorem areaR07LL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR07LL) : U4 < normArea5 p w :=
@@ -111,7 +111,7 @@ def boxR07LRL : Box := [(73100456770960552,75458536021636699),(34663764984939357
 
 def ruleR07LRL : FullHigh.Rule := .corner [⟨⟨9232200119161600,[7, 1, 11, 4, 0, 9, 6, 2]⟩,.terminal⟩,⟨⟨62825393918766336,[7, 1, 3, 4, 0, 6, 2]⟩,.terminal⟩] .done
 
-theorem geometryR07LRL : EfficientHigh.check ruleR07LRL boxR07LRL = true := by decide +kernel
+theorem geometryR07LRL : EfficientHigh.check ruleR07LRL boxR07LRL = true := by native_decide
 
 theorem areaR07LRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR07LRL) : U4 < normArea5 p w :=
@@ -123,7 +123,7 @@ def boxR07LRRL : Box := [(73100456770960552,75458536021636699),(3484062092874006
 
 def ruleR07LRRL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 1, 11, 4]⟩,(.rotate 4 .terminal)⟩] .done
 
-theorem geometryR07LRRL : EfficientHigh.check ruleR07LRRL boxR07LRRL = true := by decide +kernel
+theorem geometryR07LRRL : EfficientHigh.check ruleR07LRRL boxR07LRRL = true := by native_decide
 
 theorem areaR07LRRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR07LRRL) : U4 < normArea5 p w :=
@@ -133,7 +133,7 @@ def boxR07LRRR : Box := [(73100456770960552,75458536021636699),(3484062092874006
 
 def ruleR07LRRR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 4]⟩,(.rotate 7 .terminal)⟩] .done
 
-theorem geometryR07LRRR : EfficientHigh.check ruleR07LRRR boxR07LRRR = true := by decide +kernel
+theorem geometryR07LRRR : EfficientHigh.check ruleR07LRRR boxR07LRRR = true := by native_decide
 
 theorem areaR07LRRR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR07LRRR) : U4 < normArea5 p w :=
@@ -161,7 +161,7 @@ def boxR07R : Box := [(73100456770960552,75458536021636699),(346637649849393573,
 
 def ruleR07R : FullHigh.Rule := .corner [⟨⟨61329810812109568,[7, 1, 3, 4, 0, 6, 2]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩,⟨⟨8171688549285376,[7, 1, 8, 4, 0, 6, 2]⟩,(.cut 0 3 true (.side 1 true) .terminal .terminal)⟩,⟨⟨2556094676532992,[4, 0, 6, 2, 7, 1]⟩,.terminal⟩] .done
 
-theorem geometryR07R : EfficientHigh.check ruleR07R boxR07R = true := by decide +kernel
+theorem geometryR07R : EfficientHigh.check ruleR07R boxR07R = true := by native_decide
 
 theorem areaR07R (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR07R) : U4 < normArea5 p w :=
@@ -183,7 +183,7 @@ def boxR08LL : Box := [(73100456770960552,75458536021636699),(346637649849393573
 
 def ruleR08LL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR08LL : EfficientHigh.check ruleR08LL boxR08LL = true := by decide +kernel
+theorem geometryR08LL : EfficientHigh.check ruleR08LL boxR08LL = true := by native_decide
 
 theorem areaR08LL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LL) : U4 < normArea5 p w :=
@@ -197,7 +197,7 @@ def boxR08LRLL : Box := [(73100456770960552,74279496396298625),(3466376498493935
 
 def ruleR08LRLL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 1, 11, 4]⟩,(.rotate 7 .terminal)⟩] .done
 
-theorem geometryR08LRLL : EfficientHigh.check ruleR08LRLL boxR08LRLL = true := by decide +kernel
+theorem geometryR08LRLL : EfficientHigh.check ruleR08LRLL boxR08LRLL = true := by native_decide
 
 theorem areaR08LRLL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRLL) : U4 < normArea5 p w :=
@@ -207,7 +207,7 @@ def boxR08LRLR : Box := [(73100456770960552,74279496396298625),(3466376498493935
 
 def ruleR08LRLR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 4]⟩,(.rotate 8 .terminal)⟩] .done
 
-theorem geometryR08LRLR : EfficientHigh.check ruleR08LRLR boxR08LRLR = true := by decide +kernel
+theorem geometryR08LRLR : EfficientHigh.check ruleR08LRLR boxR08LRLR = true := by native_decide
 
 theorem areaR08LRLR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRLR) : U4 < normArea5 p w :=
@@ -227,7 +227,7 @@ def boxR08LRRLL : Box := [(74279496396298625,75458536021636699),(346637649849393
 
 def ruleR08LRRLL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR08LRRLL : EfficientHigh.check ruleR08LRRLL boxR08LRRLL = true := by decide +kernel
+theorem geometryR08LRRLL : EfficientHigh.check ruleR08LRRLL boxR08LRRLL = true := by native_decide
 
 theorem areaR08LRRLL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLL) : U4 < normArea5 p w :=
@@ -239,7 +239,7 @@ def boxR08LRRLRL : Box := [(74279496396298625,75458536021636699),(34663764984939
 
 def ruleR08LRRLRL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR08LRRLRL : EfficientHigh.check ruleR08LRRLRL boxR08LRRLRL = true := by decide +kernel
+theorem geometryR08LRRLRL : EfficientHigh.check ruleR08LRRLRL boxR08LRRLRL = true := by native_decide
 
 theorem areaR08LRRLRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLRL) : U4 < normArea5 p w :=
@@ -251,7 +251,7 @@ def boxR08LRRLRRL : Box := [(74279496396298625,75458536021636699),(3484062092874
 
 def ruleR08LRRLRRL : FullHigh.Rule := .corner [⟨⟨3625399581246464,[4, 0, 9, 6, 2, 7, 1, 11]⟩,.terminal⟩,⟨⟨66958236201292288,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩,⟨⟨1473958255389184,[2, 1, 11, 4, 0, 9, 6]⟩,.terminal⟩] .done
 
-theorem geometryR08LRRLRRL : EfficientHigh.check ruleR08LRRLRRL boxR08LRRLRRL = true := by decide +kernel
+theorem geometryR08LRRLRRL : EfficientHigh.check ruleR08LRRLRRL boxR08LRRLRRL = true := by native_decide
 
 theorem areaR08LRRLRRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLRRL) : U4 < normArea5 p w :=
@@ -267,7 +267,7 @@ def boxR08LRRLRRRLLL : Box := [(74279496396298625,74869016208967662),(3492904890
 
 def ruleR08LRRLRRRLLL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 1, 11, 4]⟩,.terminal⟩] .done
 
-theorem geometryR08LRRLRRRLLL : EfficientHigh.check ruleR08LRRLRRRLLL boxR08LRRLRRRLLL = true := by decide +kernel
+theorem geometryR08LRRLRRRLLL : EfficientHigh.check ruleR08LRRLRRRLLL boxR08LRRLRRRLLL = true := by native_decide
 
 theorem areaR08LRRLRRRLLL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLRRRLLL) : U4 < normArea5 p w :=
@@ -279,7 +279,7 @@ def boxR08LRRLRRRLLRL : Box := [(74869016208967662,75458536021636699),(349290489
 
 def ruleR08LRRLRRRLLRL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR08LRRLRRRLLRL : EfficientHigh.check ruleR08LRRLRRRLLRL boxR08LRRLRRRLLRL = true := by decide +kernel
+theorem geometryR08LRRLRRRLLRL : EfficientHigh.check ruleR08LRRLRRRLLRL boxR08LRRLRRRLLRL = true := by native_decide
 
 theorem areaR08LRRLRRRLLRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLRRRLLRL) : U4 < normArea5 p w :=
@@ -289,7 +289,7 @@ def boxR08LRRLRRRLLRR : Box := [(74869016208967662,75458536021636699),(349732628
 
 def ruleR08LRRLRRRLLRR : FullHigh.Rule := .corner [⟨⟨3706218571220736,[0, 9, 6, 2, 7, 1, 11, 4]⟩,.terminal⟩,⟨⟨66714147421737216,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩,⟨⟨1637228044969984,[0, 9, 6, 2, 1, 11, 4]⟩,.terminal⟩] (.branch (0,1) (.branch (1,1) .done (.branch (2,3) (.branch (2,1) (.branch (2,0) .done (.branch (0,0) .done .done)) .done) .done)) .done)
 
-theorem geometryR08LRRLRRRLLRR : EfficientHigh.check ruleR08LRRLRRRLLRR boxR08LRRLRRRLLRR = true := by decide +kernel
+theorem geometryR08LRRLRRRLLRR : EfficientHigh.check ruleR08LRRLRRRLLRR boxR08LRRLRRRLLRR = true := by native_decide
 
 theorem areaR08LRRLRRRLLRR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLRRRLLRR) : U4 < normArea5 p w :=
@@ -311,7 +311,7 @@ def boxR08LRRLRRRLR : Box := [(74279496396298625,75458536021636699),(34929048900
 
 def ruleR08LRRLRRRLR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR08LRRLRRRLR : EfficientHigh.check ruleR08LRRLRRRLR boxR08LRRLRRRLR = true := by decide +kernel
+theorem geometryR08LRRLRRRLR : EfficientHigh.check ruleR08LRRLRRRLR boxR08LRRLRRRLR = true := by native_decide
 
 theorem areaR08LRRLRRRLR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLRRRLR) : U4 < normArea5 p w :=
@@ -327,7 +327,7 @@ def boxR08LRRLRRRR : Box := [(74279496396298625,75458536021636699),(349290489006
 
 def ruleR08LRRLRRRR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 1, 11, 4]⟩,(.rotate 7 .terminal)⟩] .done
 
-theorem geometryR08LRRLRRRR : EfficientHigh.check ruleR08LRRLRRRR boxR08LRRLRRRR = true := by decide +kernel
+theorem geometryR08LRRLRRRR : EfficientHigh.check ruleR08LRRLRRRR boxR08LRRLRRRR = true := by native_decide
 
 theorem areaR08LRRLRRRR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRLRRRR) : U4 < normArea5 p w :=
@@ -361,7 +361,7 @@ def boxR08LRRR : Box := [(74279496396298625,75458536021636699),(3466376498493935
 
 def ruleR08LRRR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 4]⟩,(.rotate 8 .terminal)⟩] .done
 
-theorem geometryR08LRRR : EfficientHigh.check ruleR08LRRR boxR08LRRR = true := by decide +kernel
+theorem geometryR08LRRR : EfficientHigh.check ruleR08LRRR boxR08LRRR = true := by native_decide
 
 theorem areaR08LRRR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08LRRR) : U4 < normArea5 p w :=
@@ -389,7 +389,7 @@ def boxR08R : Box := [(73100456770960552,75458536021636699),(346637649849393573,
 
 def ruleR08R : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR08R : EfficientHigh.check ruleR08R boxR08R = true := by decide +kernel
+theorem geometryR08R : EfficientHigh.check ruleR08R boxR08R = true := by native_decide
 
 theorem areaR08R (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR08R) : U4 < normArea5 p w :=
@@ -411,7 +411,7 @@ def boxR09LL : Box := [(73100456770960552,75458536021636699),(346637649849393573
 
 def ruleR09LL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR09LL : EfficientHigh.check ruleR09LL boxR09LL = true := by decide +kernel
+theorem geometryR09LL : EfficientHigh.check ruleR09LL boxR09LL = true := by native_decide
 
 theorem areaR09LL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR09LL) : U4 < normArea5 p w :=
@@ -425,7 +425,7 @@ def boxR09LRLL : Box := [(73100456770960552,74279496396298625),(3466376498493935
 
 def ruleR09LRLL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 1, 11, 4]⟩,(.rotate 6 .terminal)⟩] .done
 
-theorem geometryR09LRLL : EfficientHigh.check ruleR09LRLL boxR09LRLL = true := by decide +kernel
+theorem geometryR09LRLL : EfficientHigh.check ruleR09LRLL boxR09LRLL = true := by native_decide
 
 theorem areaR09LRLL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR09LRLL) : U4 < normArea5 p w :=
@@ -435,7 +435,7 @@ def boxR09LRLR : Box := [(73100456770960552,74279496396298625),(3466376498493935
 
 def ruleR09LRLR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 4]⟩,(.rotate 8 .terminal)⟩] .done
 
-theorem geometryR09LRLR : EfficientHigh.check ruleR09LRLR boxR09LRLR = true := by decide +kernel
+theorem geometryR09LRLR : EfficientHigh.check ruleR09LRLR boxR09LRLR = true := by native_decide
 
 theorem areaR09LRLR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR09LRLR) : U4 < normArea5 p w :=
@@ -453,7 +453,7 @@ def boxR09LRRL : Box := [(74279496396298625,75458536021636699),(3466376498493935
 
 def ruleR09LRRL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 1, 11, 4]⟩,(.rotate 7 .terminal)⟩] .done
 
-theorem geometryR09LRRL : EfficientHigh.check ruleR09LRRL boxR09LRRL = true := by decide +kernel
+theorem geometryR09LRRL : EfficientHigh.check ruleR09LRRL boxR09LRRL = true := by native_decide
 
 theorem areaR09LRRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR09LRRL) : U4 < normArea5 p w :=
@@ -463,7 +463,7 @@ def boxR09LRRR : Box := [(74279496396298625,75458536021636699),(3466376498493935
 
 def ruleR09LRRR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 4]⟩,(.rotate 8 .terminal)⟩] .done
 
-theorem geometryR09LRRR : EfficientHigh.check ruleR09LRRR boxR09LRRR = true := by decide +kernel
+theorem geometryR09LRRR : EfficientHigh.check ruleR09LRRR boxR09LRRR = true := by native_decide
 
 theorem areaR09LRRR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR09LRRR) : U4 < normArea5 p w :=
@@ -491,7 +491,7 @@ def boxR09R : Box := [(73100456770960552,75458536021636699),(346637649849393573,
 
 def ruleR09R : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 1, 3, 4]⟩,.terminal⟩] .done
 
-theorem geometryR09R : EfficientHigh.check ruleR09R boxR09R = true := by decide +kernel
+theorem geometryR09R : EfficientHigh.check ruleR09R boxR09R = true := by native_decide
 
 theorem areaR09R (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR09R) : U4 < normArea5 p w :=
@@ -509,7 +509,7 @@ def boxR10 : Box := [(73100456770960552,75458536021636699),(348406209287400683,3
 
 def ruleR10 : FullHigh.Rule := .corner [⟨⟨69112826382625280,[0, 6, 2, 7, 10, 1, 11, 8, 5]⟩,(.cut 0 4 true (.side 6 true) .terminal (.cut 0 3 true (.side 1 true) .terminal .terminal))⟩,⟨⟨262020829736704,[6, 2, 10, 1, 8, 4, 12, 0]⟩,(.cut 0 4 true (.side 2 true) .terminal .terminal)⟩,⟨⟨2682746825565952,[6, 2, 7, 10, 1, 8, 12, 0]⟩,(.cut 2 6 true (.side 10 true) .terminal .terminal)⟩] (.branch (2,0) .done .done)
 
-theorem geometryR10 : EfficientHigh.check ruleR10 boxR10 = true := by decide +kernel
+theorem geometryR10 : EfficientHigh.check ruleR10 boxR10 = true := by native_decide
 
 theorem areaR10 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR10) : U4 < normArea5 p w :=
@@ -521,7 +521,7 @@ def boxR11 : Box := [(71921417145622478,73100456770960552),(348406209287400683,3
 
 def ruleR11 : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 7, 10, 1, 8, 5, 4, 12]⟩,(.rotate 1 .terminal)⟩] .done
 
-theorem geometryR11 : EfficientHigh.check ruleR11 boxR11 = true := by decide +kernel
+theorem geometryR11 : EfficientHigh.check ruleR11 boxR11 = true := by native_decide
 
 theorem areaR11 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR11) : U4 < normArea5 p w :=
@@ -533,7 +533,7 @@ def boxR12 : Box := [(73100456770960552,75458536021636699),(346637649849393573,3
 
 def ruleR12 : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 10, 1, 8, 5, 12]⟩,(.rotate 1 .terminal)⟩] .done
 
-theorem geometryR12 : EfficientHigh.check ruleR12 boxR12 = true := by decide +kernel
+theorem geometryR12 : EfficientHigh.check ruleR12 boxR12 = true := by native_decide
 
 theorem areaR12 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR12) : U4 < normArea5 p w :=
@@ -549,7 +549,7 @@ def boxR13LL : Box := [(73100456770960552,75458536021636699),(346637649849393573
 
 def ruleR13LL : FullHigh.Rule := .corner [⟨⟨70137190524111360,[8, 5, 0, 6, 2, 7, 1]⟩,.terminal⟩,⟨⟨1920403513816576,[1, 8, 5, 0, 6, 2]⟩,.terminal⟩] .done
 
-theorem geometryR13LL : EfficientHigh.check ruleR13LL boxR13LL = true := by decide +kernel
+theorem geometryR13LL : EfficientHigh.check ruleR13LL boxR13LL = true := by native_decide
 
 theorem areaR13LL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR13LL) : U4 < normArea5 p w :=
@@ -561,7 +561,7 @@ def boxR13LRL : Box := [(73100456770960552,75458536021636699),(34663764984939357
 
 def ruleR13LRL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 2, 7, 1, 11, 5]⟩,(.rotate 3 .terminal)⟩] .done
 
-theorem geometryR13LRL : EfficientHigh.check ruleR13LRL boxR13LRL = true := by decide +kernel
+theorem geometryR13LRL : EfficientHigh.check ruleR13LRL boxR13LRL = true := by native_decide
 
 theorem areaR13LRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR13LRL) : U4 < normArea5 p w :=
@@ -573,7 +573,7 @@ def boxR13LRRL : Box := [(73100456770960552,75458536021636699),(3470797897088953
 
 def ruleR13LRRL : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 2, 7, 10, 1, 11, 5]⟩,.terminal⟩] .done
 
-theorem geometryR13LRRL : EfficientHigh.check ruleR13LRRL boxR13LRRL = true := by decide +kernel
+theorem geometryR13LRRL : EfficientHigh.check ruleR13LRRL boxR13LRRL = true := by native_decide
 
 theorem areaR13LRRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR13LRRL) : U4 < normArea5 p w :=
@@ -583,7 +583,7 @@ def boxR13LRRR : Box := [(73100456770960552,75458536021636699),(3470797897088953
 
 def ruleR13LRRR : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 9, 2, 7, 1, 11, 5]⟩,(.rotate 3 .terminal)⟩] .done
 
-theorem geometryR13LRRR : EfficientHigh.check ruleR13LRRR boxR13LRRR = true := by decide +kernel
+theorem geometryR13LRRR : EfficientHigh.check ruleR13LRRR boxR13LRRR = true := by native_decide
 
 theorem areaR13LRRR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR13LRRR) : U4 < normArea5 p w :=
@@ -611,7 +611,7 @@ def boxR13R : Box := [(73100456770960552,75458536021636699),(346637649849393573,
 
 def ruleR13R : FullHigh.Rule := .corner [⟨⟨70137190524111360,[8, 5, 0, 6, 2, 7, 1]⟩,.terminal⟩,⟨⟨1920403513816576,[1, 8, 5, 0, 6, 2]⟩,.terminal⟩] .done
 
-theorem geometryR13R : EfficientHigh.check ruleR13R boxR13R = true := by decide +kernel
+theorem geometryR13R : EfficientHigh.check ruleR13R boxR13R = true := by native_decide
 
 theorem areaR13R (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR13R) : U4 < normArea5 p w :=
@@ -631,7 +631,7 @@ def boxR14L : Box := [(73100456770960552,75458536021636699),(346637649849393573,
 
 def ruleR14L : FullHigh.Rule := .corner [⟨⟨40499716704738816,[8, 5, 12, 0, 9, 6, 2, 7, 10, 1]⟩,(.cut 0 5 true (.side 5 true) (.cut 1 4 true (.side 12 true) .terminal .terminal) (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩,⟨⟨26969568942875904,[7, 1, 11, 8, 5, 12, 0, 6, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 12 true) .terminal .terminal))⟩,⟨⟨4588308390313216,[8, 5, 12, 0, 6, 2, 7, 10, 1]⟩,(.cut 0 4 true (.side 5 true) .terminal (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩] .done
 
-theorem geometryR14L : EfficientHigh.check ruleR14L boxR14L = true := by decide +kernel
+theorem geometryR14L : EfficientHigh.check ruleR14L boxR14L = true := by native_decide
 
 theorem areaR14L (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR14L) : U4 < normArea5 p w :=
@@ -645,7 +645,7 @@ def boxR14RLL : Box := [(73100456770960552,75458536021636699),(34663764984939357
 
 def ruleR14RLL : FullHigh.Rule := .corner [⟨⟨40499716704738816,[8, 5, 12, 0, 9, 6, 2, 7, 10, 1]⟩,(.cut 0 5 true (.side 5 true) (.cut 1 4 true (.side 12 true) .terminal .terminal) (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩,⟨⟨26969568942875904,[7, 1, 11, 8, 5, 12, 0, 6, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 12 true) .terminal .terminal))⟩,⟨⟨4588308390313216,[8, 5, 12, 0, 6, 2, 7, 10, 1]⟩,(.cut 0 4 true (.side 5 true) .terminal (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩] .done
 
-theorem geometryR14RLL : EfficientHigh.check ruleR14RLL boxR14RLL = true := by decide +kernel
+theorem geometryR14RLL : EfficientHigh.check ruleR14RLL boxR14RLL = true := by native_decide
 
 theorem areaR14RLL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR14RLL) : U4 < normArea5 p w :=
@@ -659,7 +659,7 @@ def boxR14RLRLL : Box := [(73100456770960552,75458536021636699),(346637649849393
 
 def ruleR14RLRLL : FullHigh.Rule := .corner [⟨⟨23679348782180096,[8, 5, 12, 0, 9, 6, 2, 7, 10, 1]⟩,.terminal⟩,⟨⟨21098135705804288,[7, 1, 11, 8, 5, 12, 0, 6, 2]⟩,.terminal⟩,⟨⟨15883204447486976,[6, 2, 7, 10, 1, 3, 5, 4, 12, 0]⟩,.terminal⟩,⟨⟨11396905102456576,[7, 1, 3, 5, 4, 12, 0, 9, 6, 2]⟩,.terminal⟩] .done
 
-theorem geometryR14RLRLL : EfficientHigh.check ruleR14RLRLL boxR14RLRLL = true := by decide +kernel
+theorem geometryR14RLRLL : EfficientHigh.check ruleR14RLRLL boxR14RLRLL = true := by native_decide
 
 theorem areaR14RLRLL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR14RLRLL) : U4 < normArea5 p w :=
@@ -669,7 +669,7 @@ def boxR14RLRLR : Box := [(73100456770960552,75458536021636699),(347521929568397
 
 def ruleR14RLRLR : FullHigh.Rule := .corner [⟨⟨40499716704738816,[8, 5, 12, 0, 9, 6, 2, 7, 10, 1]⟩,(.cut 0 5 true (.side 5 true) (.cut 1 4 true (.side 12 true) .terminal .terminal) (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩,⟨⟨26969568942875904,[7, 1, 11, 8, 5, 12, 0, 6, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 12 true) .terminal .terminal))⟩,⟨⟨4588308390313216,[8, 5, 12, 0, 6, 2, 7, 10, 1]⟩,(.cut 0 4 true (.side 5 true) .terminal (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩] .done
 
-theorem geometryR14RLRLR : EfficientHigh.check ruleR14RLRLR boxR14RLRLR = true := by decide +kernel
+theorem geometryR14RLRLR : EfficientHigh.check ruleR14RLRLR boxR14RLRLR = true := by native_decide
 
 theorem areaR14RLRLR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR14RLRLR) : U4 < normArea5 p w :=
@@ -687,7 +687,7 @@ def boxR14RLRRL : Box := [(73100456770960552,75458536021636699),(346637649849393
 
 def ruleR14RLRRL : FullHigh.Rule := .corner [⟨⟨31632886575644160,[8, 5, 12, 0, 9, 6, 2, 7, 10, 1]⟩,.terminal⟩,⟨⟨24022017050981376,[7, 1, 11, 8, 5, 12, 0, 6, 2]⟩,.terminal⟩,⟨⟨10400743726718976,[6, 2, 7, 10, 1, 3, 5, 12, 0]⟩,.terminal⟩,⟨⟨6001946684583424,[7, 1, 3, 5, 12, 0, 9, 6, 2]⟩,.terminal⟩] .done
 
-theorem geometryR14RLRRL : EfficientHigh.check ruleR14RLRRL boxR14RLRRL = true := by decide +kernel
+theorem geometryR14RLRRL : EfficientHigh.check ruleR14RLRRL boxR14RLRRL = true := by native_decide
 
 theorem areaR14RLRRL (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR14RLRRL) : U4 < normArea5 p w :=
@@ -697,7 +697,7 @@ def boxR14RLRRR : Box := [(73100456770960552,75458536021636699),(347521929568397
 
 def ruleR14RLRRR : FullHigh.Rule := .corner [⟨⟨40499716704738816,[8, 5, 12, 0, 9, 6, 2, 7, 10, 1]⟩,(.cut 0 5 true (.side 5 true) (.cut 1 4 true (.side 12 true) .terminal .terminal) (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩,⟨⟨26969568942875904,[7, 1, 11, 8, 5, 12, 0, 6, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 12 true) .terminal .terminal))⟩,⟨⟨4588308390313216,[8, 5, 12, 0, 6, 2, 7, 10, 1]⟩,(.cut 0 4 true (.side 5 true) .terminal (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩] .done
 
-theorem geometryR14RLRRR : EfficientHigh.check ruleR14RLRRR boxR14RLRRR = true := by decide +kernel
+theorem geometryR14RLRRR : EfficientHigh.check ruleR14RLRRR boxR14RLRRR = true := by native_decide
 
 theorem areaR14RLRRR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR14RLRRR) : U4 < normArea5 p w :=
@@ -725,7 +725,7 @@ def boxR14RR : Box := [(73100456770960552,75458536021636699),(346637649849393573
 
 def ruleR14RR : FullHigh.Rule := .corner [⟨⟨40499716704738816,[8, 5, 12, 0, 9, 6, 2, 7, 10, 1]⟩,(.cut 0 5 true (.side 5 true) (.cut 1 4 true (.side 12 true) .terminal .terminal) (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩,⟨⟨26969568942875904,[7, 1, 11, 8, 5, 12, 0, 6, 2]⟩,(.cut 0 4 true (.side 1 true) .terminal (.cut 0 3 true (.side 12 true) .terminal .terminal))⟩,⟨⟨4588308390313216,[8, 5, 12, 0, 6, 2, 7, 10, 1]⟩,(.cut 0 4 true (.side 5 true) .terminal (.cut 0 3 true (.side 2 true) .terminal .terminal))⟩] .done
 
-theorem geometryR14RR : EfficientHigh.check ruleR14RR boxR14RR = true := by decide +kernel
+theorem geometryR14RR : EfficientHigh.check ruleR14RR boxR14RR = true := by native_decide
 
 theorem areaR14RR (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR14RR) : U4 < normArea5 p w :=
@@ -749,7 +749,7 @@ def boxR15 : Box := [(70742377520284405,75458536021636699),(346637649849393573,3
 
 def ruleR15 : FullHigh.Rule := .corner [⟨⟨72057594037927936,[0, 6, 2, 10, 1, 8, 5, 12]⟩,(.rotate 1 .terminal)⟩] .done
 
-theorem geometryR15 : EfficientHigh.check ruleR15 boxR15 = true := by decide +kernel
+theorem geometryR15 : EfficientHigh.check ruleR15 boxR15 = true := by native_decide
 
 theorem areaR15 (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p boxR15) : U4 < normArea5 p w :=
