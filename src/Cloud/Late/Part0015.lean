@@ -28,7 +28,7 @@ namespace FifthStrict.CloudLate
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 namespace Part0015
-def rows : List (WormCoverage.Historical.Later.SourceId × Box) := batch000 ++ batch001 ++ batch002 ++ batch003 ++ batch004 ++ batch005 ++ batch006 ++ batch007 ++ batch008 ++ batch009 ++ batch010 ++ batch011 ++ batch012 ++ batch013 ++ batch014 ++ batch015 ++ batch016 ++ batch017 ++ batch018 ++ batch019 ++ batch020 ++ batch021 ++ batch022
+def rows : List (WormCoverage.Historical.Later.SourceId × Box) := batch000 ++ (batch001 ++ (batch002 ++ (batch003 ++ (batch004 ++ (batch005 ++ (batch006 ++ (batch007 ++ (batch008 ++ (batch009 ++ (batch010 ++ (batch011 ++ (batch012 ++ (batch013 ++ (batch014 ++ (batch015 ++ (batch016 ++ (batch017 ++ (batch018 ++ (batch019 ++ (batch020 ++ (batch021 ++ (batch022))))))))))))))))))))))
 theorem exactRows : decode 15 = rows := by native_decide
 theorem route (stop : Holes) : Good (decode 15) := by
   rw [exactRows]

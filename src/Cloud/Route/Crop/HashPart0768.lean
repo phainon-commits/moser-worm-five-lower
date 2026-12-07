@@ -22,7 +22,7 @@ open FifthStrict.CloudRoute.Crop
 namespace FifthStrict.CloudRoute.Crop.HashPart0768
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
-def extra : List Box := HashExtra0768Group000.boxes ++ HashExtra0768Group001.boxes ++ HashExtra0768Group002.boxes ++ HashExtra0768Group003.boxes ++ HashExtra0768Group004.boxes ++ HashExtra0768Group005.boxes ++ HashExtra0768Group006.boxes ++ HashExtra0768Group007.boxes ++ HashExtra0768Group008.boxes ++ HashExtra0768Group009.boxes ++ HashExtra0768Group010.boxes ++ HashExtra0768Group011.boxes ++ HashExtra0768Group012.boxes ++ HashExtra0768Group013.boxes ++ HashExtra0768Group014.boxes ++ HashExtra0768Group015.boxes ++ HashExtra0768Group016.boxes ++ HashExtra0768Group017.boxes ++ HashExtra0768Group018.boxes ++ []
+def extra : List Box := HashExtra0768Group000.boxes ++ (HashExtra0768Group001.boxes ++ (HashExtra0768Group002.boxes ++ (HashExtra0768Group003.boxes ++ (HashExtra0768Group004.boxes ++ (HashExtra0768Group005.boxes ++ (HashExtra0768Group006.boxes ++ (HashExtra0768Group007.boxes ++ (HashExtra0768Group008.boxes ++ (HashExtra0768Group009.boxes ++ (HashExtra0768Group010.boxes ++ (HashExtra0768Group011.boxes ++ (HashExtra0768Group012.boxes ++ (HashExtra0768Group013.boxes ++ (HashExtra0768Group014.boxes ++ (HashExtra0768Group015.boxes ++ (HashExtra0768Group016.boxes ++ (HashExtra0768Group017.boxes ++ (HashExtra0768Group018.boxes ++ ([])))))))))))))))))))
 theorem extra_sound : CloudAdaptive.Sound stationaryView extra := by
   unfold extra
   apply CloudAdaptive.append_sound HashExtra0768Group000.sound

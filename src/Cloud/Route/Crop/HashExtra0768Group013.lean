@@ -17,7 +17,7 @@ import Cloud.Route.Crop.HashExtra0768Block0223
 open WormCoverage WormCoverage.Historical.Upstream
 open FifthStrict.CloudRoute.Crop
 namespace FifthStrict.CloudRoute.Crop.HashExtra0768Group013
-def boxes : List Box := HashExtra0768Block0208.boxes ++ HashExtra0768Block0209.boxes ++ HashExtra0768Block0210.boxes ++ HashExtra0768Block0211.boxes ++ HashExtra0768Block0212.boxes ++ HashExtra0768Block0213.boxes ++ HashExtra0768Block0214.boxes ++ HashExtra0768Block0215.boxes ++ HashExtra0768Block0216.boxes ++ HashExtra0768Block0217.boxes ++ HashExtra0768Block0218.boxes ++ HashExtra0768Block0219.boxes ++ HashExtra0768Block0220.boxes ++ HashExtra0768Block0221.boxes ++ HashExtra0768Block0222.boxes ++ HashExtra0768Block0223.boxes ++ []
+def boxes : List Box := HashExtra0768Block0208.boxes ++ (HashExtra0768Block0209.boxes ++ (HashExtra0768Block0210.boxes ++ (HashExtra0768Block0211.boxes ++ (HashExtra0768Block0212.boxes ++ (HashExtra0768Block0213.boxes ++ (HashExtra0768Block0214.boxes ++ (HashExtra0768Block0215.boxes ++ (HashExtra0768Block0216.boxes ++ (HashExtra0768Block0217.boxes ++ (HashExtra0768Block0218.boxes ++ (HashExtra0768Block0219.boxes ++ (HashExtra0768Block0220.boxes ++ (HashExtra0768Block0221.boxes ++ (HashExtra0768Block0222.boxes ++ (HashExtra0768Block0223.boxes ++ ([]))))))))))))))))
 theorem sound : CloudAdaptive.Sound stationaryView boxes := by
   unfold boxes
   apply CloudAdaptive.append_sound HashExtra0768Block0208.sound

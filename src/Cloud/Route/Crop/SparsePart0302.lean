@@ -14,7 +14,7 @@ open FifthStrict.CloudRoute.Crop
 namespace FifthStrict.CloudRoute.Crop.SparsePart0302
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
-def changedRows : List CropIntegerSnapshot.Entry := ShardAppliedLinksPart0302Block0000.rows ++ ShardAppliedLinksPart0302Block0001.rows ++ ShardAppliedLinksPart0302Block0002.rows ++ ShardAppliedLinksPart0302Block0003.rows ++ ShardAppliedLinksPart0302Block0004.rows ++ ShardAppliedLinksPart0302Block0005.rows ++ ShardAppliedLinksPart0302Block0006.rows ++ ShardAppliedLinksPart0302Block0007.rows ++ ShardAppliedLinksPart0302Block0008.rows ++ []
+def changedRows : List CropIntegerSnapshot.Entry := ShardAppliedLinksPart0302Block0000.rows ++ (ShardAppliedLinksPart0302Block0001.rows ++ (ShardAppliedLinksPart0302Block0002.rows ++ (ShardAppliedLinksPart0302Block0003.rows ++ (ShardAppliedLinksPart0302Block0004.rows ++ (ShardAppliedLinksPart0302Block0005.rows ++ (ShardAppliedLinksPart0302Block0006.rows ++ (ShardAppliedLinksPart0302Block0007.rows ++ (ShardAppliedLinksPart0302Block0008.rows ++ ([])))))))))
 def changed : Ledger := CropIntegerSnapshot.ledger changedRows
 /-- Every actual source key resolves to the identical nine-dimensional source box. -/
 theorem sourceCheck : SnapshotShard0302.sourceRows.all

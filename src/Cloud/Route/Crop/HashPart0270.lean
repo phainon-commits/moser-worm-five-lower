@@ -8,7 +8,7 @@ open FifthStrict.CloudRoute.Crop
 namespace FifthStrict.CloudRoute.Crop.HashPart0270
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
-def extra : List Box := HashExtra0270Group000.boxes ++ HashExtra0270Group001.boxes ++ HashExtra0270Group002.boxes ++ HashExtra0270Group003.boxes ++ HashExtra0270Group004.boxes ++ []
+def extra : List Box := HashExtra0270Group000.boxes ++ (HashExtra0270Group001.boxes ++ (HashExtra0270Group002.boxes ++ (HashExtra0270Group003.boxes ++ (HashExtra0270Group004.boxes ++ ([])))))
 theorem extra_sound : CloudAdaptive.Sound stationaryView extra := by
   unfold extra
   apply CloudAdaptive.append_sound HashExtra0270Group000.sound

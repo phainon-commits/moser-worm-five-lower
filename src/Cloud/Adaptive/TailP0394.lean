@@ -10,7 +10,7 @@ open WormCoverage.Historical.Later
 namespace FifthStrict.CloudAdaptive.TailP0394
 set_option maxHeartbeats 0
 set_option maxRecDepth 131072
-def extra : List Box := inputs TailP0394B000.rows ++ inputs TailP0394B001.rows ++ inputs TailP0394B002.rows ++ []
+def extra : List Box := inputs TailP0394B000.rows ++ (inputs TailP0394B001.rows ++ (inputs TailP0394B002.rows ++ ([])))
 theorem checked : Endpoint.boxesCheck (DirectRoute.table firstAdaptiveView 394) (commonBoxes (DirectRoute.table tailAdaptiveView 394) 394 ++ extra) = true := by native_decide
 theorem sound : partOK firstAdaptiveView tailAdaptiveView 394 :=
   signed_part checked (append_sound (TailP0394B000.sound) (append_sound (TailP0394B001.sound) (append_sound (TailP0394B002.sound) (nil_sound tailAdaptiveView))))
