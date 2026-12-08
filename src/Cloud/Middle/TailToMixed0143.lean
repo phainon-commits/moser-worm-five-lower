@@ -79,9 +79,11 @@ def landed : Array (Later.SourceId × Later.SourceId × Box) := #[
 ((143,2357,3,0),(143,2357,3,0),[(9432317002704587,18864634005409174),(56593902016227522,84890853024341283),(212227132560853208,226375608064910089),(-10878787173485114,0),(8610882487532388,17221764975064777),(-21757574346970227,-10878787173485114),(17221764975064777,34443529950129554),(-2719696793371279,0),(8610882487532388,12916323731298582)])
 ]
 
+private theorem landed_check : CloudMiddle.checkLandedPart tailAdaptiveView mixedView 143 landed = true := by native_decide
 theorem landed_exact : ∀ i : Fin landed.size,
     tailAdaptiveView.lookup landed[i].1 = some landed[i].2.2 ∧
-    mixedView.lookup landed[i].2.1 = some landed[i].2.2 := by native_decide
+    mixedView.lookup landed[i].2.1 = some landed[i].2.2 :=
+  CloudMiddle.landed_of_checkPart tailAdaptiveView mixedView 143 landed landed_check
 
 theorem area_or_land (i : Fin landed.size) (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p landed[i].2.2) :
