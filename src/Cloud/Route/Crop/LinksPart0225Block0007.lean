@@ -12,7 +12,7 @@ theorem linksP225L1202S3O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1202S3O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 theorem linksP225L1202S4O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1202S4O0.localLedger k = some b → Target0225.ledger k = some b := by
@@ -23,7 +23,7 @@ theorem linksP225L1202S4O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1202S4O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 theorem linksP225L1202S5O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1202S5O0.localLedger k = some b → Target0225.ledger k = some b := by
@@ -34,7 +34,7 @@ theorem linksP225L1202S5O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1202S5O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 theorem linksP225L1202S6O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1202S6O0.localLedger k = some b → Target0225.ledger k = some b := by
@@ -45,7 +45,7 @@ theorem linksP225L1202S6O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1202S6O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 theorem linksP225L1256S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1256S0O0.localLedger k = some b → Target0225.ledger k = some b := by
@@ -60,7 +60,7 @@ theorem linksP225L1256S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1256S1O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 theorem linksP225L1256S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1256S2O0.localLedger k = some b → Target0225.ledger k = some b := by
@@ -75,7 +75,7 @@ theorem linksP225L1256S3O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P225L1256S3O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 end FifthStrict.CloudRoute.Crop.LinksPart0225Block0007
