@@ -5,11 +5,10 @@ namespace FifthStrict.CloudRoute.Crop.IdentityPart0036
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 /-- All source rows retain the identical key and closed box in the target. -/
-theorem sourceCheck : SnapshotShard0036.sourceRows.all
-    (fun e => decide (Target0036.ledger e.1 = some e.2)) = true := by decide +kernel
+theorem sourceCheck : SparseInteger.fastDirectSubset SnapshotShard0036.sourceRows Target0036.rows = true := by native_decide
 
 theorem carries : SemanticRoute.Carries SnapshotShard0036.source Target0036.ledger := by
   intro p w hit
   obtain ⟨k,b,found,inside⟩ := hit
-  exact .inr ⟨k,b,SparseInteger.checked_subset SnapshotShard0036.sourceRows _ sourceCheck k b found,inside⟩
+  exact .inr ⟨k,b,SparseInteger.checked_direct_fast SnapshotShard0036.sourceRows Target0036.rows sourceCheck k b found,inside⟩
 end FifthStrict.CloudRoute.Crop.IdentityPart0036
