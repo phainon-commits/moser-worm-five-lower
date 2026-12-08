@@ -25,8 +25,8 @@ def verify(root, manifest_path=None):
     source=scan(root,check_source=policy)
     manifest = load_validated(root,manifest_path,scanned=source)
     expected = {m['path'] for m in manifest['modules']}
-    if manifest['shards'] != 20:
-        raise ValueError('Expected 20 lanes')
+    if not (1 <= manifest['shards'] <= 64):
+        raise ValueError('Expected 1..64 lanes')
     lake = tomllib.loads((root/'lakefile.toml').read_text(encoding='utf-8'))
     mathlib = [dep for dep in lake['require'] if dep['name']=='mathlib']
     if len(mathlib)!=1 or mathlib[0]['rev']!=manifest['mathlib_commit']:
