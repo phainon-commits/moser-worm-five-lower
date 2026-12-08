@@ -1,3 +1,4 @@
+import Cloud.Middle.SnapshotCoverage
 import Cloud.Entry.LandingKeys
 import Dec03.DirectRoute
 import Coverage.Historical.Snapshots.native3View
@@ -246,7 +247,7 @@ theorem rows_sound : ∀ x ∈ rows, hybridView.lookup x.1 = some x.2 ∧
     (∀ p w, Endpoint.NativeInside p x.2 → U4 < normArea5 p w ∨ native3View.has (nativeCoord p)) := by
   simp only [rows, List.forall_mem_append]
   exact ⟨okrows000,okrows001,okrows002,okrows003,okrows004,okrows005,okrows006,okrows007,okrows008,okrows009,okrows010,okrows011,okrows012,okrows013,okrows014,okrows015,okrows016,okrows017,okrows018,okrows019,okrows020,okrows021,okrows022,okrows023,okrows024,okrows025,okrows026,okrows027,okrows028,okrows029,okrows030,okrows031,okrows032,okrows033,okrows034,okrows035,okrows036,okrows037,okrows038,okrows039,okrows040,okrows041,okrows042,okrows043,okrows044,okrows045,okrows046⟩
-theorem keys_exact : (landKeys 577).all (fun k => decide (k ∈ rows.map (fun row => row.1.2))) = true := by native_decide
+theorem keys_exact : CloudMiddle.fastKeysIn (landKeys 577) rows = true := by native_decide
 theorem row_parts : rows.all (fun x => decide (x.1.1 = 577)) = true := by native_decide
 
 theorem coverage (id : WormCoverage.Historical.Later.SourceId) (b : Box) (belong : id.1 = 577)
@@ -254,7 +255,7 @@ theorem coverage (id : WormCoverage.Historical.Later.SourceId) (b : Box) (belong
     (inside : Endpoint.NativeInside p b) : U4 < normArea5 p w ∨ native3View.has (nativeCoord p) := by
   obtain ⟨inMask,source⟩ := reachableHybrid_lookup lookup
   rw [belong] at inMask
-  obtain ⟨row,mem,suffix⟩ := List.mem_map.mp (of_decide_eq_true (List.all_eq_true.mp keys_exact id.2 inMask))
+  obtain ⟨row,mem,suffix⟩ := List.mem_map.mp (CloudMiddle.keysIn_of_fast keys_exact inMask)
   obtain ⟨registered,area⟩ := rows_sound row mem
   have rowPart : row.1.1 = 577 := by
     exact of_decide_eq_true (List.all_eq_true.mp row_parts row mem)

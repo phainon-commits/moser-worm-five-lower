@@ -1,3 +1,4 @@
+import Cloud.Middle.SnapshotCoverage
 import Cloud.Entry.LandingKeys
 import Dec03.DirectRoute
 import Coverage.Historical.Snapshots.native3View
@@ -981,7 +982,7 @@ theorem rows_sound : ∀ x ∈ rows, hybridView.lookup x.1 = some x.2 ∧
     (∀ p w, Endpoint.NativeInside p x.2 → U4 < normArea5 p w ∨ native3View.has (nativeCoord p)) := by
   simp only [rows, List.forall_mem_append]
   exact ⟨okrows000,okrows001,okrows002,okrows003,okrows004,okrows005,okrows006,okrows007,okrows008,okrows009,okrows010,okrows011,okrows012,okrows013,okrows014,okrows015,okrows016,okrows017,okrows018,okrows019,okrows020,okrows021,okrows022,okrows023,okrows024,okrows025,okrows026,okrows027,okrows028,okrows029,okrows030,okrows031,okrows032,okrows033,okrows034,okrows035,okrows036,okrows037,okrows038,okrows039,okrows040,okrows041,okrows042,okrows043,okrows044,okrows045,okrows046,okrows047,okrows048,okrows049,okrows050,okrows051,okrows052,okrows053,okrows054,okrows055,okrows056,okrows057,okrows058,okrows059,okrows060,okrows061,okrows062,okrows063,okrows064,okrows065,okrows066,okrows067,okrows068,okrows069,okrows070,okrows071,okrows072,okrows073,okrows074,okrows075,okrows076,okrows077,okrows078,okrows079,okrows080,okrows081,okrows082,okrows083,okrows084,okrows085,okrows086,okrows087,okrows088,okrows089,okrows090,okrows091,okrows092,okrows093,okrows094,okrows095,okrows096,okrows097,okrows098,okrows099,okrows100,okrows101,okrows102,okrows103,okrows104,okrows105,okrows106,okrows107,okrows108,okrows109,okrows110,okrows111,okrows112,okrows113,okrows114,okrows115,okrows116,okrows117,okrows118,okrows119,okrows120,okrows121,okrows122,okrows123,okrows124,okrows125,okrows126,okrows127,okrows128,okrows129,okrows130,okrows131,okrows132,okrows133,okrows134,okrows135,okrows136,okrows137,okrows138,okrows139,okrows140,okrows141,okrows142,okrows143,okrows144,okrows145,okrows146,okrows147,okrows148,okrows149,okrows150,okrows151,okrows152,okrows153,okrows154,okrows155,okrows156,okrows157,okrows158,okrows159,okrows160,okrows161,okrows162,okrows163,okrows164,okrows165,okrows166,okrows167,okrows168,okrows169,okrows170,okrows171,okrows172,okrows173,okrows174,okrows175,okrows176,okrows177,okrows178,okrows179,okrows180,okrows181,okrows182,okrows183,okrows184,okrows185,okrows186,okrows187,okrows188,okrows189,okrows190,okrows191,okrows192,okrows193⟩
-theorem keys_exact : (landKeys 880).all (fun k => decide (k ∈ rows.map (fun row => row.1.2))) = true := by native_decide
+theorem keys_exact : CloudMiddle.fastKeysIn (landKeys 880) rows = true := by native_decide
 theorem row_parts : rows.all (fun x => decide (x.1.1 = 880)) = true := by native_decide
 
 theorem coverage (id : WormCoverage.Historical.Later.SourceId) (b : Box) (belong : id.1 = 880)
@@ -989,7 +990,7 @@ theorem coverage (id : WormCoverage.Historical.Later.SourceId) (b : Box) (belong
     (inside : Endpoint.NativeInside p b) : U4 < normArea5 p w ∨ native3View.has (nativeCoord p) := by
   obtain ⟨inMask,source⟩ := reachableHybrid_lookup lookup
   rw [belong] at inMask
-  obtain ⟨row,mem,suffix⟩ := List.mem_map.mp (of_decide_eq_true (List.all_eq_true.mp keys_exact id.2 inMask))
+  obtain ⟨row,mem,suffix⟩ := List.mem_map.mp (CloudMiddle.keysIn_of_fast keys_exact inMask)
   obtain ⟨registered,area⟩ := rows_sound row mem
   have rowPart : row.1.1 = 880 := by
     exact of_decide_eq_true (List.all_eq_true.mp row_parts row mem)
