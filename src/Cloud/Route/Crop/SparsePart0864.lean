@@ -12,8 +12,7 @@ set_option maxHeartbeats 0
 def changedRows : List CropIntegerSnapshot.Entry := ShardAppliedLinksPart0864Block0000.rows ++ (ShardAppliedLinksPart0864Block0001.rows ++ (ShardAppliedLinksPart0864Block0002.rows ++ (ShardAppliedLinksPart0864Block0003.rows ++ ([]))))
 def changed : Ledger := CropIntegerSnapshot.ledger changedRows
 /-- Every actual source key resolves to the identical nine-dimensional source box. -/
-theorem sourceCheck : SnapshotShard0864.sourceRows.all
-    (fun e => decide (FifthStrict.SparseRoute.overlay changed Target0864.ledger e.1 = some e.2)) = true := by native_decide
+theorem sourceCheck : SparseInteger.fastOverlaySubset SnapshotShard0864.sourceRows changedRows Target0864.rows = true := by native_decide
 
 theorem changedCarries : SemanticRoute.Carries changed Target0864.ledger := by
   unfold changed changedRows
@@ -34,6 +33,6 @@ theorem changedCarries : SemanticRoute.Carries changed Target0864.ledger := by
 /-- The entire numerical source shard routes to the same numerical target shard. -/
 theorem carries : SemanticRoute.Carries SnapshotShard0864.source Target0864.ledger := by
   apply SparseInteger.sub_carries SnapshotShard0864.source changed Target0864.ledger
-  · exact SparseInteger.checked_subset SnapshotShard0864.sourceRows _ sourceCheck
+  · exact SparseInteger.checked_overlay_fast SnapshotShard0864.sourceRows changedRows Target0864.rows sourceCheck
   · exact changedCarries
 end FifthStrict.CloudRoute.Crop.SparsePart0864

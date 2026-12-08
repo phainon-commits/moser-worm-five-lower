@@ -28,8 +28,7 @@ set_option maxHeartbeats 0
 def changedRows : List CropIntegerSnapshot.Entry := ShardAppliedLinksPart0515Block0000.rows ++ (ShardAppliedLinksPart0515Block0001.rows ++ (ShardAppliedLinksPart0515Block0002.rows ++ (ShardAppliedLinksPart0515Block0003.rows ++ (ShardAppliedLinksPart0515Block0004.rows ++ (ShardAppliedLinksPart0515Block0005.rows ++ (ShardAppliedLinksPart0515Block0006.rows ++ (ShardAppliedLinksPart0515Block0007.rows ++ (ShardAppliedLinksPart0515Block0008.rows ++ (ShardAppliedLinksPart0515Block0009.rows ++ (ShardAppliedLinksPart0515Block0010.rows ++ (ShardAppliedLinksPart0515Block0011.rows ++ (ShardAppliedLinksPart0515Block0012.rows ++ (ShardAppliedLinksPart0515Block0013.rows ++ (ShardAppliedLinksPart0515Block0014.rows ++ (ShardAppliedLinksPart0515Block0015.rows ++ (ShardAppliedLinksPart0515Block0016.rows ++ (ShardAppliedLinksPart0515Block0017.rows ++ (ShardAppliedLinksPart0515Block0018.rows ++ (ShardAppliedLinksPart0515Block0019.rows ++ ([]))))))))))))))))))))
 def changed : Ledger := CropIntegerSnapshot.ledger changedRows
 /-- Every actual source key resolves to the identical nine-dimensional source box. -/
-theorem sourceCheck : SnapshotShard0515.sourceRows.all
-    (fun e => decide (FifthStrict.SparseRoute.overlay changed Target0515.ledger e.1 = some e.2)) = true := by native_decide
+theorem sourceCheck : SparseInteger.fastOverlaySubset SnapshotShard0515.sourceRows changedRows Target0515.rows = true := by native_decide
 
 theorem changedCarries : SemanticRoute.Carries changed Target0515.ledger := by
   unfold changed changedRows
@@ -98,6 +97,6 @@ theorem changedCarries : SemanticRoute.Carries changed Target0515.ledger := by
 /-- The entire numerical source shard routes to the same numerical target shard. -/
 theorem carries : SemanticRoute.Carries SnapshotShard0515.source Target0515.ledger := by
   apply SparseInteger.sub_carries SnapshotShard0515.source changed Target0515.ledger
-  · exact SparseInteger.checked_subset SnapshotShard0515.sourceRows _ sourceCheck
+  · exact SparseInteger.checked_overlay_fast SnapshotShard0515.sourceRows changedRows Target0515.rows sourceCheck
   · exact changedCarries
 end FifthStrict.CloudRoute.Crop.SparsePart0515

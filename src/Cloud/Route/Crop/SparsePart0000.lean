@@ -54,8 +54,7 @@ set_option maxHeartbeats 0
 def changedRows : List CropIntegerSnapshot.Entry := ShardAppliedLinksPart0000Block0000.rows ++ (ShardAppliedLinksPart0000Block0001.rows ++ (ShardAppliedLinksPart0000Block0002.rows ++ (ShardAppliedLinksPart0000Block0003.rows ++ (ShardAppliedLinksPart0000Block0004.rows ++ (ShardAppliedLinksPart0000Block0005.rows ++ (ShardAppliedLinksPart0000Block0006.rows ++ (ShardAppliedLinksPart0000Block0007.rows ++ (ShardAppliedLinksPart0000Block0008.rows ++ (ShardAppliedLinksPart0000Block0009.rows ++ (ShardAppliedLinksPart0000Block0010.rows ++ (ShardAppliedLinksPart0000Block0011.rows ++ (ShardAppliedLinksPart0000Block0012.rows ++ (ShardAppliedLinksPart0000Block0013.rows ++ (ShardAppliedLinksPart0000Block0014.rows ++ (ShardAppliedLinksPart0000Block0015.rows ++ (ShardAppliedLinksPart0000Block0016.rows ++ (ShardAppliedLinksPart0000Block0017.rows ++ (ShardAppliedLinksPart0000Block0018.rows ++ (ShardAppliedLinksPart0000Block0019.rows ++ (ShardAppliedLinksPart0000Block0020.rows ++ (ShardAppliedLinksPart0000Block0021.rows ++ (ShardAppliedLinksPart0000Block0022.rows ++ (ShardAppliedLinksPart0000Block0023.rows ++ (ShardAppliedLinksPart0000Block0024.rows ++ (ShardAppliedLinksPart0000Block0025.rows ++ (ShardAppliedLinksPart0000Block0026.rows ++ (ShardAppliedLinksPart0000Block0027.rows ++ (ShardAppliedLinksPart0000Block0028.rows ++ (ShardAppliedLinksPart0000Block0029.rows ++ (ShardAppliedLinksPart0000Block0030.rows ++ (ShardAppliedLinksPart0000Block0031.rows ++ (ShardAppliedLinksPart0000Block0032.rows ++ (ShardAppliedLinksPart0000Block0033.rows ++ (ShardAppliedLinksPart0000Block0034.rows ++ (ShardAppliedLinksPart0000Block0035.rows ++ (ShardAppliedLinksPart0000Block0036.rows ++ (ShardAppliedLinksPart0000Block0037.rows ++ (ShardAppliedLinksPart0000Block0038.rows ++ (ShardAppliedLinksPart0000Block0039.rows ++ (ShardAppliedLinksPart0000Block0040.rows ++ (ShardAppliedLinksPart0000Block0041.rows ++ (ShardAppliedLinksPart0000Block0042.rows ++ (ShardAppliedLinksPart0000Block0043.rows ++ (ShardAppliedLinksPart0000Block0044.rows ++ (ShardAppliedLinksPart0000Block0045.rows ++ ([]))))))))))))))))))))))))))))))))))))))))))))))
 def changed : Ledger := CropIntegerSnapshot.ledger changedRows
 /-- Every actual source key resolves to the identical nine-dimensional source box. -/
-theorem sourceCheck : SnapshotShard0000.sourceRows.all
-    (fun e => decide (FifthStrict.SparseRoute.overlay changed Target0000.ledger e.1 = some e.2)) = true := by native_decide
+theorem sourceCheck : SparseInteger.fastOverlaySubset SnapshotShard0000.sourceRows changedRows Target0000.rows = true := by native_decide
 
 theorem changedCarries : SemanticRoute.Carries changed Target0000.ledger := by
   unfold changed changedRows
@@ -202,6 +201,6 @@ theorem changedCarries : SemanticRoute.Carries changed Target0000.ledger := by
 /-- The entire numerical source shard routes to the same numerical target shard. -/
 theorem carries : SemanticRoute.Carries SnapshotShard0000.source Target0000.ledger := by
   apply SparseInteger.sub_carries SnapshotShard0000.source changed Target0000.ledger
-  · exact SparseInteger.checked_subset SnapshotShard0000.sourceRows _ sourceCheck
+  · exact SparseInteger.checked_overlay_fast SnapshotShard0000.sourceRows changedRows Target0000.rows sourceCheck
   · exact changedCarries
 end FifthStrict.CloudRoute.Crop.SparsePart0000
