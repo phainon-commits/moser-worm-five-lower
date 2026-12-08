@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((527,5013,1,0),P527L5013S1O0.box),((527,5013,2,0),P527L5013S2O0.box),((527,5013,3,0),P527L5013S3O0.box),((527,5013,4,0),P527L5013S4O0.box),((527,5013,5,0),P527L5013S5O0.box),((527,5013,6,0),P527L5013S6O0.box),((527,5013,7,0),P527L5013S7O0.box),((527,5013,8,0),P527L5013S8O0.box),((527,5013,9,0),P527L5013S9O0.box),((527,5013,10,0),P527L5013S10O0.box),((527,5013,11,0),P527L5013S11O0.box),((527,5013,20,0),P527L5013S20O0.box),((527,5013,21,0),P527L5013S21O0.box),((527,5013,24,0),P527L5013S24O0.box),((527,5013,25,0),P527L5013S25O0.box),((527,5013,26,0),P527L5013S26O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP527L5013S1O0 : source (527,5013,1,0) = some P527L5013S1O0.box := by native_decide
-theorem sourceP527L5013S2O0 : source (527,5013,2,0) = some P527L5013S2O0.box := by native_decide
-theorem sourceP527L5013S3O0 : source (527,5013,3,0) = some P527L5013S3O0.box := by native_decide
-theorem sourceP527L5013S4O0 : source (527,5013,4,0) = some P527L5013S4O0.box := by native_decide
-theorem sourceP527L5013S5O0 : source (527,5013,5,0) = some P527L5013S5O0.box := by native_decide
-theorem sourceP527L5013S6O0 : source (527,5013,6,0) = some P527L5013S6O0.box := by native_decide
-theorem sourceP527L5013S7O0 : source (527,5013,7,0) = some P527L5013S7O0.box := by native_decide
-theorem sourceP527L5013S8O0 : source (527,5013,8,0) = some P527L5013S8O0.box := by native_decide
-theorem sourceP527L5013S9O0 : source (527,5013,9,0) = some P527L5013S9O0.box := by native_decide
-theorem sourceP527L5013S10O0 : source (527,5013,10,0) = some P527L5013S10O0.box := by native_decide
-theorem sourceP527L5013S11O0 : source (527,5013,11,0) = some P527L5013S11O0.box := by native_decide
-theorem sourceP527L5013S20O0 : source (527,5013,20,0) = some P527L5013S20O0.box := by native_decide
-theorem sourceP527L5013S21O0 : source (527,5013,21,0) = some P527L5013S21O0.box := by native_decide
-theorem sourceP527L5013S24O0 : source (527,5013,24,0) = some P527L5013S24O0.box := by native_decide
-theorem sourceP527L5013S25O0 : source (527,5013,25,0) = some P527L5013S25O0.box := by native_decide
-theorem sourceP527L5013S26O0 : source (527,5013,26,0) = some P527L5013S26O0.box := by native_decide
+theorem sourceP527L5013S1O0 : source (527,5013,1,0) = some P527L5013S1O0.box := by decide +kernel
+theorem sourceP527L5013S2O0 : source (527,5013,2,0) = some P527L5013S2O0.box := by decide +kernel
+theorem sourceP527L5013S3O0 : source (527,5013,3,0) = some P527L5013S3O0.box := by decide +kernel
+theorem sourceP527L5013S4O0 : source (527,5013,4,0) = some P527L5013S4O0.box := by decide +kernel
+theorem sourceP527L5013S5O0 : source (527,5013,5,0) = some P527L5013S5O0.box := by decide +kernel
+theorem sourceP527L5013S6O0 : source (527,5013,6,0) = some P527L5013S6O0.box := by decide +kernel
+theorem sourceP527L5013S7O0 : source (527,5013,7,0) = some P527L5013S7O0.box := by decide +kernel
+theorem sourceP527L5013S8O0 : source (527,5013,8,0) = some P527L5013S8O0.box := by decide +kernel
+theorem sourceP527L5013S9O0 : source (527,5013,9,0) = some P527L5013S9O0.box := by decide +kernel
+theorem sourceP527L5013S10O0 : source (527,5013,10,0) = some P527L5013S10O0.box := by decide +kernel
+theorem sourceP527L5013S11O0 : source (527,5013,11,0) = some P527L5013S11O0.box := by decide +kernel
+theorem sourceP527L5013S20O0 : source (527,5013,20,0) = some P527L5013S20O0.box := by decide +kernel
+theorem sourceP527L5013S21O0 : source (527,5013,21,0) = some P527L5013S21O0.box := by decide +kernel
+theorem sourceP527L5013S24O0 : source (527,5013,24,0) = some P527L5013S24O0.box := by decide +kernel
+theorem sourceP527L5013S25O0 : source (527,5013,25,0) = some P527L5013S25O0.box := by decide +kernel
+theorem sourceP527L5013S26O0 : source (527,5013,26,0) = some P527L5013S26O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (527,5013,1,0) ∨ k = (527,5013,2,0) ∨ k = (527,5013,3,0) ∨ k = (527,5013,4,0) ∨ k = (527,5013,5,0) ∨ k = (527,5013,6,0) ∨ k = (527,5013,7,0) ∨ k = (527,5013,8,0) ∨ k = (527,5013,9,0) ∨ k = (527,5013,10,0) ∨ k = (527,5013,11,0) ∨ k = (527,5013,20,0) ∨ k = (527,5013,21,0) ∨ k = (527,5013,24,0) ∨ k = (527,5013,25,0) ∨ k = (527,5013,26,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

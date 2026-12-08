@@ -6,11 +6,11 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((768,37444,4,0),P768L37444S4O0.box),((768,37504,0,0),P768L37504S0O0.box),((768,37517,0,0),P768L37517S0O0.box),((768,37517,7,0),P768L37517S7O0.box),((768,37517,8,0),P768L37517S8O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP768L37444S4O0 : source (768,37444,4,0) = some P768L37444S4O0.box := by native_decide
-theorem sourceP768L37504S0O0 : source (768,37504,0,0) = some P768L37504S0O0.box := by native_decide
-theorem sourceP768L37517S0O0 : source (768,37517,0,0) = some P768L37517S0O0.box := by native_decide
-theorem sourceP768L37517S7O0 : source (768,37517,7,0) = some P768L37517S7O0.box := by native_decide
-theorem sourceP768L37517S8O0 : source (768,37517,8,0) = some P768L37517S8O0.box := by native_decide
+theorem sourceP768L37444S4O0 : source (768,37444,4,0) = some P768L37444S4O0.box := by decide +kernel
+theorem sourceP768L37504S0O0 : source (768,37504,0,0) = some P768L37504S0O0.box := by decide +kernel
+theorem sourceP768L37517S0O0 : source (768,37517,0,0) = some P768L37517S0O0.box := by decide +kernel
+theorem sourceP768L37517S7O0 : source (768,37517,7,0) = some P768L37517S7O0.box := by decide +kernel
+theorem sourceP768L37517S8O0 : source (768,37517,8,0) = some P768L37517S8O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (768,37444,4,0) ∨ k = (768,37504,0,0) ∨ k = (768,37517,0,0) ∨ k = (768,37517,7,0) ∨ k = (768,37517,8,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

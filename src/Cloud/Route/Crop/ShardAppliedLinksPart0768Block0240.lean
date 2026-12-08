@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((768,31038,3,0),P768L31038S3O0.box),((768,31038,5,0),P768L31038S5O0.box),((768,31038,12,0),P768L31038S12O0.box),((768,31042,0,0),P768L31042S0O0.box),((768,31054,6,0),P768L31054S6O0.box),((768,31054,23,0),P768L31054S23O0.box),((768,31054,24,0),P768L31054S24O0.box),((768,31055,16,0),P768L31055S16O0.box),((768,31055,17,0),P768L31055S17O0.box),((768,31055,20,0),P768L31055S20O0.box),((768,31055,21,0),P768L31055S21O0.box),((768,31061,8,0),P768L31061S8O0.box),((768,31062,0,0),P768L31062S0O0.box),((768,31062,2,0),P768L31062S2O0.box),((768,31062,4,0),P768L31062S4O0.box),((768,31062,10,0),P768L31062S10O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP768L31038S3O0 : source (768,31038,3,0) = some P768L31038S3O0.box := by native_decide
-theorem sourceP768L31038S5O0 : source (768,31038,5,0) = some P768L31038S5O0.box := by native_decide
-theorem sourceP768L31038S12O0 : source (768,31038,12,0) = some P768L31038S12O0.box := by native_decide
-theorem sourceP768L31042S0O0 : source (768,31042,0,0) = some P768L31042S0O0.box := by native_decide
-theorem sourceP768L31054S6O0 : source (768,31054,6,0) = some P768L31054S6O0.box := by native_decide
-theorem sourceP768L31054S23O0 : source (768,31054,23,0) = some P768L31054S23O0.box := by native_decide
-theorem sourceP768L31054S24O0 : source (768,31054,24,0) = some P768L31054S24O0.box := by native_decide
-theorem sourceP768L31055S16O0 : source (768,31055,16,0) = some P768L31055S16O0.box := by native_decide
-theorem sourceP768L31055S17O0 : source (768,31055,17,0) = some P768L31055S17O0.box := by native_decide
-theorem sourceP768L31055S20O0 : source (768,31055,20,0) = some P768L31055S20O0.box := by native_decide
-theorem sourceP768L31055S21O0 : source (768,31055,21,0) = some P768L31055S21O0.box := by native_decide
-theorem sourceP768L31061S8O0 : source (768,31061,8,0) = some P768L31061S8O0.box := by native_decide
-theorem sourceP768L31062S0O0 : source (768,31062,0,0) = some P768L31062S0O0.box := by native_decide
-theorem sourceP768L31062S2O0 : source (768,31062,2,0) = some P768L31062S2O0.box := by native_decide
-theorem sourceP768L31062S4O0 : source (768,31062,4,0) = some P768L31062S4O0.box := by native_decide
-theorem sourceP768L31062S10O0 : source (768,31062,10,0) = some P768L31062S10O0.box := by native_decide
+theorem sourceP768L31038S3O0 : source (768,31038,3,0) = some P768L31038S3O0.box := by decide +kernel
+theorem sourceP768L31038S5O0 : source (768,31038,5,0) = some P768L31038S5O0.box := by decide +kernel
+theorem sourceP768L31038S12O0 : source (768,31038,12,0) = some P768L31038S12O0.box := by decide +kernel
+theorem sourceP768L31042S0O0 : source (768,31042,0,0) = some P768L31042S0O0.box := by decide +kernel
+theorem sourceP768L31054S6O0 : source (768,31054,6,0) = some P768L31054S6O0.box := by decide +kernel
+theorem sourceP768L31054S23O0 : source (768,31054,23,0) = some P768L31054S23O0.box := by decide +kernel
+theorem sourceP768L31054S24O0 : source (768,31054,24,0) = some P768L31054S24O0.box := by decide +kernel
+theorem sourceP768L31055S16O0 : source (768,31055,16,0) = some P768L31055S16O0.box := by decide +kernel
+theorem sourceP768L31055S17O0 : source (768,31055,17,0) = some P768L31055S17O0.box := by decide +kernel
+theorem sourceP768L31055S20O0 : source (768,31055,20,0) = some P768L31055S20O0.box := by decide +kernel
+theorem sourceP768L31055S21O0 : source (768,31055,21,0) = some P768L31055S21O0.box := by decide +kernel
+theorem sourceP768L31061S8O0 : source (768,31061,8,0) = some P768L31061S8O0.box := by decide +kernel
+theorem sourceP768L31062S0O0 : source (768,31062,0,0) = some P768L31062S0O0.box := by decide +kernel
+theorem sourceP768L31062S2O0 : source (768,31062,2,0) = some P768L31062S2O0.box := by decide +kernel
+theorem sourceP768L31062S4O0 : source (768,31062,4,0) = some P768L31062S4O0.box := by decide +kernel
+theorem sourceP768L31062S10O0 : source (768,31062,10,0) = some P768L31062S10O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (768,31038,3,0) ∨ k = (768,31038,5,0) ∨ k = (768,31038,12,0) ∨ k = (768,31042,0,0) ∨ k = (768,31054,6,0) ∨ k = (768,31054,23,0) ∨ k = (768,31054,24,0) ∨ k = (768,31055,16,0) ∨ k = (768,31055,17,0) ∨ k = (768,31055,20,0) ∨ k = (768,31055,21,0) ∨ k = (768,31061,8,0) ∨ k = (768,31062,0,0) ∨ k = (768,31062,2,0) ∨ k = (768,31062,4,0) ∨ k = (768,31062,10,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

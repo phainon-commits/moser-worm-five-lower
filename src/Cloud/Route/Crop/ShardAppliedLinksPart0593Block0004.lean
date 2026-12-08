@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((593,1995,1,0),P593L1995S1O0.box),((593,1999,0,0),P593L1999S0O0.box),((593,1999,1,0),P593L1999S1O0.box),((593,1999,3,0),P593L1999S3O0.box),((593,1999,4,0),P593L1999S4O0.box),((593,1999,5,0),P593L1999S5O0.box),((593,1999,6,0),P593L1999S6O0.box),((593,2002,0,0),P593L2002S0O0.box),((593,2002,1,0),P593L2002S1O0.box),((593,2003,0,0),P593L2003S0O0.box),((593,2003,1,0),P593L2003S1O0.box),((593,2003,2,0),P593L2003S2O0.box),((593,2003,3,0),P593L2003S3O0.box),((593,2003,4,0),P593L2003S4O0.box),((593,2003,5,0),P593L2003S5O0.box),((593,2003,6,0),P593L2003S6O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP593L1995S1O0 : source (593,1995,1,0) = some P593L1995S1O0.box := by native_decide
-theorem sourceP593L1999S0O0 : source (593,1999,0,0) = some P593L1999S0O0.box := by native_decide
-theorem sourceP593L1999S1O0 : source (593,1999,1,0) = some P593L1999S1O0.box := by native_decide
-theorem sourceP593L1999S3O0 : source (593,1999,3,0) = some P593L1999S3O0.box := by native_decide
-theorem sourceP593L1999S4O0 : source (593,1999,4,0) = some P593L1999S4O0.box := by native_decide
-theorem sourceP593L1999S5O0 : source (593,1999,5,0) = some P593L1999S5O0.box := by native_decide
-theorem sourceP593L1999S6O0 : source (593,1999,6,0) = some P593L1999S6O0.box := by native_decide
-theorem sourceP593L2002S0O0 : source (593,2002,0,0) = some P593L2002S0O0.box := by native_decide
-theorem sourceP593L2002S1O0 : source (593,2002,1,0) = some P593L2002S1O0.box := by native_decide
-theorem sourceP593L2003S0O0 : source (593,2003,0,0) = some P593L2003S0O0.box := by native_decide
-theorem sourceP593L2003S1O0 : source (593,2003,1,0) = some P593L2003S1O0.box := by native_decide
-theorem sourceP593L2003S2O0 : source (593,2003,2,0) = some P593L2003S2O0.box := by native_decide
-theorem sourceP593L2003S3O0 : source (593,2003,3,0) = some P593L2003S3O0.box := by native_decide
-theorem sourceP593L2003S4O0 : source (593,2003,4,0) = some P593L2003S4O0.box := by native_decide
-theorem sourceP593L2003S5O0 : source (593,2003,5,0) = some P593L2003S5O0.box := by native_decide
-theorem sourceP593L2003S6O0 : source (593,2003,6,0) = some P593L2003S6O0.box := by native_decide
+theorem sourceP593L1995S1O0 : source (593,1995,1,0) = some P593L1995S1O0.box := by decide +kernel
+theorem sourceP593L1999S0O0 : source (593,1999,0,0) = some P593L1999S0O0.box := by decide +kernel
+theorem sourceP593L1999S1O0 : source (593,1999,1,0) = some P593L1999S1O0.box := by decide +kernel
+theorem sourceP593L1999S3O0 : source (593,1999,3,0) = some P593L1999S3O0.box := by decide +kernel
+theorem sourceP593L1999S4O0 : source (593,1999,4,0) = some P593L1999S4O0.box := by decide +kernel
+theorem sourceP593L1999S5O0 : source (593,1999,5,0) = some P593L1999S5O0.box := by decide +kernel
+theorem sourceP593L1999S6O0 : source (593,1999,6,0) = some P593L1999S6O0.box := by decide +kernel
+theorem sourceP593L2002S0O0 : source (593,2002,0,0) = some P593L2002S0O0.box := by decide +kernel
+theorem sourceP593L2002S1O0 : source (593,2002,1,0) = some P593L2002S1O0.box := by decide +kernel
+theorem sourceP593L2003S0O0 : source (593,2003,0,0) = some P593L2003S0O0.box := by decide +kernel
+theorem sourceP593L2003S1O0 : source (593,2003,1,0) = some P593L2003S1O0.box := by decide +kernel
+theorem sourceP593L2003S2O0 : source (593,2003,2,0) = some P593L2003S2O0.box := by decide +kernel
+theorem sourceP593L2003S3O0 : source (593,2003,3,0) = some P593L2003S3O0.box := by decide +kernel
+theorem sourceP593L2003S4O0 : source (593,2003,4,0) = some P593L2003S4O0.box := by decide +kernel
+theorem sourceP593L2003S5O0 : source (593,2003,5,0) = some P593L2003S5O0.box := by decide +kernel
+theorem sourceP593L2003S6O0 : source (593,2003,6,0) = some P593L2003S6O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (593,1995,1,0) ∨ k = (593,1999,0,0) ∨ k = (593,1999,1,0) ∨ k = (593,1999,3,0) ∨ k = (593,1999,4,0) ∨ k = (593,1999,5,0) ∨ k = (593,1999,6,0) ∨ k = (593,2002,0,0) ∨ k = (593,2002,1,0) ∨ k = (593,2003,0,0) ∨ k = (593,2003,1,0) ∨ k = (593,2003,2,0) ∨ k = (593,2003,3,0) ∨ k = (593,2003,4,0) ∨ k = (593,2003,5,0) ∨ k = (593,2003,6,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop
