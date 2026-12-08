@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((0,6874,3,0),P0L6874S3O0.box),((0,6879,0,0),P0L6879S0O0.box),((0,6879,2,0),P0L6879S2O0.box),((0,6879,5,0),P0L6879S5O0.box),((0,6966,0,0),P0L6966S0O0.box),((0,6966,1,0),P0L6966S1O0.box),((0,6975,0,0),P0L6975S0O0.box),((0,6975,1,0),P0L6975S1O0.box),((0,6975,2,0),P0L6975S2O0.box),((0,7015,2,0),P0L7015S2O0.box),((0,7076,0,0),P0L7076S0O0.box),((0,7076,1,0),P0L7076S1O0.box),((0,7139,0,0),P0L7139S0O0.box),((0,7139,1,0),P0L7139S1O0.box),((0,7139,2,0),P0L7139S2O0.box),((0,7471,0,0),P0L7471S0O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP0L6874S3O0 : source (0,6874,3,0) = some P0L6874S3O0.box := by decide +kernel
-theorem sourceP0L6879S0O0 : source (0,6879,0,0) = some P0L6879S0O0.box := by decide +kernel
-theorem sourceP0L6879S2O0 : source (0,6879,2,0) = some P0L6879S2O0.box := by decide +kernel
-theorem sourceP0L6879S5O0 : source (0,6879,5,0) = some P0L6879S5O0.box := by decide +kernel
-theorem sourceP0L6966S0O0 : source (0,6966,0,0) = some P0L6966S0O0.box := by decide +kernel
-theorem sourceP0L6966S1O0 : source (0,6966,1,0) = some P0L6966S1O0.box := by decide +kernel
-theorem sourceP0L6975S0O0 : source (0,6975,0,0) = some P0L6975S0O0.box := by decide +kernel
-theorem sourceP0L6975S1O0 : source (0,6975,1,0) = some P0L6975S1O0.box := by decide +kernel
-theorem sourceP0L6975S2O0 : source (0,6975,2,0) = some P0L6975S2O0.box := by decide +kernel
-theorem sourceP0L7015S2O0 : source (0,7015,2,0) = some P0L7015S2O0.box := by decide +kernel
-theorem sourceP0L7076S0O0 : source (0,7076,0,0) = some P0L7076S0O0.box := by decide +kernel
-theorem sourceP0L7076S1O0 : source (0,7076,1,0) = some P0L7076S1O0.box := by decide +kernel
-theorem sourceP0L7139S0O0 : source (0,7139,0,0) = some P0L7139S0O0.box := by decide +kernel
-theorem sourceP0L7139S1O0 : source (0,7139,1,0) = some P0L7139S1O0.box := by decide +kernel
-theorem sourceP0L7139S2O0 : source (0,7139,2,0) = some P0L7139S2O0.box := by decide +kernel
-theorem sourceP0L7471S0O0 : source (0,7471,0,0) = some P0L7471S0O0.box := by decide +kernel
+theorem sourceP0L6874S3O0 : source (0,6874,3,0) = some P0L6874S3O0.box := by native_decide
+theorem sourceP0L6879S0O0 : source (0,6879,0,0) = some P0L6879S0O0.box := by native_decide
+theorem sourceP0L6879S2O0 : source (0,6879,2,0) = some P0L6879S2O0.box := by native_decide
+theorem sourceP0L6879S5O0 : source (0,6879,5,0) = some P0L6879S5O0.box := by native_decide
+theorem sourceP0L6966S0O0 : source (0,6966,0,0) = some P0L6966S0O0.box := by native_decide
+theorem sourceP0L6966S1O0 : source (0,6966,1,0) = some P0L6966S1O0.box := by native_decide
+theorem sourceP0L6975S0O0 : source (0,6975,0,0) = some P0L6975S0O0.box := by native_decide
+theorem sourceP0L6975S1O0 : source (0,6975,1,0) = some P0L6975S1O0.box := by native_decide
+theorem sourceP0L6975S2O0 : source (0,6975,2,0) = some P0L6975S2O0.box := by native_decide
+theorem sourceP0L7015S2O0 : source (0,7015,2,0) = some P0L7015S2O0.box := by native_decide
+theorem sourceP0L7076S0O0 : source (0,7076,0,0) = some P0L7076S0O0.box := by native_decide
+theorem sourceP0L7076S1O0 : source (0,7076,1,0) = some P0L7076S1O0.box := by native_decide
+theorem sourceP0L7139S0O0 : source (0,7139,0,0) = some P0L7139S0O0.box := by native_decide
+theorem sourceP0L7139S1O0 : source (0,7139,1,0) = some P0L7139S1O0.box := by native_decide
+theorem sourceP0L7139S2O0 : source (0,7139,2,0) = some P0L7139S2O0.box := by native_decide
+theorem sourceP0L7471S0O0 : source (0,7471,0,0) = some P0L7471S0O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (0,6874,3,0) ∨ k = (0,6879,0,0) ∨ k = (0,6879,2,0) ∨ k = (0,6879,5,0) ∨ k = (0,6966,0,0) ∨ k = (0,6966,1,0) ∨ k = (0,6975,0,0) ∨ k = (0,6975,1,0) ∨ k = (0,6975,2,0) ∨ k = (0,7015,2,0) ∨ k = (0,7076,0,0) ∨ k = (0,7076,1,0) ∨ k = (0,7139,0,0) ∨ k = (0,7139,1,0) ∨ k = (0,7139,2,0) ∨ k = (0,7471,0,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

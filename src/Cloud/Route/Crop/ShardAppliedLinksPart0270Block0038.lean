@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((270,8697,0,0),P270L8697S0O0.box),((270,8749,0,0),P270L8749S0O0.box),((270,8813,0,0),P270L8813S0O0.box),((270,8845,0,0),P270L8845S0O0.box),((270,8853,1,0),P270L8853S1O0.box),((270,8873,4,0),P270L8873S4O0.box),((270,8942,3,0),P270L8942S3O0.box),((270,8942,6,0),P270L8942S6O0.box),((270,8963,0,0),P270L8963S0O0.box),((270,9033,2,0),P270L9033S2O0.box),((270,9034,2,0),P270L9034S2O0.box),((270,9043,0,0),P270L9043S0O0.box),((270,9068,0,0),P270L9068S0O0.box),((270,9068,8,0),P270L9068S8O0.box),((270,9068,10,0),P270L9068S10O0.box),((270,9068,11,0),P270L9068S11O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP270L8697S0O0 : source (270,8697,0,0) = some P270L8697S0O0.box := by decide +kernel
-theorem sourceP270L8749S0O0 : source (270,8749,0,0) = some P270L8749S0O0.box := by decide +kernel
-theorem sourceP270L8813S0O0 : source (270,8813,0,0) = some P270L8813S0O0.box := by decide +kernel
-theorem sourceP270L8845S0O0 : source (270,8845,0,0) = some P270L8845S0O0.box := by decide +kernel
-theorem sourceP270L8853S1O0 : source (270,8853,1,0) = some P270L8853S1O0.box := by decide +kernel
-theorem sourceP270L8873S4O0 : source (270,8873,4,0) = some P270L8873S4O0.box := by decide +kernel
-theorem sourceP270L8942S3O0 : source (270,8942,3,0) = some P270L8942S3O0.box := by decide +kernel
-theorem sourceP270L8942S6O0 : source (270,8942,6,0) = some P270L8942S6O0.box := by decide +kernel
-theorem sourceP270L8963S0O0 : source (270,8963,0,0) = some P270L8963S0O0.box := by decide +kernel
-theorem sourceP270L9033S2O0 : source (270,9033,2,0) = some P270L9033S2O0.box := by decide +kernel
-theorem sourceP270L9034S2O0 : source (270,9034,2,0) = some P270L9034S2O0.box := by decide +kernel
-theorem sourceP270L9043S0O0 : source (270,9043,0,0) = some P270L9043S0O0.box := by decide +kernel
-theorem sourceP270L9068S0O0 : source (270,9068,0,0) = some P270L9068S0O0.box := by decide +kernel
-theorem sourceP270L9068S8O0 : source (270,9068,8,0) = some P270L9068S8O0.box := by decide +kernel
-theorem sourceP270L9068S10O0 : source (270,9068,10,0) = some P270L9068S10O0.box := by decide +kernel
-theorem sourceP270L9068S11O0 : source (270,9068,11,0) = some P270L9068S11O0.box := by decide +kernel
+theorem sourceP270L8697S0O0 : source (270,8697,0,0) = some P270L8697S0O0.box := by native_decide
+theorem sourceP270L8749S0O0 : source (270,8749,0,0) = some P270L8749S0O0.box := by native_decide
+theorem sourceP270L8813S0O0 : source (270,8813,0,0) = some P270L8813S0O0.box := by native_decide
+theorem sourceP270L8845S0O0 : source (270,8845,0,0) = some P270L8845S0O0.box := by native_decide
+theorem sourceP270L8853S1O0 : source (270,8853,1,0) = some P270L8853S1O0.box := by native_decide
+theorem sourceP270L8873S4O0 : source (270,8873,4,0) = some P270L8873S4O0.box := by native_decide
+theorem sourceP270L8942S3O0 : source (270,8942,3,0) = some P270L8942S3O0.box := by native_decide
+theorem sourceP270L8942S6O0 : source (270,8942,6,0) = some P270L8942S6O0.box := by native_decide
+theorem sourceP270L8963S0O0 : source (270,8963,0,0) = some P270L8963S0O0.box := by native_decide
+theorem sourceP270L9033S2O0 : source (270,9033,2,0) = some P270L9033S2O0.box := by native_decide
+theorem sourceP270L9034S2O0 : source (270,9034,2,0) = some P270L9034S2O0.box := by native_decide
+theorem sourceP270L9043S0O0 : source (270,9043,0,0) = some P270L9043S0O0.box := by native_decide
+theorem sourceP270L9068S0O0 : source (270,9068,0,0) = some P270L9068S0O0.box := by native_decide
+theorem sourceP270L9068S8O0 : source (270,9068,8,0) = some P270L9068S8O0.box := by native_decide
+theorem sourceP270L9068S10O0 : source (270,9068,10,0) = some P270L9068S10O0.box := by native_decide
+theorem sourceP270L9068S11O0 : source (270,9068,11,0) = some P270L9068S11O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (270,8697,0,0) ∨ k = (270,8749,0,0) ∨ k = (270,8813,0,0) ∨ k = (270,8845,0,0) ∨ k = (270,8853,1,0) ∨ k = (270,8873,4,0) ∨ k = (270,8942,3,0) ∨ k = (270,8942,6,0) ∨ k = (270,8963,0,0) ∨ k = (270,9033,2,0) ∨ k = (270,9034,2,0) ∨ k = (270,9043,0,0) ∨ k = (270,9068,0,0) ∨ k = (270,9068,8,0) ∨ k = (270,9068,10,0) ∨ k = (270,9068,11,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

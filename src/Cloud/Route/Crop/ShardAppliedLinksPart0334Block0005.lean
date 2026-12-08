@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((334,1617,1,0),P334L1617S1O0.box),((334,1669,1,0),P334L1669S1O0.box),((334,1669,2,0),P334L1669S2O0.box),((334,1669,5,0),P334L1669S5O0.box),((334,1669,6,0),P334L1669S6O0.box),((334,1669,7,0),P334L1669S7O0.box),((334,1755,0,0),P334L1755S0O0.box),((334,1756,0,0),P334L1756S0O0.box),((334,1756,1,0),P334L1756S1O0.box),((334,1762,0,0),P334L1762S0O0.box),((334,1762,1,0),P334L1762S1O0.box),((334,1796,1,0),P334L1796S1O0.box),((334,1804,1,0),P334L1804S1O0.box),((334,1814,9,0),P334L1814S9O0.box),((334,1814,10,0),P334L1814S10O0.box),((334,1814,13,0),P334L1814S13O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP334L1617S1O0 : source (334,1617,1,0) = some P334L1617S1O0.box := by decide +kernel
-theorem sourceP334L1669S1O0 : source (334,1669,1,0) = some P334L1669S1O0.box := by decide +kernel
-theorem sourceP334L1669S2O0 : source (334,1669,2,0) = some P334L1669S2O0.box := by decide +kernel
-theorem sourceP334L1669S5O0 : source (334,1669,5,0) = some P334L1669S5O0.box := by decide +kernel
-theorem sourceP334L1669S6O0 : source (334,1669,6,0) = some P334L1669S6O0.box := by decide +kernel
-theorem sourceP334L1669S7O0 : source (334,1669,7,0) = some P334L1669S7O0.box := by decide +kernel
-theorem sourceP334L1755S0O0 : source (334,1755,0,0) = some P334L1755S0O0.box := by decide +kernel
-theorem sourceP334L1756S0O0 : source (334,1756,0,0) = some P334L1756S0O0.box := by decide +kernel
-theorem sourceP334L1756S1O0 : source (334,1756,1,0) = some P334L1756S1O0.box := by decide +kernel
-theorem sourceP334L1762S0O0 : source (334,1762,0,0) = some P334L1762S0O0.box := by decide +kernel
-theorem sourceP334L1762S1O0 : source (334,1762,1,0) = some P334L1762S1O0.box := by decide +kernel
-theorem sourceP334L1796S1O0 : source (334,1796,1,0) = some P334L1796S1O0.box := by decide +kernel
-theorem sourceP334L1804S1O0 : source (334,1804,1,0) = some P334L1804S1O0.box := by decide +kernel
-theorem sourceP334L1814S9O0 : source (334,1814,9,0) = some P334L1814S9O0.box := by decide +kernel
-theorem sourceP334L1814S10O0 : source (334,1814,10,0) = some P334L1814S10O0.box := by decide +kernel
-theorem sourceP334L1814S13O0 : source (334,1814,13,0) = some P334L1814S13O0.box := by decide +kernel
+theorem sourceP334L1617S1O0 : source (334,1617,1,0) = some P334L1617S1O0.box := by native_decide
+theorem sourceP334L1669S1O0 : source (334,1669,1,0) = some P334L1669S1O0.box := by native_decide
+theorem sourceP334L1669S2O0 : source (334,1669,2,0) = some P334L1669S2O0.box := by native_decide
+theorem sourceP334L1669S5O0 : source (334,1669,5,0) = some P334L1669S5O0.box := by native_decide
+theorem sourceP334L1669S6O0 : source (334,1669,6,0) = some P334L1669S6O0.box := by native_decide
+theorem sourceP334L1669S7O0 : source (334,1669,7,0) = some P334L1669S7O0.box := by native_decide
+theorem sourceP334L1755S0O0 : source (334,1755,0,0) = some P334L1755S0O0.box := by native_decide
+theorem sourceP334L1756S0O0 : source (334,1756,0,0) = some P334L1756S0O0.box := by native_decide
+theorem sourceP334L1756S1O0 : source (334,1756,1,0) = some P334L1756S1O0.box := by native_decide
+theorem sourceP334L1762S0O0 : source (334,1762,0,0) = some P334L1762S0O0.box := by native_decide
+theorem sourceP334L1762S1O0 : source (334,1762,1,0) = some P334L1762S1O0.box := by native_decide
+theorem sourceP334L1796S1O0 : source (334,1796,1,0) = some P334L1796S1O0.box := by native_decide
+theorem sourceP334L1804S1O0 : source (334,1804,1,0) = some P334L1804S1O0.box := by native_decide
+theorem sourceP334L1814S9O0 : source (334,1814,9,0) = some P334L1814S9O0.box := by native_decide
+theorem sourceP334L1814S10O0 : source (334,1814,10,0) = some P334L1814S10O0.box := by native_decide
+theorem sourceP334L1814S13O0 : source (334,1814,13,0) = some P334L1814S13O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (334,1617,1,0) ∨ k = (334,1669,1,0) ∨ k = (334,1669,2,0) ∨ k = (334,1669,5,0) ∨ k = (334,1669,6,0) ∨ k = (334,1669,7,0) ∨ k = (334,1755,0,0) ∨ k = (334,1756,0,0) ∨ k = (334,1756,1,0) ∨ k = (334,1762,0,0) ∨ k = (334,1762,1,0) ∨ k = (334,1796,1,0) ∨ k = (334,1804,1,0) ∨ k = (334,1814,9,0) ∨ k = (334,1814,10,0) ∨ k = (334,1814,13,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

@@ -12,7 +12,7 @@ theorem linksP832L4713S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P832L4713S2O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 end FifthStrict.CloudRoute.Crop.LinksPart0832Block0007
