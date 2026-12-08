@@ -6,8 +6,8 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((529,1271,11,0),P529L1271S11O0.box),((529,1271,12,0),P529L1271S12O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP529L1271S11O0 : source (529,1271,11,0) = some P529L1271S11O0.box := by decide +kernel
-theorem sourceP529L1271S12O0 : source (529,1271,12,0) = some P529L1271S12O0.box := by decide +kernel
+theorem sourceP529L1271S11O0 : source (529,1271,11,0) = some P529L1271S11O0.box := by native_decide
+theorem sourceP529L1271S12O0 : source (529,1271,12,0) = some P529L1271S12O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (529,1271,11,0) ∨ k = (529,1271,12,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((380,149,0,0),P380L149S0O0.box),((380,149,1,0),P380L149S1O0.box),((380,149,2,0),P380L149S2O0.box),((380,149,3,0),P380L149S3O0.box),((380,150,0,0),P380L150S0O0.box),((380,150,1,0),P380L150S1O0.box),((380,150,2,0),P380L150S2O0.box),((380,150,3,0),P380L150S3O0.box),((380,150,4,0),P380L150S4O0.box),((380,155,0,0),P380L155S0O0.box),((380,166,0,0),P380L166S0O0.box),((380,166,1,0),P380L166S1O0.box),((380,173,0,0),P380L173S0O0.box),((380,173,2,0),P380L173S2O0.box),((380,173,3,0),P380L173S3O0.box),((380,173,4,0),P380L173S4O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP380L149S0O0 : source (380,149,0,0) = some P380L149S0O0.box := by decide +kernel
-theorem sourceP380L149S1O0 : source (380,149,1,0) = some P380L149S1O0.box := by decide +kernel
-theorem sourceP380L149S2O0 : source (380,149,2,0) = some P380L149S2O0.box := by decide +kernel
-theorem sourceP380L149S3O0 : source (380,149,3,0) = some P380L149S3O0.box := by decide +kernel
-theorem sourceP380L150S0O0 : source (380,150,0,0) = some P380L150S0O0.box := by decide +kernel
-theorem sourceP380L150S1O0 : source (380,150,1,0) = some P380L150S1O0.box := by decide +kernel
-theorem sourceP380L150S2O0 : source (380,150,2,0) = some P380L150S2O0.box := by decide +kernel
-theorem sourceP380L150S3O0 : source (380,150,3,0) = some P380L150S3O0.box := by decide +kernel
-theorem sourceP380L150S4O0 : source (380,150,4,0) = some P380L150S4O0.box := by decide +kernel
-theorem sourceP380L155S0O0 : source (380,155,0,0) = some P380L155S0O0.box := by decide +kernel
-theorem sourceP380L166S0O0 : source (380,166,0,0) = some P380L166S0O0.box := by decide +kernel
-theorem sourceP380L166S1O0 : source (380,166,1,0) = some P380L166S1O0.box := by decide +kernel
-theorem sourceP380L173S0O0 : source (380,173,0,0) = some P380L173S0O0.box := by decide +kernel
-theorem sourceP380L173S2O0 : source (380,173,2,0) = some P380L173S2O0.box := by decide +kernel
-theorem sourceP380L173S3O0 : source (380,173,3,0) = some P380L173S3O0.box := by decide +kernel
-theorem sourceP380L173S4O0 : source (380,173,4,0) = some P380L173S4O0.box := by decide +kernel
+theorem sourceP380L149S0O0 : source (380,149,0,0) = some P380L149S0O0.box := by native_decide
+theorem sourceP380L149S1O0 : source (380,149,1,0) = some P380L149S1O0.box := by native_decide
+theorem sourceP380L149S2O0 : source (380,149,2,0) = some P380L149S2O0.box := by native_decide
+theorem sourceP380L149S3O0 : source (380,149,3,0) = some P380L149S3O0.box := by native_decide
+theorem sourceP380L150S0O0 : source (380,150,0,0) = some P380L150S0O0.box := by native_decide
+theorem sourceP380L150S1O0 : source (380,150,1,0) = some P380L150S1O0.box := by native_decide
+theorem sourceP380L150S2O0 : source (380,150,2,0) = some P380L150S2O0.box := by native_decide
+theorem sourceP380L150S3O0 : source (380,150,3,0) = some P380L150S3O0.box := by native_decide
+theorem sourceP380L150S4O0 : source (380,150,4,0) = some P380L150S4O0.box := by native_decide
+theorem sourceP380L155S0O0 : source (380,155,0,0) = some P380L155S0O0.box := by native_decide
+theorem sourceP380L166S0O0 : source (380,166,0,0) = some P380L166S0O0.box := by native_decide
+theorem sourceP380L166S1O0 : source (380,166,1,0) = some P380L166S1O0.box := by native_decide
+theorem sourceP380L173S0O0 : source (380,173,0,0) = some P380L173S0O0.box := by native_decide
+theorem sourceP380L173S2O0 : source (380,173,2,0) = some P380L173S2O0.box := by native_decide
+theorem sourceP380L173S3O0 : source (380,173,3,0) = some P380L173S3O0.box := by native_decide
+theorem sourceP380L173S4O0 : source (380,173,4,0) = some P380L173S4O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (380,149,0,0) ∨ k = (380,149,1,0) ∨ k = (380,149,2,0) ∨ k = (380,149,3,0) ∨ k = (380,150,0,0) ∨ k = (380,150,1,0) ∨ k = (380,150,2,0) ∨ k = (380,150,3,0) ∨ k = (380,150,4,0) ∨ k = (380,155,0,0) ∨ k = (380,166,0,0) ∨ k = (380,166,1,0) ∨ k = (380,173,0,0) ∨ k = (380,173,2,0) ∨ k = (380,173,3,0) ∨ k = (380,173,4,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

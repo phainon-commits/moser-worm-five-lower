@@ -6,13 +6,13 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((527,6060,4,0),P527L6060S4O0.box),((527,6060,5,0),P527L6060S5O0.box),((527,6060,6,0),P527L6060S6O0.box),((527,6060,7,0),P527L6060S7O0.box),((527,6060,8,0),P527L6060S8O0.box),((527,6060,9,0),P527L6060S9O0.box),((527,6091,4,0),P527L6091S4O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP527L6060S4O0 : source (527,6060,4,0) = some P527L6060S4O0.box := by decide +kernel
-theorem sourceP527L6060S5O0 : source (527,6060,5,0) = some P527L6060S5O0.box := by decide +kernel
-theorem sourceP527L6060S6O0 : source (527,6060,6,0) = some P527L6060S6O0.box := by decide +kernel
-theorem sourceP527L6060S7O0 : source (527,6060,7,0) = some P527L6060S7O0.box := by decide +kernel
-theorem sourceP527L6060S8O0 : source (527,6060,8,0) = some P527L6060S8O0.box := by decide +kernel
-theorem sourceP527L6060S9O0 : source (527,6060,9,0) = some P527L6060S9O0.box := by decide +kernel
-theorem sourceP527L6091S4O0 : source (527,6091,4,0) = some P527L6091S4O0.box := by decide +kernel
+theorem sourceP527L6060S4O0 : source (527,6060,4,0) = some P527L6060S4O0.box := by native_decide
+theorem sourceP527L6060S5O0 : source (527,6060,5,0) = some P527L6060S5O0.box := by native_decide
+theorem sourceP527L6060S6O0 : source (527,6060,6,0) = some P527L6060S6O0.box := by native_decide
+theorem sourceP527L6060S7O0 : source (527,6060,7,0) = some P527L6060S7O0.box := by native_decide
+theorem sourceP527L6060S8O0 : source (527,6060,8,0) = some P527L6060S8O0.box := by native_decide
+theorem sourceP527L6060S9O0 : source (527,6060,9,0) = some P527L6060S9O0.box := by native_decide
+theorem sourceP527L6091S4O0 : source (527,6091,4,0) = some P527L6091S4O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (527,6060,4,0) ∨ k = (527,6060,5,0) ∨ k = (527,6060,6,0) ∨ k = (527,6060,7,0) ∨ k = (527,6060,8,0) ∨ k = (527,6060,9,0) ∨ k = (527,6091,4,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

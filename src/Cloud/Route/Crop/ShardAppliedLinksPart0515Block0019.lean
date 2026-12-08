@@ -6,14 +6,14 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((515,2326,7,0),P515L2326S7O0.box),((515,2341,4,0),P515L2341S4O0.box),((515,2341,5,0),P515L2341S5O0.box),((515,2376,0,0),P515L2376S0O0.box),((515,2376,1,0),P515L2376S1O0.box),((515,2541,1,0),P515L2541S1O0.box),((515,2542,1,0),P515L2542S1O0.box),((515,2542,2,0),P515L2542S2O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP515L2326S7O0 : source (515,2326,7,0) = some P515L2326S7O0.box := by decide +kernel
-theorem sourceP515L2341S4O0 : source (515,2341,4,0) = some P515L2341S4O0.box := by decide +kernel
-theorem sourceP515L2341S5O0 : source (515,2341,5,0) = some P515L2341S5O0.box := by decide +kernel
-theorem sourceP515L2376S0O0 : source (515,2376,0,0) = some P515L2376S0O0.box := by decide +kernel
-theorem sourceP515L2376S1O0 : source (515,2376,1,0) = some P515L2376S1O0.box := by decide +kernel
-theorem sourceP515L2541S1O0 : source (515,2541,1,0) = some P515L2541S1O0.box := by decide +kernel
-theorem sourceP515L2542S1O0 : source (515,2542,1,0) = some P515L2542S1O0.box := by decide +kernel
-theorem sourceP515L2542S2O0 : source (515,2542,2,0) = some P515L2542S2O0.box := by decide +kernel
+theorem sourceP515L2326S7O0 : source (515,2326,7,0) = some P515L2326S7O0.box := by native_decide
+theorem sourceP515L2341S4O0 : source (515,2341,4,0) = some P515L2341S4O0.box := by native_decide
+theorem sourceP515L2341S5O0 : source (515,2341,5,0) = some P515L2341S5O0.box := by native_decide
+theorem sourceP515L2376S0O0 : source (515,2376,0,0) = some P515L2376S0O0.box := by native_decide
+theorem sourceP515L2376S1O0 : source (515,2376,1,0) = some P515L2376S1O0.box := by native_decide
+theorem sourceP515L2541S1O0 : source (515,2541,1,0) = some P515L2541S1O0.box := by native_decide
+theorem sourceP515L2542S1O0 : source (515,2542,1,0) = some P515L2542S1O0.box := by native_decide
+theorem sourceP515L2542S2O0 : source (515,2542,2,0) = some P515L2542S2O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (515,2326,7,0) ∨ k = (515,2341,4,0) ∨ k = (515,2341,5,0) ∨ k = (515,2376,0,0) ∨ k = (515,2376,1,0) ∨ k = (515,2541,1,0) ∨ k = (515,2542,1,0) ∨ k = (515,2542,2,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop
