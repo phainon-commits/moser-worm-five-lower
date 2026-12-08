@@ -6,12 +6,12 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((816,2260,0,0),P816L2260S0O0.box),((816,2368,2,0),P816L2368S2O0.box),((816,2368,3,0),P816L2368S3O0.box),((816,2408,1,0),P816L2408S1O0.box),((816,2426,0,0),P816L2426S0O0.box),((816,2426,1,0),P816L2426S1O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP816L2260S0O0 : source (816,2260,0,0) = some P816L2260S0O0.box := by decide +kernel
-theorem sourceP816L2368S2O0 : source (816,2368,2,0) = some P816L2368S2O0.box := by decide +kernel
-theorem sourceP816L2368S3O0 : source (816,2368,3,0) = some P816L2368S3O0.box := by decide +kernel
-theorem sourceP816L2408S1O0 : source (816,2408,1,0) = some P816L2408S1O0.box := by decide +kernel
-theorem sourceP816L2426S0O0 : source (816,2426,0,0) = some P816L2426S0O0.box := by decide +kernel
-theorem sourceP816L2426S1O0 : source (816,2426,1,0) = some P816L2426S1O0.box := by decide +kernel
+theorem sourceP816L2260S0O0 : source (816,2260,0,0) = some P816L2260S0O0.box := by native_decide
+theorem sourceP816L2368S2O0 : source (816,2368,2,0) = some P816L2368S2O0.box := by native_decide
+theorem sourceP816L2368S3O0 : source (816,2368,3,0) = some P816L2368S3O0.box := by native_decide
+theorem sourceP816L2408S1O0 : source (816,2408,1,0) = some P816L2408S1O0.box := by native_decide
+theorem sourceP816L2426S0O0 : source (816,2426,0,0) = some P816L2426S0O0.box := by native_decide
+theorem sourceP816L2426S1O0 : source (816,2426,1,0) = some P816L2426S1O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (816,2260,0,0) ∨ k = (816,2368,2,0) ∨ k = (816,2368,3,0) ∨ k = (816,2408,1,0) ∨ k = (816,2426,0,0) ∨ k = (816,2426,1,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

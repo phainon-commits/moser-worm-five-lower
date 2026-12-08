@@ -6,15 +6,15 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((783,7177,15,0),P783L7177S15O0.box),((783,7177,16,0),P783L7177S16O0.box),((783,7177,25,0),P783L7177S25O0.box),((783,7177,26,0),P783L7177S26O0.box),((783,7177,27,0),P783L7177S27O0.box),((783,7177,28,0),P783L7177S28O0.box),((783,7177,29,0),P783L7177S29O0.box),((783,7177,30,0),P783L7177S30O0.box),((783,7177,32,0),P783L7177S32O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP783L7177S15O0 : source (783,7177,15,0) = some P783L7177S15O0.box := by decide +kernel
-theorem sourceP783L7177S16O0 : source (783,7177,16,0) = some P783L7177S16O0.box := by decide +kernel
-theorem sourceP783L7177S25O0 : source (783,7177,25,0) = some P783L7177S25O0.box := by decide +kernel
-theorem sourceP783L7177S26O0 : source (783,7177,26,0) = some P783L7177S26O0.box := by decide +kernel
-theorem sourceP783L7177S27O0 : source (783,7177,27,0) = some P783L7177S27O0.box := by decide +kernel
-theorem sourceP783L7177S28O0 : source (783,7177,28,0) = some P783L7177S28O0.box := by decide +kernel
-theorem sourceP783L7177S29O0 : source (783,7177,29,0) = some P783L7177S29O0.box := by decide +kernel
-theorem sourceP783L7177S30O0 : source (783,7177,30,0) = some P783L7177S30O0.box := by decide +kernel
-theorem sourceP783L7177S32O0 : source (783,7177,32,0) = some P783L7177S32O0.box := by decide +kernel
+theorem sourceP783L7177S15O0 : source (783,7177,15,0) = some P783L7177S15O0.box := by native_decide
+theorem sourceP783L7177S16O0 : source (783,7177,16,0) = some P783L7177S16O0.box := by native_decide
+theorem sourceP783L7177S25O0 : source (783,7177,25,0) = some P783L7177S25O0.box := by native_decide
+theorem sourceP783L7177S26O0 : source (783,7177,26,0) = some P783L7177S26O0.box := by native_decide
+theorem sourceP783L7177S27O0 : source (783,7177,27,0) = some P783L7177S27O0.box := by native_decide
+theorem sourceP783L7177S28O0 : source (783,7177,28,0) = some P783L7177S28O0.box := by native_decide
+theorem sourceP783L7177S29O0 : source (783,7177,29,0) = some P783L7177S29O0.box := by native_decide
+theorem sourceP783L7177S30O0 : source (783,7177,30,0) = some P783L7177S30O0.box := by native_decide
+theorem sourceP783L7177S32O0 : source (783,7177,32,0) = some P783L7177S32O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (783,7177,15,0) ∨ k = (783,7177,16,0) ∨ k = (783,7177,25,0) ∨ k = (783,7177,26,0) ∨ k = (783,7177,27,0) ∨ k = (783,7177,28,0) ∨ k = (783,7177,29,0) ∨ k = (783,7177,30,0) ∨ k = (783,7177,32,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

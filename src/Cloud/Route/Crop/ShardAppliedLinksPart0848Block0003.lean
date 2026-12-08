@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((848,820,3,0),P848L820S3O0.box),((848,832,3,0),P848L832S3O0.box),((848,836,5,0),P848L836S5O0.box),((848,848,3,0),P848L848S3O0.box),((848,848,4,0),P848L848S4O0.box),((848,849,1,0),P848L849S1O0.box),((848,850,12,0),P848L850S12O0.box),((848,860,2,0),P848L860S2O0.box),((848,860,3,0),P848L860S3O0.box),((848,860,6,0),P848L860S6O0.box),((848,983,2,0),P848L983S2O0.box),((848,1001,4,0),P848L1001S4O0.box),((848,1020,1,0),P848L1020S1O0.box),((848,1025,1,0),P848L1025S1O0.box),((848,1076,2,0),P848L1076S2O0.box),((848,1076,3,0),P848L1076S3O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP848L820S3O0 : source (848,820,3,0) = some P848L820S3O0.box := by decide +kernel
-theorem sourceP848L832S3O0 : source (848,832,3,0) = some P848L832S3O0.box := by decide +kernel
-theorem sourceP848L836S5O0 : source (848,836,5,0) = some P848L836S5O0.box := by decide +kernel
-theorem sourceP848L848S3O0 : source (848,848,3,0) = some P848L848S3O0.box := by decide +kernel
-theorem sourceP848L848S4O0 : source (848,848,4,0) = some P848L848S4O0.box := by decide +kernel
-theorem sourceP848L849S1O0 : source (848,849,1,0) = some P848L849S1O0.box := by decide +kernel
-theorem sourceP848L850S12O0 : source (848,850,12,0) = some P848L850S12O0.box := by decide +kernel
-theorem sourceP848L860S2O0 : source (848,860,2,0) = some P848L860S2O0.box := by decide +kernel
-theorem sourceP848L860S3O0 : source (848,860,3,0) = some P848L860S3O0.box := by decide +kernel
-theorem sourceP848L860S6O0 : source (848,860,6,0) = some P848L860S6O0.box := by decide +kernel
-theorem sourceP848L983S2O0 : source (848,983,2,0) = some P848L983S2O0.box := by decide +kernel
-theorem sourceP848L1001S4O0 : source (848,1001,4,0) = some P848L1001S4O0.box := by decide +kernel
-theorem sourceP848L1020S1O0 : source (848,1020,1,0) = some P848L1020S1O0.box := by decide +kernel
-theorem sourceP848L1025S1O0 : source (848,1025,1,0) = some P848L1025S1O0.box := by decide +kernel
-theorem sourceP848L1076S2O0 : source (848,1076,2,0) = some P848L1076S2O0.box := by decide +kernel
-theorem sourceP848L1076S3O0 : source (848,1076,3,0) = some P848L1076S3O0.box := by decide +kernel
+theorem sourceP848L820S3O0 : source (848,820,3,0) = some P848L820S3O0.box := by native_decide
+theorem sourceP848L832S3O0 : source (848,832,3,0) = some P848L832S3O0.box := by native_decide
+theorem sourceP848L836S5O0 : source (848,836,5,0) = some P848L836S5O0.box := by native_decide
+theorem sourceP848L848S3O0 : source (848,848,3,0) = some P848L848S3O0.box := by native_decide
+theorem sourceP848L848S4O0 : source (848,848,4,0) = some P848L848S4O0.box := by native_decide
+theorem sourceP848L849S1O0 : source (848,849,1,0) = some P848L849S1O0.box := by native_decide
+theorem sourceP848L850S12O0 : source (848,850,12,0) = some P848L850S12O0.box := by native_decide
+theorem sourceP848L860S2O0 : source (848,860,2,0) = some P848L860S2O0.box := by native_decide
+theorem sourceP848L860S3O0 : source (848,860,3,0) = some P848L860S3O0.box := by native_decide
+theorem sourceP848L860S6O0 : source (848,860,6,0) = some P848L860S6O0.box := by native_decide
+theorem sourceP848L983S2O0 : source (848,983,2,0) = some P848L983S2O0.box := by native_decide
+theorem sourceP848L1001S4O0 : source (848,1001,4,0) = some P848L1001S4O0.box := by native_decide
+theorem sourceP848L1020S1O0 : source (848,1020,1,0) = some P848L1020S1O0.box := by native_decide
+theorem sourceP848L1025S1O0 : source (848,1025,1,0) = some P848L1025S1O0.box := by native_decide
+theorem sourceP848L1076S2O0 : source (848,1076,2,0) = some P848L1076S2O0.box := by native_decide
+theorem sourceP848L1076S3O0 : source (848,1076,3,0) = some P848L1076S3O0.box := by native_decide
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (848,820,3,0) ∨ k = (848,832,3,0) ∨ k = (848,836,5,0) ∨ k = (848,848,3,0) ∨ k = (848,848,4,0) ∨ k = (848,849,1,0) ∨ k = (848,850,12,0) ∨ k = (848,860,2,0) ∨ k = (848,860,3,0) ∨ k = (848,860,6,0) ∨ k = (848,983,2,0) ∨ k = (848,1001,4,0) ∨ k = (848,1020,1,0) ∨ k = (848,1025,1,0) ∨ k = (848,1076,2,0) ∨ k = (848,1076,3,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

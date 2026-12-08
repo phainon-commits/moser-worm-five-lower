@@ -211,7 +211,7 @@ def owners(modules, order, deps, children, base_named, join_named, shards, weigh
 
 def build(root, shards, base, join, audit, *, scanned=None, module_overhead=0):
     root=root.resolve()
-    insist(1<=shards<=20, 'shards must be in [1,20]')
+    insist(1<=shards<=64, 'shards must be in [1,64]')
     toolchain = (root/'lean-toolchain').read_text(encoding='utf-8-sig').strip()
     pin = (root/'mathlib-rev').read_text(encoding='utf-8-sig').strip()
     insist(re.fullmatch(r'leanprover/lean4:v\d+\.\d+\.\d+(?:-rc\d+)?', toolchain), 'Expected an exact Lean version')
@@ -239,7 +239,7 @@ def build(root, shards, base, join, audit, *, scanned=None, module_overhead=0):
 
 def load_validated(root, path, *, scanned=None):
     data = json.loads(path.read_text(encoding='utf-8-sig'))
-    insist(data['schema']==1 and 1<=data['shards']<=20, 'Unknown manifest schema or invalid shard count')
+    insist(data['schema']==1 and 1<=data['shards']<=64, 'Unknown manifest schema or invalid shard count')
     insist(data['toolchain']==(root/'lean-toolchain').read_text(encoding='utf-8-sig').strip(), 'Toolchain pin mismatch')
     insist(data['mathlib_commit']==(root/'mathlib-rev').read_text(encoding='utf-8-sig').strip(), 'Mathlib pin mismatch')
     modules = scan(root) if scanned is None else scanned
