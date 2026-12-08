@@ -1,5 +1,6 @@
 import Dec03.SparseRoute
 import CropIntegerSnapshot
+import Std.Data.HashMap.Lemmas
 open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
 namespace FifthStrict.CloudRoute.SparseInteger
 open FifthStrict.SemanticRoute
@@ -54,4 +55,53 @@ theorem sub_carries (src changed dest : Ledger)
     (step : Carries changed dest) : Carries src dest := by
   rintro p w ⟨k,b,found,inside⟩
   exact overlay_carries step p w ⟨k,b,included k b found,inside⟩
+
+def entryMap (rows : List Entry) : Std.HashMap Endpoint.Key Box :=
+  rows.foldr (fun e acc => acc.insert e.1 e.2) {}
+
+theorem entryMap_getElem? (rows : List Entry) (k : Endpoint.Key) :
+    (entryMap rows)[k]? = tab rows k := by
+  induction rows with
+  | nil => simp [entryMap, tab, CropIntegerSnapshot.ledger]
+  | cons e rest ih =>
+    rcases e with ⟨j, z⟩
+    by_cases hk : j = k
+    · subst j
+      simp [entryMap, tab, CropIntegerSnapshot.ledger]
+    · simpa [entryMap, tab, CropIntegerSnapshot.ledger, List.findSome?_cons, hk, Std.HashMap.getElem?_insert] using ih
+
+def fastOverlaySubset (src changed target : List Entry) : Bool :=
+  let cm := entryMap changed
+  let tm := entryMap target
+  src.all fun e => decide ((cm[e.1]?.orElse fun _ => tm[e.1]?) = some e.2)
+
+theorem checked_overlay_fast (src changed target : List Entry)
+    (ok : fastOverlaySubset src changed target = true) :
+    ∀ k b, tab src k = some b → overlay (tab changed) (tab target) k = some b := by
+  intro k b found
+  have mem := lookup_mem src k b found
+  have pass := of_decide_eq_true ((List.all_eq_true.mp ok) (k, b) mem)
+  simpa [overlay, entryMap_getElem?] using pass
+
+def fastDirectSubset (src target : List Entry) : Bool :=
+  let tm := entryMap target
+  src.all fun e => decide (tm[e.1]? = some e.2)
+
+theorem checked_direct_fast (src target : List Entry)
+    (ok : fastDirectSubset src target = true) :
+    ∀ k b, tab src k = some b → tab target k = some b := by
+  intro k b found
+  have mem := lookup_mem src k b found
+  have pass := of_decide_eq_true ((List.all_eq_true.mp ok) (k, b) mem)
+  simpa [entryMap_getElem?] using pass
+
+def fastBatchLookup (target queries : List Entry) : Bool :=
+  let tm := entryMap target
+  queries.all fun e => decide (tm[e.1]? = some e.2)
+
+theorem lookup_of_fastBatch {target queries : List Entry}
+    (ok : fastBatchLookup target queries = true) (i : Nat) {k : Endpoint.Key} {b : Box}
+    (hi : queries[i]? = some (k, b)) : tab target k = some b := by
+  have pass := of_decide_eq_true ((List.all_eq_true.mp ok) (k, b) (List.mem_of_getElem? hi))
+  simpa [entryMap_getElem?] using pass
 end FifthStrict.CloudRoute.SparseInteger

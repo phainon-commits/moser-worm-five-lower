@@ -119,4 +119,17 @@ theorem packet_sound (ledger : Ledger) (d : Packet) (b : Box)
   | none => simp [h] at top
   | some t => exact transfer ledger t b (by simpa [h] using top) (by simpa [h] using areas) p w inside
 #print axioms packet_sound
+
+def batchPackets (rows : List (Ledger × Packet × Box)) : Bool :=
+  rows.all fun r => packetTopology r.1 r.2.1 r.2.2 && packetAreaCheck r.2.1 r.2.2
+
+theorem topology_of_batch {rows : List (Ledger × Packet × Box)}
+    (ok : batchPackets rows = true) (i : Nat) {l : Ledger} {d : Packet} {b : Box}
+    (hi : rows[i]? = some (l, d, b)) : packetTopology l d b = true :=
+  (Bool.and_eq_true_iff.mp ((List.all_eq_true.mp ok) (l, d, b) (List.mem_of_getElem? hi))).1
+
+theorem area_of_batch {rows : List (Ledger × Packet × Box)}
+    (ok : batchPackets rows = true) (i : Nat) {l : Ledger} {d : Packet} {b : Box}
+    (hi : rows[i]? = some (l, d, b)) : packetAreaCheck d b = true :=
+  (Bool.and_eq_true_iff.mp ((List.all_eq_true.mp ok) (l, d, b) (List.mem_of_getElem? hi))).2
 end FifthStrict.CropRoute

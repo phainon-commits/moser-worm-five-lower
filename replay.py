@@ -12,6 +12,10 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
+
+_ACTIVE_PROCS = set()
+_ACTIVE_LOCK = threading.Lock()
 
 sys.dont_write_bytecode = True
 from build_manifest import FINAL, digest, dumps, insist, load_validated, module_path
@@ -37,14 +41,30 @@ def object_paths(name):
     return [path.with_suffix(suffix).as_posix() for suffix in OBJECT_SUFFIXES]
 
 def run(command, root, env=None, output=None):
-    ret=subprocess.run(command, cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                       encoding='utf-8', errors='replace')
+    proc=subprocess.Popen(command, cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          encoding='utf-8', errors='replace')
+    with _ACTIVE_LOCK:
+        _ACTIVE_PROCS.add(proc)
+    try:
+        stdout,_=proc.communicate()
+    finally:
+        with _ACTIVE_LOCK:
+            _ACTIVE_PROCS.discard(proc)
     if output:
-        output.write_text(ret.stdout,encoding='utf-8')
-    if ret.returncode:
-        sys.stderr.write(ret.stdout[-10000:])
-        raise RuntimeError(f"Command exited {ret.returncode}: {command[0]} {command[-1]}")
-    return ret.stdout
+        output.write_text(stdout,encoding='utf-8')
+    if proc.returncode:
+        sys.stderr.write(stdout[-10000:])
+        raise RuntimeError(f"Command exited {proc.returncode}: {command[0]} {command[-1]}")
+    return stdout
+
+def _kill_active_procs():
+    with _ACTIVE_LOCK:
+        procs=list(_ACTIVE_PROCS)
+    for proc in procs:
+        try:
+            proc.terminate()
+        except OSError:
+            pass
 
 def put_json(path,data):
     tmp=path.with_suffix('.pending')
@@ -80,7 +100,7 @@ def compile_owned(root, work, entries, modules, args, env):
         output.parent.mkdir(parents=True,exist_ok=True)
         log=logs/(name+'.log')
         started=stamp()
-        text=run([args.lean,'-j1','-s','131072','-DmaxHeartbeats=0','--root='+str(root/'src'),
+        text=run([args.lean,'-j1','-s','131072','-DmaxHeartbeats=0','-DmaxRecDepth=131072','--root='+str(root/'src'),
                   '-o',str(output),str(root/m['path'])],root,env,log)
         insist(output.is_file(), f"Lean returned without creating {name}")
         insist(not re.search(r"uses\s+['`]?sorry\b",text),f"Source has sorry: {name}")
@@ -89,7 +109,8 @@ def compile_owned(root, work, entries, modules, args, env):
         # avoiding O(N^2) redundant per-module transitive reloads of Mathlib and upstream oleans.
         return dict(start=started,end=stamp(),kernel=True,
                     files={k:digest(lib/k) for k in object_paths(name) if (lib/k).is_file()})
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+    pool=ThreadPoolExecutor(max_workers=args.jobs)
+    try:
         pending={}
         while len(artifacts)<len(owned):
             while ready and len(pending)<args.jobs:
@@ -107,6 +128,12 @@ def compile_owned(root, work, entries, modules, args, env):
                     degree[successor]-=1
                     if not degree[successor]:heapq.heappush(ready,successor)
                 print(f"built {len(artifacts)}/{len(owned)} {name}",flush=True)
+    except BaseException:
+        _kill_active_procs()
+        pool.shutdown(wait=False, cancel_futures=True)
+        raise
+    else:
+        pool.shutdown(wait=True)
     return artifacts
 
 def bundle(work, receipt, size_limit, byte_limit):
