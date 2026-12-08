@@ -6,8 +6,20 @@ set_option maxHeartbeats 0
 def box : Box := [(56593902016227524,75458536021636699),(332489174345336692,339563412097365133),(219301370312881648,222838489188895868),(16318180760227669,21757574346970226),(-6458161865649292,-4305441243766195),(-5439393586742557,0),(-8610882487532389,0),(0,10878787173485113),(2152720621883097,4305441243766194)]
 def packet : CropRoute.Packet := ⟨#[.corner [1,72057594037927936,6,0,6,2,12,3,10,0] [0],.land 723 712 6 0],[0,1,-7,-7244563859334099]⟩
 def localLedger : Ledger := fun key => if key = (723,712,6,0) then some [(56593902016227524,75458536021636699),(332489174345336692,339563412097365133),(219301370312881648,222838489188895868),(16318180760227669,21757574346970226),(-6458161865649292,-4305441243766195),(-5439393586742557,0),(-7244563859334099,0),(0,10878787173485113),(2152720621883097,4305441243766194)] else (none)
-theorem topology : CropRoute.packetTopology localLedger packet box = true := by decide +kernel
-theorem areaCheck : CropRoute.packetAreaCheck packet box = true := by decide +kernel
+end FifthStrict.CloudRoute.Crop.P723L712S6O0
+namespace FifthStrict.CloudRoute.Crop
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+private def batchRows_Part0723Block0001 : List (Ledger × CropRoute.Packet × Box) := [(P723L712S6O0.localLedger,P723L712S6O0.packet,P723L712S6O0.box)]
+private theorem batchOK_Part0723Block0001 : CropRoute.batchPackets batchRows_Part0723Block0001 = true := by native_decide
+end FifthStrict.CloudRoute.Crop
+namespace FifthStrict.CloudRoute.Crop.P723L712S6O0
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+theorem topology : CropRoute.packetTopology localLedger packet box = true :=
+  CropRoute.topology_of_batch batchOK_Part0723Block0001 0 rfl
+theorem areaCheck : CropRoute.packetAreaCheck packet box = true :=
+  CropRoute.area_of_batch batchOK_Part0723Block0001 0 rfl
 theorem area : CropRoute.packetAreaOK packet box := CropRoute.packetAreaCheck_sound _ _ areaCheck
 /-- Links must establish exact destination ledger membership and boxes. -/
 theorem route (dest : Ledger) (links : ∀ k b, localLedger k = some b → dest k = some b)
