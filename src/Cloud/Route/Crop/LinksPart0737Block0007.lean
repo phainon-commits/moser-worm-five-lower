@@ -24,7 +24,7 @@ theorem linksP737L1033S4O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P737L1033S4O0.
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 theorem linksP737L1033S5O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P737L1033S5O0.localLedger k = some b → Target0737.ledger k = some b := by
@@ -67,7 +67,7 @@ theorem linksP737L1033S15O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P737L1033S15O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    decide +kernel
+    native_decide
   next _ =>
     simp at h
 theorem linksP737L1033S17O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P737L1033S17O0.localLedger k = some b → Target0737.ledger k = some b := by
