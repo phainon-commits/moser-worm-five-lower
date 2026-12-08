@@ -1,9 +1,12 @@
+import Cloud.Route.SparseInteger
 import Cloud.Route.Crop.Part0768Block0172
 import Cloud.Route.Crop.Target0768
 open WormCoverage WormCoverage.Historical.Later
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 namespace FifthStrict.CloudRoute.Crop.LinksPart0768Block0172
+private def batchQueries : List FifthStrict.CropIntegerSnapshot.Entry := [((768,28473,0,0),[(71331897332953441,71921417145622478),(346637649849393573,348406209287400683),(3537118876014220,7074237752028440),(-15638256561884852,-14958332363542032),(-9687242798473938,-9418152720738551),(-16318180760227671,-14958332363542032),(-11032693187150874,-10763603109415486),(-4079545190056918,-2719696793371279),(-4056736619672108,-2152720621883098)]),((768,28473,3,0),[(70742377520284405,71921417145622478),(346637649849393573,348406209287400683),(3537118876014220,7074237752028440),(-15638256561884852,-14958332363542032),(-9687242798473938,-9149062643003164),(-16222550965452115,-13598483966856393),(-11301783264886261,-10763603109415486),(-1359848396685640,0),(-3633179920189346,-2152720621883098)]),((768,28484,1,0),[(70742377520284405,71921417145622478),(346637649849393573,348406209287400683),(3537118876014220,7074237752028440),(-14958332363542032,-14278408165199213),(-9687242798473938,-9149062643003164),(-16318180760227671,-13598483966856393),(-11301783264886261,-10763603109415486),(-2719696793371279,-1359848396685640),(-4222811359531022,-2152720621883098)]),((768,28484,2,0),[(70742377520284405,71921417145622478),(346637649849393573,348406209287400683),(3537118876014220,7074237752028440),(-14958332363542032,-14278408165199213),(-9687242798473938,-9149062643003164),(-15848400555321459,-13598483966856393),(-11301783264886261,-10763603109415486),(-1359848396685640,0),(-3438481742250745,-2152720621883098)]),((768,28489,0,0),[(71331897332953441,71921417145622478),(346637649849393573,348406209287400683),(10611356628042660,14148475504056880),(-14278408165199213,-13598483966856393),(-9687242798473938,-9418152720738551),(-14958332363542032,-13598483966856393),(-11032693187150874,-10763603109415486),(-1359848396685640,0),(-5433352278058417,-4305441243766195)]),((768,28494,1,0),[(70742377520284405,71921417145622478),(346637649849393573,348406209287400683),(3537118876014220,7074237752028440),(-14278408165199213,-13598483966856393),(-9687242798473938,-9149062643003164),(-16318180760227671,-13598483966856393),(-11301783264886261,-10763603109415486),(-2719696793371279,-1359848396685640),(-4030354893342941,-2152720621883098)]),((768,28508,0,0),[(71331897332953441,71921417145622478),(346637649849393573,347521929568397128),(3537118876014220,7074237752028440),(-13598483966856393,-12918559768513574),(-9687242798473938,-9418152720738551),(-14909518207468933,-13598483966856393),(-11032693187150874,-10763603109415486),(-4079545190056918,-2719696793371279),(-4065874243172057,-2152720621883098)]),((768,28508,1,0),[(70742377520284405,71921417145622478),(346637649849393573,347521929568397128),(3537118876014220,7074237752028440),(-13598483966856393,-12918559768513574),(-9687242798473938,-9149062643003164),(-15674274820480687,-13598483966856393),(-11301783264886261,-10763603109415486),(-2719696793371279,-1359848396685640),(-3750439963543207,-2152720621883098)]),((768,28508,2,0),[(70742377520284405,71921417145622478),(346637649849393573,347521929568397128),(3537118876014220,7074237752028440),(-13598483966856393,-12918559768513574),(-9687242798473938,-9149062643003164),(-15424307747339055,-13598483966856393),(-11301783264886261,-10763603109415486),(-2719696793371279,-1359848396685640),(-2152720621883098,-1339705596992261)]),((768,28509,0,0),[(71331897332953441,71921417145622478),(347521929568397128,348406209287400683),(3537118876014220,7074237752028440),(-13598483966856393,-12918559768513574),(-9687242798473938,-9418152720738551),(-14943719623903095,-13598483966856393),(-11032693187150874,-10763603109415486),(-4079545190056918,-2719696793371279),(-4086606654128650,-2152720621883098)]),((768,28509,1,0),[(70742377520284405,71921417145622478),(347521929568397128,348406209287400683),(3537118876014220,7074237752028440),(-13598483966856393,-12918559768513574),(-9687242798473938,-9149062643003164),(-15707081201894275,-13598483966856393),(-11301783264886261,-10763603109415486),(-2719696793371279,-1359848396685640),(-3770042511425284,-2152720621883098)]),((768,28509,2,0),[(70742377520284405,71921417145622478),(347521929568397128,348406209287400683),(3537118876014220,7074237752028440),(-13598483966856393,-12918559768513574),(-9687242798473938,-9149062643003164),(-15457121334512047,-13598483966856393),(-11301783264886261,-10763603109415486),(-2719696793371279,-1359848396685640),(-2152720621883098,-1325106007864237)]),((768,28524,0,0),[(71331897332953441,71921417145622478),(346637649849393573,347521929568397128),(3537118876014220,7074237752028440),(-12918559768513574,-12238635570170754),(-9687242798473938,-9418152720738551),(-13598483966856393,-12238635570170754),(-11032693187150874,-10763603109415486),(-1359848396685640,0),(-3191090007520029,-2152720621883098)]),((768,28524,1,0),[(71331897332953441,71921417145622478),(346637649849393573,347521929568397128),(3537118876014220,7074237752028440),(-12918559768513574,-12238635570170754),(-9687242798473938,-9418152720738551),(-13598483966856393,-12238635570170754),(-11032693187150874,-10763603109415486),(-2719696793371279,-1359848396685640),(-4011961471888820,-2152720621883098)]),((768,28526,0,0),[(71626657239287959,71921417145622478),(347521929568397128,348406209287400683),(5305678314021330,7074237752028440),(-12918559768513574,-12238635570170754),(-9687242798473938,-9552697759606245),(-13598483966856393,-12918559768513574),(-10898148148283180,-10763603109415486),(-2039772595028460,-1359848396685640),(-2954585454672504,-2152720621883098)]),((768,28548,0,0),[(71331897332953441,71921417145622478),(346637649849393573,347521929568397128),(3537118876014220,7074237752028440),(-12238635570170754,-11558711371827934),(-9687242798473938,-9418152720738551),(-13594849021525149,-12238635570170754),(-11032693187150874,-10763603109415486),(-1359848396685640,-3650437713961),(-2980496644912602,-2152720621883098)])]
+private theorem batchOK : FifthStrict.CloudRoute.SparseInteger.fastBatchLookup Target0768.rows batchQueries = true := by native_decide
 theorem linksP768L28473S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28473S0O0.localLedger k = some b → Target0768.ledger k = some b := by
   intro k b h
   unfold FifthStrict.CloudRoute.Crop.P768L28473S0O0.localLedger at h
@@ -12,7 +15,7 @@ theorem linksP768L28473S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28473S0O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 0 rfl
   next _ =>
     simp at h
 theorem linksP768L28473S3O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28473S3O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -23,7 +26,7 @@ theorem linksP768L28473S3O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28473S3O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 1 rfl
   next _ =>
     simp at h
 theorem linksP768L28484S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28484S1O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -34,7 +37,7 @@ theorem linksP768L28484S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28484S1O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 2 rfl
   next _ =>
     simp at h
 theorem linksP768L28484S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28484S2O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -45,7 +48,7 @@ theorem linksP768L28484S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28484S2O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 3 rfl
   next _ =>
     simp at h
 theorem linksP768L28489S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28489S0O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -56,7 +59,7 @@ theorem linksP768L28489S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28489S0O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 4 rfl
   next _ =>
     simp at h
 theorem linksP768L28494S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28494S1O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -67,7 +70,7 @@ theorem linksP768L28494S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28494S1O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 5 rfl
   next _ =>
     simp at h
 theorem linksP768L28508S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28508S0O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -78,7 +81,7 @@ theorem linksP768L28508S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28508S0O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 6 rfl
   next _ =>
     simp at h
 theorem linksP768L28508S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28508S1O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -89,7 +92,7 @@ theorem linksP768L28508S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28508S1O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 7 rfl
   next _ =>
     simp at h
 theorem linksP768L28508S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28508S2O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -100,7 +103,7 @@ theorem linksP768L28508S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28508S2O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 8 rfl
   next _ =>
     simp at h
 theorem linksP768L28509S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28509S0O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -111,7 +114,7 @@ theorem linksP768L28509S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28509S0O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 9 rfl
   next _ =>
     simp at h
 theorem linksP768L28509S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28509S1O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -122,7 +125,7 @@ theorem linksP768L28509S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28509S1O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 10 rfl
   next _ =>
     simp at h
 theorem linksP768L28509S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28509S2O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -133,7 +136,7 @@ theorem linksP768L28509S2O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28509S2O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 11 rfl
   next _ =>
     simp at h
 theorem linksP768L28524S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28524S0O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -144,7 +147,7 @@ theorem linksP768L28524S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28524S0O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 12 rfl
   next _ =>
     simp at h
 theorem linksP768L28524S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28524S1O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -155,7 +158,7 @@ theorem linksP768L28524S1O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28524S1O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 13 rfl
   next _ =>
     simp at h
 theorem linksP768L28526S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28526S0O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -166,7 +169,7 @@ theorem linksP768L28526S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28526S0O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 14 rfl
   next _ =>
     simp at h
 theorem linksP768L28548S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28548S0O0.localLedger k = some b → Target0768.ledger k = some b := by
@@ -177,7 +180,7 @@ theorem linksP768L28548S0O0 : ∀ k b, FifthStrict.CloudRoute.Crop.P768L28548S0O
     subst k
     simp only [Option.some.injEq] at h
     subst b
-    native_decide
+    exact FifthStrict.CloudRoute.SparseInteger.lookup_of_fastBatch batchOK 15 rfl
   next _ =>
     simp at h
 end FifthStrict.CloudRoute.Crop.LinksPart0768Block0172
