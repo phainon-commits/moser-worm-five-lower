@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((131,2385,25,0),P131L2385S25O0.box),((131,2385,26,0),P131L2385S26O0.box),((131,2385,27,0),P131L2385S27O0.box),((131,2478,0,0),P131L2478S0O0.box),((131,2478,1,0),P131L2478S1O0.box),((131,2499,0,0),P131L2499S0O0.box),((131,2499,1,0),P131L2499S1O0.box),((131,2499,3,0),P131L2499S3O0.box),((131,2504,0,0),P131L2504S0O0.box),((131,2504,1,0),P131L2504S1O0.box),((131,2504,2,0),P131L2504S2O0.box),((131,2504,3,0),P131L2504S3O0.box),((131,2504,4,0),P131L2504S4O0.box),((131,2504,5,0),P131L2504S5O0.box),((131,2504,6,0),P131L2504S6O0.box),((131,2504,7,0),P131L2504S7O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP131L2385S25O0 : source (131,2385,25,0) = some P131L2385S25O0.box := by native_decide
-theorem sourceP131L2385S26O0 : source (131,2385,26,0) = some P131L2385S26O0.box := by native_decide
-theorem sourceP131L2385S27O0 : source (131,2385,27,0) = some P131L2385S27O0.box := by native_decide
-theorem sourceP131L2478S0O0 : source (131,2478,0,0) = some P131L2478S0O0.box := by native_decide
-theorem sourceP131L2478S1O0 : source (131,2478,1,0) = some P131L2478S1O0.box := by native_decide
-theorem sourceP131L2499S0O0 : source (131,2499,0,0) = some P131L2499S0O0.box := by native_decide
-theorem sourceP131L2499S1O0 : source (131,2499,1,0) = some P131L2499S1O0.box := by native_decide
-theorem sourceP131L2499S3O0 : source (131,2499,3,0) = some P131L2499S3O0.box := by native_decide
-theorem sourceP131L2504S0O0 : source (131,2504,0,0) = some P131L2504S0O0.box := by native_decide
-theorem sourceP131L2504S1O0 : source (131,2504,1,0) = some P131L2504S1O0.box := by native_decide
-theorem sourceP131L2504S2O0 : source (131,2504,2,0) = some P131L2504S2O0.box := by native_decide
-theorem sourceP131L2504S3O0 : source (131,2504,3,0) = some P131L2504S3O0.box := by native_decide
-theorem sourceP131L2504S4O0 : source (131,2504,4,0) = some P131L2504S4O0.box := by native_decide
-theorem sourceP131L2504S5O0 : source (131,2504,5,0) = some P131L2504S5O0.box := by native_decide
-theorem sourceP131L2504S6O0 : source (131,2504,6,0) = some P131L2504S6O0.box := by native_decide
-theorem sourceP131L2504S7O0 : source (131,2504,7,0) = some P131L2504S7O0.box := by native_decide
+theorem sourceP131L2385S25O0 : source (131,2385,25,0) = some P131L2385S25O0.box := by decide +kernel
+theorem sourceP131L2385S26O0 : source (131,2385,26,0) = some P131L2385S26O0.box := by decide +kernel
+theorem sourceP131L2385S27O0 : source (131,2385,27,0) = some P131L2385S27O0.box := by decide +kernel
+theorem sourceP131L2478S0O0 : source (131,2478,0,0) = some P131L2478S0O0.box := by decide +kernel
+theorem sourceP131L2478S1O0 : source (131,2478,1,0) = some P131L2478S1O0.box := by decide +kernel
+theorem sourceP131L2499S0O0 : source (131,2499,0,0) = some P131L2499S0O0.box := by decide +kernel
+theorem sourceP131L2499S1O0 : source (131,2499,1,0) = some P131L2499S1O0.box := by decide +kernel
+theorem sourceP131L2499S3O0 : source (131,2499,3,0) = some P131L2499S3O0.box := by decide +kernel
+theorem sourceP131L2504S0O0 : source (131,2504,0,0) = some P131L2504S0O0.box := by decide +kernel
+theorem sourceP131L2504S1O0 : source (131,2504,1,0) = some P131L2504S1O0.box := by decide +kernel
+theorem sourceP131L2504S2O0 : source (131,2504,2,0) = some P131L2504S2O0.box := by decide +kernel
+theorem sourceP131L2504S3O0 : source (131,2504,3,0) = some P131L2504S3O0.box := by decide +kernel
+theorem sourceP131L2504S4O0 : source (131,2504,4,0) = some P131L2504S4O0.box := by decide +kernel
+theorem sourceP131L2504S5O0 : source (131,2504,5,0) = some P131L2504S5O0.box := by decide +kernel
+theorem sourceP131L2504S6O0 : source (131,2504,6,0) = some P131L2504S6O0.box := by decide +kernel
+theorem sourceP131L2504S7O0 : source (131,2504,7,0) = some P131L2504S7O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (131,2385,25,0) ∨ k = (131,2385,26,0) ∨ k = (131,2385,27,0) ∨ k = (131,2478,0,0) ∨ k = (131,2478,1,0) ∨ k = (131,2499,0,0) ∨ k = (131,2499,1,0) ∨ k = (131,2499,3,0) ∨ k = (131,2504,0,0) ∨ k = (131,2504,1,0) ∨ k = (131,2504,2,0) ∨ k = (131,2504,3,0) ∨ k = (131,2504,4,0) ∨ k = (131,2504,5,0) ∨ k = (131,2504,6,0) ∨ k = (131,2504,7,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((270,17854,8,0),P270L17854S8O0.box),((270,17854,9,0),P270L17854S9O0.box),((270,17854,10,0),P270L17854S10O0.box),((270,17854,11,0),P270L17854S11O0.box),((270,17854,12,0),P270L17854S12O0.box),((270,17854,13,0),P270L17854S13O0.box),((270,17854,14,0),P270L17854S14O0.box),((270,17854,15,0),P270L17854S15O0.box),((270,17854,16,0),P270L17854S16O0.box),((270,17854,17,0),P270L17854S17O0.box),((270,17854,18,0),P270L17854S18O0.box),((270,17854,19,0),P270L17854S19O0.box),((270,17854,20,0),P270L17854S20O0.box),((270,17854,21,0),P270L17854S21O0.box),((270,17854,22,0),P270L17854S22O0.box),((270,17854,23,0),P270L17854S23O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP270L17854S8O0 : source (270,17854,8,0) = some P270L17854S8O0.box := by native_decide
-theorem sourceP270L17854S9O0 : source (270,17854,9,0) = some P270L17854S9O0.box := by native_decide
-theorem sourceP270L17854S10O0 : source (270,17854,10,0) = some P270L17854S10O0.box := by native_decide
-theorem sourceP270L17854S11O0 : source (270,17854,11,0) = some P270L17854S11O0.box := by native_decide
-theorem sourceP270L17854S12O0 : source (270,17854,12,0) = some P270L17854S12O0.box := by native_decide
-theorem sourceP270L17854S13O0 : source (270,17854,13,0) = some P270L17854S13O0.box := by native_decide
-theorem sourceP270L17854S14O0 : source (270,17854,14,0) = some P270L17854S14O0.box := by native_decide
-theorem sourceP270L17854S15O0 : source (270,17854,15,0) = some P270L17854S15O0.box := by native_decide
-theorem sourceP270L17854S16O0 : source (270,17854,16,0) = some P270L17854S16O0.box := by native_decide
-theorem sourceP270L17854S17O0 : source (270,17854,17,0) = some P270L17854S17O0.box := by native_decide
-theorem sourceP270L17854S18O0 : source (270,17854,18,0) = some P270L17854S18O0.box := by native_decide
-theorem sourceP270L17854S19O0 : source (270,17854,19,0) = some P270L17854S19O0.box := by native_decide
-theorem sourceP270L17854S20O0 : source (270,17854,20,0) = some P270L17854S20O0.box := by native_decide
-theorem sourceP270L17854S21O0 : source (270,17854,21,0) = some P270L17854S21O0.box := by native_decide
-theorem sourceP270L17854S22O0 : source (270,17854,22,0) = some P270L17854S22O0.box := by native_decide
-theorem sourceP270L17854S23O0 : source (270,17854,23,0) = some P270L17854S23O0.box := by native_decide
+theorem sourceP270L17854S8O0 : source (270,17854,8,0) = some P270L17854S8O0.box := by decide +kernel
+theorem sourceP270L17854S9O0 : source (270,17854,9,0) = some P270L17854S9O0.box := by decide +kernel
+theorem sourceP270L17854S10O0 : source (270,17854,10,0) = some P270L17854S10O0.box := by decide +kernel
+theorem sourceP270L17854S11O0 : source (270,17854,11,0) = some P270L17854S11O0.box := by decide +kernel
+theorem sourceP270L17854S12O0 : source (270,17854,12,0) = some P270L17854S12O0.box := by decide +kernel
+theorem sourceP270L17854S13O0 : source (270,17854,13,0) = some P270L17854S13O0.box := by decide +kernel
+theorem sourceP270L17854S14O0 : source (270,17854,14,0) = some P270L17854S14O0.box := by decide +kernel
+theorem sourceP270L17854S15O0 : source (270,17854,15,0) = some P270L17854S15O0.box := by decide +kernel
+theorem sourceP270L17854S16O0 : source (270,17854,16,0) = some P270L17854S16O0.box := by decide +kernel
+theorem sourceP270L17854S17O0 : source (270,17854,17,0) = some P270L17854S17O0.box := by decide +kernel
+theorem sourceP270L17854S18O0 : source (270,17854,18,0) = some P270L17854S18O0.box := by decide +kernel
+theorem sourceP270L17854S19O0 : source (270,17854,19,0) = some P270L17854S19O0.box := by decide +kernel
+theorem sourceP270L17854S20O0 : source (270,17854,20,0) = some P270L17854S20O0.box := by decide +kernel
+theorem sourceP270L17854S21O0 : source (270,17854,21,0) = some P270L17854S21O0.box := by decide +kernel
+theorem sourceP270L17854S22O0 : source (270,17854,22,0) = some P270L17854S22O0.box := by decide +kernel
+theorem sourceP270L17854S23O0 : source (270,17854,23,0) = some P270L17854S23O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (270,17854,8,0) ∨ k = (270,17854,9,0) ∨ k = (270,17854,10,0) ∨ k = (270,17854,11,0) ∨ k = (270,17854,12,0) ∨ k = (270,17854,13,0) ∨ k = (270,17854,14,0) ∨ k = (270,17854,15,0) ∨ k = (270,17854,16,0) ∨ k = (270,17854,17,0) ∨ k = (270,17854,18,0) ∨ k = (270,17854,19,0) ∨ k = (270,17854,20,0) ∨ k = (270,17854,21,0) ∨ k = (270,17854,22,0) ∨ k = (270,17854,23,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

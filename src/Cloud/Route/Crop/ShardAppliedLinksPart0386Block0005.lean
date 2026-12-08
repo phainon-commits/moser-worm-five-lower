@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((386,1393,10,0),P386L1393S10O0.box),((386,1603,0,0),P386L1603S0O0.box),((386,1951,0,0),P386L1951S0O0.box),((386,1951,1,0),P386L1951S1O0.box),((386,1951,2,0),P386L1951S2O0.box),((386,1951,3,0),P386L1951S3O0.box),((386,1951,4,0),P386L1951S4O0.box),((386,1951,5,0),P386L1951S5O0.box),((386,1964,0,0),P386L1964S0O0.box),((386,1964,1,0),P386L1964S1O0.box),((386,1964,2,0),P386L1964S2O0.box),((386,1964,3,0),P386L1964S3O0.box),((386,1964,4,0),P386L1964S4O0.box),((386,1964,5,0),P386L1964S5O0.box),((386,1978,0,0),P386L1978S0O0.box),((386,1978,1,0),P386L1978S1O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP386L1393S10O0 : source (386,1393,10,0) = some P386L1393S10O0.box := by native_decide
-theorem sourceP386L1603S0O0 : source (386,1603,0,0) = some P386L1603S0O0.box := by native_decide
-theorem sourceP386L1951S0O0 : source (386,1951,0,0) = some P386L1951S0O0.box := by native_decide
-theorem sourceP386L1951S1O0 : source (386,1951,1,0) = some P386L1951S1O0.box := by native_decide
-theorem sourceP386L1951S2O0 : source (386,1951,2,0) = some P386L1951S2O0.box := by native_decide
-theorem sourceP386L1951S3O0 : source (386,1951,3,0) = some P386L1951S3O0.box := by native_decide
-theorem sourceP386L1951S4O0 : source (386,1951,4,0) = some P386L1951S4O0.box := by native_decide
-theorem sourceP386L1951S5O0 : source (386,1951,5,0) = some P386L1951S5O0.box := by native_decide
-theorem sourceP386L1964S0O0 : source (386,1964,0,0) = some P386L1964S0O0.box := by native_decide
-theorem sourceP386L1964S1O0 : source (386,1964,1,0) = some P386L1964S1O0.box := by native_decide
-theorem sourceP386L1964S2O0 : source (386,1964,2,0) = some P386L1964S2O0.box := by native_decide
-theorem sourceP386L1964S3O0 : source (386,1964,3,0) = some P386L1964S3O0.box := by native_decide
-theorem sourceP386L1964S4O0 : source (386,1964,4,0) = some P386L1964S4O0.box := by native_decide
-theorem sourceP386L1964S5O0 : source (386,1964,5,0) = some P386L1964S5O0.box := by native_decide
-theorem sourceP386L1978S0O0 : source (386,1978,0,0) = some P386L1978S0O0.box := by native_decide
-theorem sourceP386L1978S1O0 : source (386,1978,1,0) = some P386L1978S1O0.box := by native_decide
+theorem sourceP386L1393S10O0 : source (386,1393,10,0) = some P386L1393S10O0.box := by decide +kernel
+theorem sourceP386L1603S0O0 : source (386,1603,0,0) = some P386L1603S0O0.box := by decide +kernel
+theorem sourceP386L1951S0O0 : source (386,1951,0,0) = some P386L1951S0O0.box := by decide +kernel
+theorem sourceP386L1951S1O0 : source (386,1951,1,0) = some P386L1951S1O0.box := by decide +kernel
+theorem sourceP386L1951S2O0 : source (386,1951,2,0) = some P386L1951S2O0.box := by decide +kernel
+theorem sourceP386L1951S3O0 : source (386,1951,3,0) = some P386L1951S3O0.box := by decide +kernel
+theorem sourceP386L1951S4O0 : source (386,1951,4,0) = some P386L1951S4O0.box := by decide +kernel
+theorem sourceP386L1951S5O0 : source (386,1951,5,0) = some P386L1951S5O0.box := by decide +kernel
+theorem sourceP386L1964S0O0 : source (386,1964,0,0) = some P386L1964S0O0.box := by decide +kernel
+theorem sourceP386L1964S1O0 : source (386,1964,1,0) = some P386L1964S1O0.box := by decide +kernel
+theorem sourceP386L1964S2O0 : source (386,1964,2,0) = some P386L1964S2O0.box := by decide +kernel
+theorem sourceP386L1964S3O0 : source (386,1964,3,0) = some P386L1964S3O0.box := by decide +kernel
+theorem sourceP386L1964S4O0 : source (386,1964,4,0) = some P386L1964S4O0.box := by decide +kernel
+theorem sourceP386L1964S5O0 : source (386,1964,5,0) = some P386L1964S5O0.box := by decide +kernel
+theorem sourceP386L1978S0O0 : source (386,1978,0,0) = some P386L1978S0O0.box := by decide +kernel
+theorem sourceP386L1978S1O0 : source (386,1978,1,0) = some P386L1978S1O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (386,1393,10,0) ∨ k = (386,1603,0,0) ∨ k = (386,1951,0,0) ∨ k = (386,1951,1,0) ∨ k = (386,1951,2,0) ∨ k = (386,1951,3,0) ∨ k = (386,1951,4,0) ∨ k = (386,1951,5,0) ∨ k = (386,1964,0,0) ∨ k = (386,1964,1,0) ∨ k = (386,1964,2,0) ∨ k = (386,1964,3,0) ∨ k = (386,1964,4,0) ∨ k = (386,1964,5,0) ∨ k = (386,1978,0,0) ∨ k = (386,1978,1,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

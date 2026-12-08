@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((113,3760,0,0),P113L3760S0O0.box),((113,3760,1,0),P113L3760S1O0.box),((113,3760,5,0),P113L3760S5O0.box),((113,3760,9,0),P113L3760S9O0.box),((113,3760,13,0),P113L3760S13O0.box),((113,3761,0,0),P113L3761S0O0.box),((113,3761,11,0),P113L3761S11O0.box),((113,3785,0,0),P113L3785S0O0.box),((113,3790,0,0),P113L3790S0O0.box),((113,3815,0,0),P113L3815S0O0.box),((113,3817,2,0),P113L3817S2O0.box),((113,3825,8,0),P113L3825S8O0.box),((113,3832,0,0),P113L3832S0O0.box),((113,3841,2,0),P113L3841S2O0.box),((113,3841,6,0),P113L3841S6O0.box),((113,3855,0,0),P113L3855S0O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP113L3760S0O0 : source (113,3760,0,0) = some P113L3760S0O0.box := by native_decide
-theorem sourceP113L3760S1O0 : source (113,3760,1,0) = some P113L3760S1O0.box := by native_decide
-theorem sourceP113L3760S5O0 : source (113,3760,5,0) = some P113L3760S5O0.box := by native_decide
-theorem sourceP113L3760S9O0 : source (113,3760,9,0) = some P113L3760S9O0.box := by native_decide
-theorem sourceP113L3760S13O0 : source (113,3760,13,0) = some P113L3760S13O0.box := by native_decide
-theorem sourceP113L3761S0O0 : source (113,3761,0,0) = some P113L3761S0O0.box := by native_decide
-theorem sourceP113L3761S11O0 : source (113,3761,11,0) = some P113L3761S11O0.box := by native_decide
-theorem sourceP113L3785S0O0 : source (113,3785,0,0) = some P113L3785S0O0.box := by native_decide
-theorem sourceP113L3790S0O0 : source (113,3790,0,0) = some P113L3790S0O0.box := by native_decide
-theorem sourceP113L3815S0O0 : source (113,3815,0,0) = some P113L3815S0O0.box := by native_decide
-theorem sourceP113L3817S2O0 : source (113,3817,2,0) = some P113L3817S2O0.box := by native_decide
-theorem sourceP113L3825S8O0 : source (113,3825,8,0) = some P113L3825S8O0.box := by native_decide
-theorem sourceP113L3832S0O0 : source (113,3832,0,0) = some P113L3832S0O0.box := by native_decide
-theorem sourceP113L3841S2O0 : source (113,3841,2,0) = some P113L3841S2O0.box := by native_decide
-theorem sourceP113L3841S6O0 : source (113,3841,6,0) = some P113L3841S6O0.box := by native_decide
-theorem sourceP113L3855S0O0 : source (113,3855,0,0) = some P113L3855S0O0.box := by native_decide
+theorem sourceP113L3760S0O0 : source (113,3760,0,0) = some P113L3760S0O0.box := by decide +kernel
+theorem sourceP113L3760S1O0 : source (113,3760,1,0) = some P113L3760S1O0.box := by decide +kernel
+theorem sourceP113L3760S5O0 : source (113,3760,5,0) = some P113L3760S5O0.box := by decide +kernel
+theorem sourceP113L3760S9O0 : source (113,3760,9,0) = some P113L3760S9O0.box := by decide +kernel
+theorem sourceP113L3760S13O0 : source (113,3760,13,0) = some P113L3760S13O0.box := by decide +kernel
+theorem sourceP113L3761S0O0 : source (113,3761,0,0) = some P113L3761S0O0.box := by decide +kernel
+theorem sourceP113L3761S11O0 : source (113,3761,11,0) = some P113L3761S11O0.box := by decide +kernel
+theorem sourceP113L3785S0O0 : source (113,3785,0,0) = some P113L3785S0O0.box := by decide +kernel
+theorem sourceP113L3790S0O0 : source (113,3790,0,0) = some P113L3790S0O0.box := by decide +kernel
+theorem sourceP113L3815S0O0 : source (113,3815,0,0) = some P113L3815S0O0.box := by decide +kernel
+theorem sourceP113L3817S2O0 : source (113,3817,2,0) = some P113L3817S2O0.box := by decide +kernel
+theorem sourceP113L3825S8O0 : source (113,3825,8,0) = some P113L3825S8O0.box := by decide +kernel
+theorem sourceP113L3832S0O0 : source (113,3832,0,0) = some P113L3832S0O0.box := by decide +kernel
+theorem sourceP113L3841S2O0 : source (113,3841,2,0) = some P113L3841S2O0.box := by decide +kernel
+theorem sourceP113L3841S6O0 : source (113,3841,6,0) = some P113L3841S6O0.box := by decide +kernel
+theorem sourceP113L3855S0O0 : source (113,3855,0,0) = some P113L3855S0O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (113,3760,0,0) ∨ k = (113,3760,1,0) ∨ k = (113,3760,5,0) ∨ k = (113,3760,9,0) ∨ k = (113,3760,13,0) ∨ k = (113,3761,0,0) ∨ k = (113,3761,11,0) ∨ k = (113,3785,0,0) ∨ k = (113,3790,0,0) ∨ k = (113,3815,0,0) ∨ k = (113,3817,2,0) ∨ k = (113,3825,8,0) ∨ k = (113,3832,0,0) ∨ k = (113,3841,2,0) ∨ k = (113,3841,6,0) ∨ k = (113,3855,0,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

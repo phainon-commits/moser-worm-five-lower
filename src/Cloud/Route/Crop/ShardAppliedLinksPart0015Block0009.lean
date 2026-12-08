@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((15,4229,0,0),P15L4229S0O0.box),((15,4231,0,0),P15L4231S0O0.box),((15,4231,2,0),P15L4231S2O0.box),((15,4231,3,0),P15L4231S3O0.box),((15,4231,4,0),P15L4231S4O0.box),((15,4231,7,0),P15L4231S7O0.box),((15,4231,8,0),P15L4231S8O0.box),((15,4231,9,0),P15L4231S9O0.box),((15,4231,10,0),P15L4231S10O0.box),((15,4231,11,0),P15L4231S11O0.box),((15,4231,16,0),P15L4231S16O0.box),((15,4231,17,0),P15L4231S17O0.box),((15,4231,18,0),P15L4231S18O0.box),((15,4231,19,0),P15L4231S19O0.box),((15,4231,21,0),P15L4231S21O0.box),((15,4231,22,0),P15L4231S22O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP15L4229S0O0 : source (15,4229,0,0) = some P15L4229S0O0.box := by native_decide
-theorem sourceP15L4231S0O0 : source (15,4231,0,0) = some P15L4231S0O0.box := by native_decide
-theorem sourceP15L4231S2O0 : source (15,4231,2,0) = some P15L4231S2O0.box := by native_decide
-theorem sourceP15L4231S3O0 : source (15,4231,3,0) = some P15L4231S3O0.box := by native_decide
-theorem sourceP15L4231S4O0 : source (15,4231,4,0) = some P15L4231S4O0.box := by native_decide
-theorem sourceP15L4231S7O0 : source (15,4231,7,0) = some P15L4231S7O0.box := by native_decide
-theorem sourceP15L4231S8O0 : source (15,4231,8,0) = some P15L4231S8O0.box := by native_decide
-theorem sourceP15L4231S9O0 : source (15,4231,9,0) = some P15L4231S9O0.box := by native_decide
-theorem sourceP15L4231S10O0 : source (15,4231,10,0) = some P15L4231S10O0.box := by native_decide
-theorem sourceP15L4231S11O0 : source (15,4231,11,0) = some P15L4231S11O0.box := by native_decide
-theorem sourceP15L4231S16O0 : source (15,4231,16,0) = some P15L4231S16O0.box := by native_decide
-theorem sourceP15L4231S17O0 : source (15,4231,17,0) = some P15L4231S17O0.box := by native_decide
-theorem sourceP15L4231S18O0 : source (15,4231,18,0) = some P15L4231S18O0.box := by native_decide
-theorem sourceP15L4231S19O0 : source (15,4231,19,0) = some P15L4231S19O0.box := by native_decide
-theorem sourceP15L4231S21O0 : source (15,4231,21,0) = some P15L4231S21O0.box := by native_decide
-theorem sourceP15L4231S22O0 : source (15,4231,22,0) = some P15L4231S22O0.box := by native_decide
+theorem sourceP15L4229S0O0 : source (15,4229,0,0) = some P15L4229S0O0.box := by decide +kernel
+theorem sourceP15L4231S0O0 : source (15,4231,0,0) = some P15L4231S0O0.box := by decide +kernel
+theorem sourceP15L4231S2O0 : source (15,4231,2,0) = some P15L4231S2O0.box := by decide +kernel
+theorem sourceP15L4231S3O0 : source (15,4231,3,0) = some P15L4231S3O0.box := by decide +kernel
+theorem sourceP15L4231S4O0 : source (15,4231,4,0) = some P15L4231S4O0.box := by decide +kernel
+theorem sourceP15L4231S7O0 : source (15,4231,7,0) = some P15L4231S7O0.box := by decide +kernel
+theorem sourceP15L4231S8O0 : source (15,4231,8,0) = some P15L4231S8O0.box := by decide +kernel
+theorem sourceP15L4231S9O0 : source (15,4231,9,0) = some P15L4231S9O0.box := by decide +kernel
+theorem sourceP15L4231S10O0 : source (15,4231,10,0) = some P15L4231S10O0.box := by decide +kernel
+theorem sourceP15L4231S11O0 : source (15,4231,11,0) = some P15L4231S11O0.box := by decide +kernel
+theorem sourceP15L4231S16O0 : source (15,4231,16,0) = some P15L4231S16O0.box := by decide +kernel
+theorem sourceP15L4231S17O0 : source (15,4231,17,0) = some P15L4231S17O0.box := by decide +kernel
+theorem sourceP15L4231S18O0 : source (15,4231,18,0) = some P15L4231S18O0.box := by decide +kernel
+theorem sourceP15L4231S19O0 : source (15,4231,19,0) = some P15L4231S19O0.box := by decide +kernel
+theorem sourceP15L4231S21O0 : source (15,4231,21,0) = some P15L4231S21O0.box := by decide +kernel
+theorem sourceP15L4231S22O0 : source (15,4231,22,0) = some P15L4231S22O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (15,4229,0,0) ∨ k = (15,4231,0,0) ∨ k = (15,4231,2,0) ∨ k = (15,4231,3,0) ∨ k = (15,4231,4,0) ∨ k = (15,4231,7,0) ∨ k = (15,4231,8,0) ∨ k = (15,4231,9,0) ∨ k = (15,4231,10,0) ∨ k = (15,4231,11,0) ∨ k = (15,4231,16,0) ∨ k = (15,4231,17,0) ∨ k = (15,4231,18,0) ∨ k = (15,4231,19,0) ∨ k = (15,4231,21,0) ∨ k = (15,4231,22,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

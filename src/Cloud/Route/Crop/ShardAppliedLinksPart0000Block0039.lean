@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((0,11738,2,0),P0L11738S2O0.box),((0,11738,3,0),P0L11738S3O0.box),((0,11738,4,0),P0L11738S4O0.box),((0,11738,5,0),P0L11738S5O0.box),((0,11738,6,0),P0L11738S6O0.box),((0,11738,7,0),P0L11738S7O0.box),((0,11738,8,0),P0L11738S8O0.box),((0,11738,9,0),P0L11738S9O0.box),((0,11738,10,0),P0L11738S10O0.box),((0,11738,11,0),P0L11738S11O0.box),((0,11752,0,0),P0L11752S0O0.box),((0,11807,0,0),P0L11807S0O0.box),((0,11807,1,0),P0L11807S1O0.box),((0,11807,2,0),P0L11807S2O0.box),((0,11807,3,0),P0L11807S3O0.box),((0,11807,4,0),P0L11807S4O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP0L11738S2O0 : source (0,11738,2,0) = some P0L11738S2O0.box := by native_decide
-theorem sourceP0L11738S3O0 : source (0,11738,3,0) = some P0L11738S3O0.box := by native_decide
-theorem sourceP0L11738S4O0 : source (0,11738,4,0) = some P0L11738S4O0.box := by native_decide
-theorem sourceP0L11738S5O0 : source (0,11738,5,0) = some P0L11738S5O0.box := by native_decide
-theorem sourceP0L11738S6O0 : source (0,11738,6,0) = some P0L11738S6O0.box := by native_decide
-theorem sourceP0L11738S7O0 : source (0,11738,7,0) = some P0L11738S7O0.box := by native_decide
-theorem sourceP0L11738S8O0 : source (0,11738,8,0) = some P0L11738S8O0.box := by native_decide
-theorem sourceP0L11738S9O0 : source (0,11738,9,0) = some P0L11738S9O0.box := by native_decide
-theorem sourceP0L11738S10O0 : source (0,11738,10,0) = some P0L11738S10O0.box := by native_decide
-theorem sourceP0L11738S11O0 : source (0,11738,11,0) = some P0L11738S11O0.box := by native_decide
-theorem sourceP0L11752S0O0 : source (0,11752,0,0) = some P0L11752S0O0.box := by native_decide
-theorem sourceP0L11807S0O0 : source (0,11807,0,0) = some P0L11807S0O0.box := by native_decide
-theorem sourceP0L11807S1O0 : source (0,11807,1,0) = some P0L11807S1O0.box := by native_decide
-theorem sourceP0L11807S2O0 : source (0,11807,2,0) = some P0L11807S2O0.box := by native_decide
-theorem sourceP0L11807S3O0 : source (0,11807,3,0) = some P0L11807S3O0.box := by native_decide
-theorem sourceP0L11807S4O0 : source (0,11807,4,0) = some P0L11807S4O0.box := by native_decide
+theorem sourceP0L11738S2O0 : source (0,11738,2,0) = some P0L11738S2O0.box := by decide +kernel
+theorem sourceP0L11738S3O0 : source (0,11738,3,0) = some P0L11738S3O0.box := by decide +kernel
+theorem sourceP0L11738S4O0 : source (0,11738,4,0) = some P0L11738S4O0.box := by decide +kernel
+theorem sourceP0L11738S5O0 : source (0,11738,5,0) = some P0L11738S5O0.box := by decide +kernel
+theorem sourceP0L11738S6O0 : source (0,11738,6,0) = some P0L11738S6O0.box := by decide +kernel
+theorem sourceP0L11738S7O0 : source (0,11738,7,0) = some P0L11738S7O0.box := by decide +kernel
+theorem sourceP0L11738S8O0 : source (0,11738,8,0) = some P0L11738S8O0.box := by decide +kernel
+theorem sourceP0L11738S9O0 : source (0,11738,9,0) = some P0L11738S9O0.box := by decide +kernel
+theorem sourceP0L11738S10O0 : source (0,11738,10,0) = some P0L11738S10O0.box := by decide +kernel
+theorem sourceP0L11738S11O0 : source (0,11738,11,0) = some P0L11738S11O0.box := by decide +kernel
+theorem sourceP0L11752S0O0 : source (0,11752,0,0) = some P0L11752S0O0.box := by decide +kernel
+theorem sourceP0L11807S0O0 : source (0,11807,0,0) = some P0L11807S0O0.box := by decide +kernel
+theorem sourceP0L11807S1O0 : source (0,11807,1,0) = some P0L11807S1O0.box := by decide +kernel
+theorem sourceP0L11807S2O0 : source (0,11807,2,0) = some P0L11807S2O0.box := by decide +kernel
+theorem sourceP0L11807S3O0 : source (0,11807,3,0) = some P0L11807S3O0.box := by decide +kernel
+theorem sourceP0L11807S4O0 : source (0,11807,4,0) = some P0L11807S4O0.box := by decide +kernel
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (0,11738,2,0) ∨ k = (0,11738,3,0) ∨ k = (0,11738,4,0) ∨ k = (0,11738,5,0) ∨ k = (0,11738,6,0) ∨ k = (0,11738,7,0) ∨ k = (0,11738,8,0) ∨ k = (0,11738,9,0) ∨ k = (0,11738,10,0) ∨ k = (0,11738,11,0) ∨ k = (0,11752,0,0) ∨ k = (0,11807,0,0) ∨ k = (0,11807,1,0) ∨ k = (0,11807,2,0) ∨ k = (0,11807,3,0) ∨ k = (0,11807,4,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop
