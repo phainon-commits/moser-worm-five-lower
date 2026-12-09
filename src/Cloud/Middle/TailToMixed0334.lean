@@ -960,21 +960,17 @@ theorem reject : ∀ x ∈ rejected, ∀ p w, Endpoint.NativeInside p x.2 → U4
   unfold rejected
   exact (by simp)
 
-theorem source_complete :
-    (decodedPart tailAdaptiveView 334).all
-      (fun x => decide (x ∈ rejected) || landed.any (fun y => decide (x = (y.1,y.2.2)))) = true := by native_decide
+theorem source_complete : CloudMiddle.fastSourceComplete tailAdaptiveView 334 rejected landed = true := by native_decide
 
 theorem coverage (id : Later.SourceId) (b : Box) (belong : id.1 = 334)
     (fromSource : tailAdaptiveView.lookup id = some b) (p : Placement) (w : ℂ ≃ᵢ ℂ)
     (hit : Endpoint.NativeInside p b) : U4 < normArea5 p w ∨ mixedView.has (nativeCoord p) := by
   have found := source_mem fromSource
   rw [belong] at found
-  have ok := List.all_eq_true.mp source_complete (id,b) found
-  rcases Bool.or_eq_true_iff.mp ok with cut | land
-  · exact .inl (reject (id,b) (of_decide_eq_true cut) p w hit)
-  · obtain ⟨y,hy,heq⟩ := Array.any_eq_true.mp land
-    have hb := congrArg Prod.snd (of_decide_eq_true heq)
-    exact area_or_land ⟨y,hy⟩ p w (hb ▸ hit)
+  rcases CloudMiddle.sourceComplete_of_fast source_complete found with cut | ⟨y, heq⟩
+  · exact .inl (reject (id,b) cut p w hit)
+  · have hb := congrArg Prod.snd heq
+    exact area_or_land y p w (hb ▸ hit)
 #print axioms coverage
 
 end FifthStrict.CloudMiddle.TailToMixed0334
