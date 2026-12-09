@@ -9,94 +9,96 @@ namespace FifthStrict.CloudFourWeightedFloor0015
 def c18812 : Cut := ⟨18812,[(66026219018932111,70742377520284405),(345753370130390018,346637649849393573),(3537118876014220,7074237752028440),(-4079545190056918,-2719696793371279),(-8745427526400083,-8610882487532389),(-5439393586742557,-4079545190056918),(-9687242798473938,-9418152720738551),(1359848396685639,2719696793371278),(-4305441243766195,-2152720621883098)]⟩
 def f18812 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 8, 5, 12]⟩,(.cut 0 5 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) (.cut 0 3 true (.side 1 true) .terminal .terminal))⟩]
 def t18812 : CornerProof.Search := .done
-theorem check18812 : FifthStrict.CornerKernel.rawCheck f18812 t18812 c18812.box = true := by native_decide
-theorem area18812 : StrictCut c18812 := physical c18812 f18812 t18812 check18812
 def c18822 : Cut := ⟨18822,[(70742377520284405,75458536021636699),(345753370130390018,346637649849393573),(3537118876014220,7074237752028440),(-5439393586742557,-4079545190056918),(-9149062643003164,-8610882487532389),(-4079545190056918,-2719696793371279),(-9687242798473938,-9149062643003164),(0,2719696793371278),(-4305441243766195,-2152720621883098)]⟩
 def f18822 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 8, 5, 12]⟩,(.cut 0 5 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) (.cut 0 3 true (.side 1 true) .terminal .terminal))⟩]
 def t18822 : CornerProof.Search := .done
-theorem check18822 : FifthStrict.CornerKernel.rawCheck f18822 t18822 c18822.box = true := by native_decide
-theorem area18822 : StrictCut c18822 := physical c18822 f18822 t18822 check18822
 def c18823 : Cut := ⟨18823,[(70742377520284405,75458536021636699),(345753370130390018,346637649849393573),(3537118876014220,7074237752028440),(-4079545190056918,-2719696793371279),(-9149062643003164,-8610882487532389),(-5439393586742557,-4079545190056918),(-9687242798473938,-9149062643003164),(0,2719696793371278),(-4305441243766195,-2152720621883098)]⟩
 def f18823 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 8, 5, 12]⟩,(.cut 0 5 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) (.cut 0 3 true (.side 1 true) .terminal .terminal))⟩]
 def t18823 : CornerProof.Search := .done
-theorem check18823 : FifthStrict.CornerKernel.rawCheck f18823 t18823 c18823.box = true := by native_decide
-theorem area18823 : StrictCut c18823 := physical c18823 f18823 t18823 check18823
 def c18824 : Cut := ⟨18824,[(70742377520284405,75458536021636699),(345753370130390018,346637649849393573),(3537118876014220,7074237752028440),(-4079545190056918,-2719696793371279),(-9149062643003164,-8610882487532389),(-4079545190056918,-2719696793371279),(-9687242798473938,-9149062643003164),(0,2719696793371278),(-4305441243766195,-2152720621883098)]⟩
 def f18824 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 11, 8, 5, 12]⟩,(.cut 0 5 true (.side 9 true) (.cut 2 5 true (.side 2 true) .terminal .terminal) (.cut 0 3 true (.side 1 true) .terminal .terminal))⟩]
 def t18824 : CornerProof.Search := .done
-theorem check18824 : FifthStrict.CornerKernel.rawCheck f18824 t18824 c18824.box = true := by native_decide
-theorem area18824 : StrictCut c18824 := physical c18824 f18824 t18824 check18824
 def c18842 : Cut := ⟨18842,[(66026219018932111,68384298269608258),(341331971535372243,343100530973379353),(3537118876014220,5305678314021330),(11558711371827932,12238635570170752),(-7534522176590841,-7265432098855454),(6799241983428195,8159090380113834),(-9149062643003164,-8610882487532389),(2719696793371278,4079545190056917),(-3229080932824647,-2152720621883098)]⟩
 def f18842 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 1, 8, 4, 5, 12]⟩,(.cut 0 5 true (.side 9 true) (.cut 1 4 true (.side 6 true) .terminal .terminal) (.cut 1 5 true (.side 8 true) .terminal .terminal))⟩]
 def t18842 : CornerProof.Search := .done
-theorem check18842 : FifthStrict.CornerKernel.rawCheck f18842 t18842 c18842.box = true := by native_decide
-theorem area18842 : StrictCut c18842 := physical c18842 f18842 t18842 check18842
 def c18849 : Cut := ⟨18849,[(68384298269608258,70742377520284405),(339563412097365133,341331971535372243),(5305678314021330,7074237752028440),(12918559768513571,13598483966856391),(-7534522176590841,-7265432098855454),(5439393586742556,6799241983428195),(-9149062643003164,-8610882487532389),(2719696793371278,4079545190056917),(-3229080932824647,-2152720621883098)]⟩
 def f18849 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 6, 2, 7, 10, 1, 11, 3, 4, 5]⟩,(.cut 3 8 true (.side 10 true) (.cut 1 4 true (.side 1 true) .terminal .terminal) (.cut 0 3 true (.side 5 true) .terminal .terminal))⟩]
 def t18849 : CornerProof.Search := .done
-theorem check18849 : FifthStrict.CornerKernel.rawCheck f18849 t18849 c18849.box = true := by native_decide
-theorem area18849 : StrictCut c18849 := physical c18849 f18849 t18849 check18849
 def c18912 : Cut := ⟨18912,[(70742377520284405,75458536021636699),(346637649849393573,350174768725407793),(10611356628042660,14148475504056880),(12238635570170752,13598483966856391),(-9687242798473938,-8610882487532389),(10878787173485113,12238635570170752),(-10763603109415486,-10225422953944712),(4079545190056917,5439393586742556),(-4305441243766195,-2152720621883098)]⟩
 def f18912 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 11, 5]⟩,(.rotate 4 .terminal)⟩]
 def t18912 : CornerProof.Search := .done
-theorem check18912 : FifthStrict.CornerKernel.rawCheck f18912 t18912 c18912.box = true := by native_decide
-theorem area18912 : StrictCut c18912 := physical c18912 f18912 t18912 check18912
 def c18914 : Cut := ⟨18914,[(70742377520284405,75458536021636699),(346637649849393573,350174768725407793),(10611356628042660,14148475504056880),(13598483966856391,14958332363542030),(-9687242798473938,-8610882487532389),(10878787173485113,12238635570170752),(-10763603109415486,-10225422953944712),(4079545190056917,5439393586742556),(-4305441243766195,-2152720621883098)]⟩
 def f18914 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 11, 5]⟩,(.rotate 4 .terminal)⟩]
 def t18914 : CornerProof.Search := .done
-theorem check18914 : FifthStrict.CornerKernel.rawCheck f18914 t18914 c18914.box = true := by native_decide
-theorem area18914 : StrictCut c18914 := physical c18914 f18914 t18914 check18914
 def c18915 : Cut := ⟨18915,[(70742377520284405,75458536021636699),(346637649849393573,350174768725407793),(10611356628042660,14148475504056880),(14958332363542030,16318180760227669),(-9687242798473938,-8610882487532389),(10878787173485113,12238635570170752),(-10763603109415486,-10225422953944712),(4079545190056917,5439393586742556),(-4305441243766195,-2152720621883098)]⟩
 def f18915 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 6, 2, 7, 10, 11, 5]⟩,(.cut 0 4 true (.side 9 true) .terminal .terminal)⟩]
 def t18915 : CornerProof.Search := .done
-theorem check18915 : FifthStrict.CornerKernel.rawCheck f18915 t18915 c18915.box = true := by native_decide
-theorem area18915 : StrictCut c18915 := physical c18915 f18915 t18915 check18915
 def c19096 : Cut := ⟨19096,[(0,2358079250676146),(125567720098504814,127336279536511924),(7074237752028440,10611356628042660),(-2719696793371279,-1359848396685640),(7534522176590839,8610882487532388),(0,1359848396685639),(9687242798473936,10763603109415485),(-5439393586742557,-2719696793371279),(2152720621883097,4305441243766194)]⟩
 def f19096 : AnnotatedLeaf := [⟨⟨72057594037927936,[9, 8, 3, 1, 6, 4, 7, 12]⟩,(.rotate 4 .terminal)⟩]
 def t19096 : CornerProof.Search := .done
-theorem check19096 : FifthStrict.CornerKernel.rawCheck f19096 t19096 c19096.box = true := by native_decide
-theorem area19096 : StrictCut c19096 := physical c19096 f19096 t19096 check19096
 def c19100 : Cut := ⟨19100,[(0,2358079250676146),(125567720098504814,127336279536511924),(7074237752028440,10611356628042660),(-2039772595028460,-1359848396685640),(8341792409797000,8610882487532388),(0,1359848396685639),(9687242798473936,10763603109415485),(-4079545190056918,-2719696793371279),(0,2152720621883097)]⟩
 def f19100 : AnnotatedLeaf := [⟨⟨72057594037927936,[9, 8, 3, 1, 6, 4, 7, 12]⟩,(.rotate 4 .terminal)⟩]
 def t19100 : CornerProof.Search := .done
-theorem check19100 : FifthStrict.CornerKernel.rawCheck f19100 t19100 c19100.box = true := by native_decide
-theorem area19100 : StrictCut c19100 := physical c19100 f19100 t19100 check19100
 def c19133 : Cut := ⟨19133,[(16506554754733027,17096074567402063),(130873398412526144,134410517288540364),(0,7074237752028440),(0,2719696793371278),(6458161865649291,6996342021120065),(-2719696793371279,-1359848396685640),(5381801554707742,6458161865649291),(-2719696793371279,0),(0,2152720621883097)]⟩
 def f19133 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 8, 10, 1, 11, 6, 4, 12]⟩,(.cut 2 6 true (.side 10 true) .terminal (.cut 2 5 true (.side 0 true) .terminal .terminal))⟩]
 def t19133 : CornerProof.Search := .done
-theorem check19133 : FifthStrict.CornerKernel.rawCheck f19133 t19133 c19133.box = true := by native_decide
-theorem area19133 : StrictCut c19133 := physical c19133 f19133 t19133 check19133
 def c19211 : Cut := ⟨19211,[(66026219018932111,75458536021636699),(205152894808824767,208690013684838987),(7074237752028440,14148475504056880),(8159090380113834,10878787173485113),(-8610882487532389,-6458161865649292),(5439393586742556,8159090380113834),(-10763603109415486,-8610882487532389),(0,2719696793371278),(-2152720621883098,0)]⟩
 def f19211 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 8, 1, 11, 6, 12]⟩,(.cut 1 4 true (.side 8 true) .terminal .terminal)⟩]
 def t19211 : CornerProof.Search := .done
-theorem check19211 : FifthStrict.CornerKernel.rawCheck f19211 t19211 c19211.box = true := by native_decide
-theorem area19211 : StrictCut c19211 := physical c19211 f19211 t19211 check19211
 def c19433 : Cut := ⟨19433,[(56593902016227524,58951981266903670),(311266461089251372,314803579965265592),(0,7074237752028440),(8159090380113834,10878787173485113),(-5423511372440657,-4305441243766195),(0,2719696793371278),(-8610882487532389,-6458161865649292),(2719696793371278,5439393586742556),(-4305441243766195,-2152720621883098)]⟩
 def f19433 : AnnotatedLeaf := [⟨⟨72057594037927936,[2, 10, 1, 4, 0]⟩,.terminal⟩]
 def t19433 : CornerProof.Search := .done
-theorem check19433 : FifthStrict.CornerKernel.rawCheck f19433 t19433 c19433.box = true := by native_decide
-theorem area19433 : StrictCut c19433 := physical c19433 f19433 t19433 check19433
 def c19451 : Cut := ⟨19451,[(58951981266903670,61310060517579817),(309497901651244261,311266461089251372),(0,3537118876014220),(10878787173485113,12238635570170752),(-4843621399236970,-4305441243766195),(2719696793371278,5439393586742556),(-9934925645884567,-8610882487532389),(0,2719696793371278),(-4305441243766195,-2152720621883098)]⟩
 def f19451 : AnnotatedLeaf := [⟨⟨72057594037927936,[0, 9, 7, 10, 1, 3, 4, 12]⟩,(.cut 0 4 true (.side 9 true) .terminal .terminal)⟩]
 def t19451 : CornerProof.Search := .done
-theorem check19451 : FifthStrict.CornerKernel.rawCheck f19451 t19451 c19451.box = true := by native_decide
-theorem area19451 : StrictCut c19451 := physical c19451 f19451 t19451 check19451
 def c19513 : Cut := ⟨19513,[(61310060517579817,63668139768255964),(311266461089251372,332489174345336692),(7074237752028440,10611356628042660),(16318180760227669,19037877553598947),(-6458161865649292,-5381801554707744),(5439393586742556,10878787173485113),(-12215735126353544,-8610882487532389),(2719696793371278,4079545190056917),(-2152720621883098,-1076360310941549)]⟩
 def f19513 : AnnotatedLeaf := [⟨⟨72057594037927936,[2, 10, 1, 11, 4, 12, 0, 9]⟩,(.cut 0 4 true (.side 10 true) .terminal .terminal)⟩]
 def t19513 : CornerProof.Search := .done
-theorem check19513 : FifthStrict.CornerKernel.rawCheck f19513 t19513 c19513.box = true := by native_decide
-theorem area19513 : StrictCut c19513 := physical c19513 f19513 t19513 check19513
 def c19567 : Cut := ⟨19567,[(70742377520284405,75458536021636699),(346637649849393573,347521929568397128),(10611356628042660,14148475504056880),(-20397725950284588,-19037877553598949),(-8610882487532389,-7534522176590841),(-18357953355256130,-17678029156913310),(-9687242798473938,-9418152720738551),(-5439393586742557,-2719696793371279),(-6458161865649292,-4305441243766195)]⟩
 def f19567 : AnnotatedLeaf := [⟨⟨72057594037927936,[4, 9, 6, 2, 10, 1, 11, 8]⟩,(.cut 0 4 true (.side 9 true) .terminal .terminal)⟩]
 def t19567 : CornerProof.Search := .done
-theorem check19567 : FifthStrict.CornerKernel.rawCheck f19567 t19567 c19567.box = true := by native_decide
-theorem area19567 : StrictCut c19567 := physical c19567 f19567 t19567 check19567
 def c19568 : Cut := ⟨19568,[(70742377520284405,75458536021636699),(346637649849393573,350174768725407793),(0,3537118876014220),(-21757574346970227,-19037877553598949),(-8610882487532389,-7534522176590841),(-18357953355256130,-17678029156913310),(-9687242798473938,-9149062643003164),(-5439393586742557,-2719696793371279),(-4305441243766195,-2152720621883098)]⟩
 def f19568 : AnnotatedLeaf := [⟨⟨72057594037927936,[4, 9, 6, 2, 10, 1, 8]⟩,(.cut 0 4 true (.side 9 true) .terminal .terminal)⟩]
 def t19568 : CornerProof.Search := .done
-theorem check19568 : FifthStrict.CornerKernel.rawCheck f19568 t19568 c19568.box = true := by native_decide
-theorem area19568 : StrictCut c19568 := physical c19568 f19568 t19568 check19568
 def cuts : List Cut := [c18812,c18822,c18823,c18824,c18842,c18849,c18912,c18914,c18915,c19096,c19100,c19133,c19211,c19433,c19451,c19513,c19567,c19568]
+private def batchRows : List (AnnotatedLeaf × CornerProof.Search × Box) := [(f18812,t18812,c18812.box),(f18822,t18822,c18822.box),(f18823,t18823,c18823.box),(f18824,t18824,c18824.box),(f18842,t18842,c18842.box),(f18849,t18849,c18849.box),(f18912,t18912,c18912.box),(f18914,t18914,c18914.box),(f18915,t18915,c18915.box),(f19096,t19096,c19096.box),(f19100,t19100,c19100.box),(f19133,t19133,c19133.box),(f19211,t19211,c19211.box),(f19433,t19433,c19433.box),(f19451,t19451,c19451.box),(f19513,t19513,c19513.box),(f19567,t19567,c19567.box),(f19568,t19568,c19568.box)]
+private theorem batchCheckOK : checkBatch batchRows = true := by native_decide
+theorem check18812 : FifthStrict.CornerKernel.rawCheck f18812 t18812 c18812.box = true := check_of_batch batchCheckOK 0 rfl
+theorem area18812 : StrictCut c18812 := physical c18812 f18812 t18812 check18812
+theorem check18822 : FifthStrict.CornerKernel.rawCheck f18822 t18822 c18822.box = true := check_of_batch batchCheckOK 1 rfl
+theorem area18822 : StrictCut c18822 := physical c18822 f18822 t18822 check18822
+theorem check18823 : FifthStrict.CornerKernel.rawCheck f18823 t18823 c18823.box = true := check_of_batch batchCheckOK 2 rfl
+theorem area18823 : StrictCut c18823 := physical c18823 f18823 t18823 check18823
+theorem check18824 : FifthStrict.CornerKernel.rawCheck f18824 t18824 c18824.box = true := check_of_batch batchCheckOK 3 rfl
+theorem area18824 : StrictCut c18824 := physical c18824 f18824 t18824 check18824
+theorem check18842 : FifthStrict.CornerKernel.rawCheck f18842 t18842 c18842.box = true := check_of_batch batchCheckOK 4 rfl
+theorem area18842 : StrictCut c18842 := physical c18842 f18842 t18842 check18842
+theorem check18849 : FifthStrict.CornerKernel.rawCheck f18849 t18849 c18849.box = true := check_of_batch batchCheckOK 5 rfl
+theorem area18849 : StrictCut c18849 := physical c18849 f18849 t18849 check18849
+theorem check18912 : FifthStrict.CornerKernel.rawCheck f18912 t18912 c18912.box = true := check_of_batch batchCheckOK 6 rfl
+theorem area18912 : StrictCut c18912 := physical c18912 f18912 t18912 check18912
+theorem check18914 : FifthStrict.CornerKernel.rawCheck f18914 t18914 c18914.box = true := check_of_batch batchCheckOK 7 rfl
+theorem area18914 : StrictCut c18914 := physical c18914 f18914 t18914 check18914
+theorem check18915 : FifthStrict.CornerKernel.rawCheck f18915 t18915 c18915.box = true := check_of_batch batchCheckOK 8 rfl
+theorem area18915 : StrictCut c18915 := physical c18915 f18915 t18915 check18915
+theorem check19096 : FifthStrict.CornerKernel.rawCheck f19096 t19096 c19096.box = true := check_of_batch batchCheckOK 9 rfl
+theorem area19096 : StrictCut c19096 := physical c19096 f19096 t19096 check19096
+theorem check19100 : FifthStrict.CornerKernel.rawCheck f19100 t19100 c19100.box = true := check_of_batch batchCheckOK 10 rfl
+theorem area19100 : StrictCut c19100 := physical c19100 f19100 t19100 check19100
+theorem check19133 : FifthStrict.CornerKernel.rawCheck f19133 t19133 c19133.box = true := check_of_batch batchCheckOK 11 rfl
+theorem area19133 : StrictCut c19133 := physical c19133 f19133 t19133 check19133
+theorem check19211 : FifthStrict.CornerKernel.rawCheck f19211 t19211 c19211.box = true := check_of_batch batchCheckOK 12 rfl
+theorem area19211 : StrictCut c19211 := physical c19211 f19211 t19211 check19211
+theorem check19433 : FifthStrict.CornerKernel.rawCheck f19433 t19433 c19433.box = true := check_of_batch batchCheckOK 13 rfl
+theorem area19433 : StrictCut c19433 := physical c19433 f19433 t19433 check19433
+theorem check19451 : FifthStrict.CornerKernel.rawCheck f19451 t19451 c19451.box = true := check_of_batch batchCheckOK 14 rfl
+theorem area19451 : StrictCut c19451 := physical c19451 f19451 t19451 check19451
+theorem check19513 : FifthStrict.CornerKernel.rawCheck f19513 t19513 c19513.box = true := check_of_batch batchCheckOK 15 rfl
+theorem area19513 : StrictCut c19513 := physical c19513 f19513 t19513 check19513
+theorem check19567 : FifthStrict.CornerKernel.rawCheck f19567 t19567 c19567.box = true := check_of_batch batchCheckOK 16 rfl
+theorem area19567 : StrictCut c19567 := physical c19567 f19567 t19567 check19567
+theorem check19568 : FifthStrict.CornerKernel.rawCheck f19568 t19568 c19568.box = true := check_of_batch batchCheckOK 17 rfl
+theorem area19568 : StrictCut c19568 := physical c19568 f19568 t19568 check19568
 theorem covers (c : Cut) (h : c ∈ cuts) : StrictCut c := by
   simp only [cuts,List.mem_cons,List.not_mem_nil,or_false] at h
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
