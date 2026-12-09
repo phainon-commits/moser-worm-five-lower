@@ -99,6 +99,28 @@ theorem keysIn_of_fast {ks : List (Nat × Nat × Nat)} {rows : List (Later.Sourc
   have good := (List.all_eq_true.mp ok) k hk
   simpa [Std.HashSet.contains_ofList] using good
 
+def fastSourceComplete (view : Snapshot) (part : Nat)
+    (rejected : List (Later.SourceId × Box))
+    (landed : Array (Later.SourceId × Later.SourceId × Box)) : Bool :=
+  let rejSet := Std.HashSet.ofList rejected
+  let landSet := Std.HashSet.ofList (landed.toList.map fun y => (y.1, y.2.2))
+  (decodedPart view part).all fun x => rejSet.contains x || landSet.contains x
+
+theorem sourceComplete_of_fast {view : Snapshot} {part : Nat}
+    {rejected : List (Later.SourceId × Box)}
+    {landed : Array (Later.SourceId × Later.SourceId × Box)}
+    (ok : fastSourceComplete view part rejected landed = true)
+    {x : Later.SourceId × Box} (hx : x ∈ decodedPart view part) :
+    x ∈ rejected ∨ ∃ y : Fin landed.size, x = (landed[y].1, landed[y].2.2) := by
+  have h := (List.all_eq_true.mp ok) x hx
+  rcases Bool.or_eq_true_iff.mp h with hr | hl
+  · exact .inl (by simpa [Std.HashSet.contains_ofList] using hr)
+  · have hmem : x ∈ landed.toList.map fun y => (y.1, y.2.2) := by
+      simpa [Std.HashSet.contains_ofList] using hl
+    obtain ⟨y, hy, hyx⟩ := List.mem_map.mp hmem
+    obtain ⟨i, hi, rfl⟩ := Array.mem_iff_getElem.mp (Array.mem_toList_iff.mp hy)
+    exact .inr ⟨⟨i, hi⟩, hyx.symm⟩
+
 end FifthStrict.CloudMiddle
 
 
