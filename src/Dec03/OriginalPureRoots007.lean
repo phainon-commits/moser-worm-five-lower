@@ -6,7 +6,7 @@ namespace FifthStrict.OriginalPure1019
 def root : Box := [(0,75458536021636699),(396157314113592655,452751216129820178),(113187804032455044,226375608064910089),(0,43515148693940453),(0,34443529950129554),(0,43515148693940453),(-34443529950129554,0),(0,43515148693940453),(0,34443529950129554)]
 def packet : IntegerPacket := ⟨#[.fan [1,72057594037927936,4,0,6,1,8,0],.fan [4,23160410263997184,5,0,5,6,1,4,0,10637959712207360,4,0,2,1,4,0,1930757194534656,5,0,2,6,7,4,0,36328466867188736,4,0,6,1,4,0],.fan [1,72057594037927936,4,0,2,1,4,0],.fan [1,72057594037927936,4,0,12,1,10,0],.fan [1,72057594037927936,6,0,5,6,1,3,4,2,0,3,1,1,5,1,0,0],.fan [1,72057594037927936,5,0,2,1,3,4,0],.fan [1,72057594037927936,4,0,2,3,4,0],.fan [1,72057594037927936,4,0,6,1,10,0]],[9,10,1,11,0,11,9,12,13,14,15,3,13,4,16,8,6,2,1,0,0]⟩
 theorem located : AngleRoots.atRoot 1019 = some root := by decide +kernel
-theorem checked : integerCheck EmptyLedger [] packet root = true := by decide +kernel
+theorem checked : integerCheck EmptyLedger [] packet root = true := by native_decide
 theorem strict (b : Box) (hit : AngleRoots.atRoot 1019 = some b) (p : Placement) (g : ℂ ≃ᵢ ℂ)
     (inside : Endpoint.NativeInside p b) : U4 < normArea5 p g := by
   rw [located] at hit

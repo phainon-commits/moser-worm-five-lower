@@ -6,7 +6,7 @@ namespace FifthStrict.OriginalPure121
 def root : Box := [(0,75458536021636699),(56593902016227522,113187804032455044),(0,113187804032455044),(0,43515148693940453),(0,34443529950129554),(0,43515148693940453),(-34443529950129554,0),(0,43515148693940453),(-34443529950129554,0)]
 def packet : IntegerPacket := ⟨#[.fan [2,36028797018963968,5,0,5,3,1,4,0,36028797018963968,5,0,2,5,1,4,0],.fan [1,72057594037927936,4,0,2,1,4,0],.fan [1,72057594037927936,4,0,5,1,4,0],.fan [1,72057594037927936,5,0,2,1,3,4,0],.fan [1,72057594037927936,4,0,2,3,4,0],.fan [1,72057594037927936,5,0,5,1,3,4,0],.fan [1,72057594037927936,4,0,5,3,4,0],.fan [1,72057594037927936,3,0,1,4,0]],[9,10,0,10,11,12,13,3,14,4,15,15,5,15,3,16,4,4,6,0,0]⟩
 theorem located : AngleRoots.atRoot 121 = some root := by decide +kernel
-theorem checked : integerCheck EmptyLedger [] packet root = true := by decide +kernel
+theorem checked : integerCheck EmptyLedger [] packet root = true := by native_decide
 theorem strict (b : Box) (hit : AngleRoots.atRoot 121 = some b) (p : Placement) (g : ℂ ≃ᵢ ℂ)
     (inside : Endpoint.NativeInside p b) : U4 < normArea5 p g := by
   rw [located] at hit
