@@ -54,4 +54,42 @@ theorem fork (a b c : Box) (axis : Nat) (m : Int) (s : split a axis m = some (b,
   intro p w inside
   exact (split_sound nativeReal (nativeCoord p) le_total 0 a axis m b c s inside).elim
     (l p w) (r p w)
+
+inductive LatePlan where
+  | land (b : Box) (k : WormCoverage.Historical.Later.SourceId)
+  | geometry (r : FullHigh.Rule)
+  | fork (axis : Nat) (m : Int) (l r : LatePlan)
+
+def LatePlan.check : LatePlan → Box → Bool
+  | .land b k, a => decide (frozen k = some b) && contained a b
+  | .geometry r, b => EfficientHigh.check r b
+  | .fork axis m l r, a =>
+    match split a axis m with
+    | none => false
+    | some (b, c) => l.check b && r.check c
+
+theorem LatePlan.sound (p : LatePlan) (a : Box) (ok : p.check a = true) : Reaches a := by
+  induction p generalizing a with
+  | land b k =>
+    obtain ⟨ht, hi⟩ := Bool.and_eq_true_iff.mp ok
+    exact CloudLate.land a b k (of_decide_eq_true ht) hi
+  | geometry r =>
+    exact CloudLate.geometry r a ok
+  | fork axis m l r il ir =>
+    unfold LatePlan.check at ok
+    cases hs : split a axis m with
+    | none => simp [hs] at ok
+    | some bc =>
+      obtain ⟨b, c⟩ := bc
+      simp [hs] at ok
+      obtain ⟨hl, hr⟩ := ok
+      exact CloudLate.fork a b c axis m hs (il b hl) (ir c hr)
+
+def checkLateBatch (rows : List (LatePlan × Box)) : Bool :=
+  rows.all fun r => r.1.check r.2
+
+theorem reaches_of_batch {rows : List (LatePlan × Box)}
+    (ok : checkLateBatch rows = true) (i : Nat) {p : LatePlan} {a : Box}
+    (hi : rows[i]? = some (p, a)) : Reaches a :=
+  p.sound a ((List.all_eq_true.mp ok) (p, a) (List.mem_of_getElem? hi))
 end FifthStrict.CloudLate
