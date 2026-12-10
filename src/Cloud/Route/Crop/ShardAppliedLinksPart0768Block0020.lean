@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((768,14868,0,0),P768L14868S0O0.box),((768,14868,1,0),P768L14868S1O0.box),((768,14868,2,0),P768L14868S2O0.box),((768,14873,0,0),P768L14873S0O0.box),((768,14873,1,0),P768L14873S1O0.box),((768,14873,2,0),P768L14873S2O0.box),((768,14873,5,0),P768L14873S5O0.box),((768,14873,13,0),P768L14873S13O0.box),((768,14901,0,0),P768L14901S0O0.box),((768,14901,1,0),P768L14901S1O0.box),((768,14901,2,0),P768L14901S2O0.box),((768,14901,3,0),P768L14901S3O0.box),((768,14901,4,0),P768L14901S4O0.box),((768,14901,5,0),P768L14901S5O0.box),((768,14901,6,0),P768L14901S6O0.box),((768,14901,8,0),P768L14901S8O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP768L14868S0O0 : source (768,14868,0,0) = some P768L14868S0O0.box := by decide +kernel
-theorem sourceP768L14868S1O0 : source (768,14868,1,0) = some P768L14868S1O0.box := by decide +kernel
-theorem sourceP768L14868S2O0 : source (768,14868,2,0) = some P768L14868S2O0.box := by decide +kernel
-theorem sourceP768L14873S0O0 : source (768,14873,0,0) = some P768L14873S0O0.box := by decide +kernel
-theorem sourceP768L14873S1O0 : source (768,14873,1,0) = some P768L14873S1O0.box := by decide +kernel
-theorem sourceP768L14873S2O0 : source (768,14873,2,0) = some P768L14873S2O0.box := by decide +kernel
-theorem sourceP768L14873S5O0 : source (768,14873,5,0) = some P768L14873S5O0.box := by decide +kernel
-theorem sourceP768L14873S13O0 : source (768,14873,13,0) = some P768L14873S13O0.box := by decide +kernel
-theorem sourceP768L14901S0O0 : source (768,14901,0,0) = some P768L14901S0O0.box := by decide +kernel
-theorem sourceP768L14901S1O0 : source (768,14901,1,0) = some P768L14901S1O0.box := by decide +kernel
-theorem sourceP768L14901S2O0 : source (768,14901,2,0) = some P768L14901S2O0.box := by decide +kernel
-theorem sourceP768L14901S3O0 : source (768,14901,3,0) = some P768L14901S3O0.box := by decide +kernel
-theorem sourceP768L14901S4O0 : source (768,14901,4,0) = some P768L14901S4O0.box := by decide +kernel
-theorem sourceP768L14901S5O0 : source (768,14901,5,0) = some P768L14901S5O0.box := by decide +kernel
-theorem sourceP768L14901S6O0 : source (768,14901,6,0) = some P768L14901S6O0.box := by decide +kernel
-theorem sourceP768L14901S8O0 : source (768,14901,8,0) = some P768L14901S8O0.box := by decide +kernel
+theorem sourceP768L14868S0O0 : source (768,14868,0,0) = some P768L14868S0O0.box := rfl
+theorem sourceP768L14868S1O0 : source (768,14868,1,0) = some P768L14868S1O0.box := rfl
+theorem sourceP768L14868S2O0 : source (768,14868,2,0) = some P768L14868S2O0.box := rfl
+theorem sourceP768L14873S0O0 : source (768,14873,0,0) = some P768L14873S0O0.box := rfl
+theorem sourceP768L14873S1O0 : source (768,14873,1,0) = some P768L14873S1O0.box := rfl
+theorem sourceP768L14873S2O0 : source (768,14873,2,0) = some P768L14873S2O0.box := rfl
+theorem sourceP768L14873S5O0 : source (768,14873,5,0) = some P768L14873S5O0.box := rfl
+theorem sourceP768L14873S13O0 : source (768,14873,13,0) = some P768L14873S13O0.box := rfl
+theorem sourceP768L14901S0O0 : source (768,14901,0,0) = some P768L14901S0O0.box := rfl
+theorem sourceP768L14901S1O0 : source (768,14901,1,0) = some P768L14901S1O0.box := rfl
+theorem sourceP768L14901S2O0 : source (768,14901,2,0) = some P768L14901S2O0.box := rfl
+theorem sourceP768L14901S3O0 : source (768,14901,3,0) = some P768L14901S3O0.box := rfl
+theorem sourceP768L14901S4O0 : source (768,14901,4,0) = some P768L14901S4O0.box := rfl
+theorem sourceP768L14901S5O0 : source (768,14901,5,0) = some P768L14901S5O0.box := rfl
+theorem sourceP768L14901S6O0 : source (768,14901,6,0) = some P768L14901S6O0.box := rfl
+theorem sourceP768L14901S8O0 : source (768,14901,8,0) = some P768L14901S8O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (768,14868,0,0) ∨ k = (768,14868,1,0) ∨ k = (768,14868,2,0) ∨ k = (768,14873,0,0) ∨ k = (768,14873,1,0) ∨ k = (768,14873,2,0) ∨ k = (768,14873,5,0) ∨ k = (768,14873,13,0) ∨ k = (768,14901,0,0) ∨ k = (768,14901,1,0) ∨ k = (768,14901,2,0) ∨ k = (768,14901,3,0) ∨ k = (768,14901,4,0) ∨ k = (768,14901,5,0) ∨ k = (768,14901,6,0) ∨ k = (768,14901,8,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

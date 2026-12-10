@@ -6,12 +6,12 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((523,365,2,0),P523L365S2O0.box),((523,367,3,0),P523L367S3O0.box),((523,367,4,0),P523L367S4O0.box),((523,367,5,0),P523L367S5O0.box),((523,367,8,0),P523L367S8O0.box),((523,367,9,0),P523L367S9O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP523L365S2O0 : source (523,365,2,0) = some P523L365S2O0.box := by decide +kernel
-theorem sourceP523L367S3O0 : source (523,367,3,0) = some P523L367S3O0.box := by decide +kernel
-theorem sourceP523L367S4O0 : source (523,367,4,0) = some P523L367S4O0.box := by decide +kernel
-theorem sourceP523L367S5O0 : source (523,367,5,0) = some P523L367S5O0.box := by decide +kernel
-theorem sourceP523L367S8O0 : source (523,367,8,0) = some P523L367S8O0.box := by decide +kernel
-theorem sourceP523L367S9O0 : source (523,367,9,0) = some P523L367S9O0.box := by decide +kernel
+theorem sourceP523L365S2O0 : source (523,365,2,0) = some P523L365S2O0.box := rfl
+theorem sourceP523L367S3O0 : source (523,367,3,0) = some P523L367S3O0.box := rfl
+theorem sourceP523L367S4O0 : source (523,367,4,0) = some P523L367S4O0.box := rfl
+theorem sourceP523L367S5O0 : source (523,367,5,0) = some P523L367S5O0.box := rfl
+theorem sourceP523L367S8O0 : source (523,367,8,0) = some P523L367S8O0.box := rfl
+theorem sourceP523L367S9O0 : source (523,367,9,0) = some P523L367S9O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (523,365,2,0) ∨ k = (523,367,3,0) ∨ k = (523,367,4,0) ∨ k = (523,367,5,0) ∨ k = (523,367,8,0) ∨ k = (523,367,9,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

@@ -6,7 +6,7 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((751,252,0,0),P751L252S0O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP751L252S0O0 : source (751,252,0,0) = some P751L252S0O0.box := by decide +kernel
+theorem sourceP751L252S0O0 : source (751,252,0,0) = some P751L252S0O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (751,252,0,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

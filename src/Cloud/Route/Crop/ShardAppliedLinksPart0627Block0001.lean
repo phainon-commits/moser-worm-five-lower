@@ -6,14 +6,14 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((627,865,0,0),P627L865S0O0.box),((627,1083,0,0),P627L1083S0O0.box),((627,1083,1,0),P627L1083S1O0.box),((627,1083,2,0),P627L1083S2O0.box),((627,1083,3,0),P627L1083S3O0.box),((627,1083,4,0),P627L1083S4O0.box),((627,1083,5,0),P627L1083S5O0.box),((627,1083,7,0),P627L1083S7O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP627L865S0O0 : source (627,865,0,0) = some P627L865S0O0.box := by decide +kernel
-theorem sourceP627L1083S0O0 : source (627,1083,0,0) = some P627L1083S0O0.box := by decide +kernel
-theorem sourceP627L1083S1O0 : source (627,1083,1,0) = some P627L1083S1O0.box := by decide +kernel
-theorem sourceP627L1083S2O0 : source (627,1083,2,0) = some P627L1083S2O0.box := by decide +kernel
-theorem sourceP627L1083S3O0 : source (627,1083,3,0) = some P627L1083S3O0.box := by decide +kernel
-theorem sourceP627L1083S4O0 : source (627,1083,4,0) = some P627L1083S4O0.box := by decide +kernel
-theorem sourceP627L1083S5O0 : source (627,1083,5,0) = some P627L1083S5O0.box := by decide +kernel
-theorem sourceP627L1083S7O0 : source (627,1083,7,0) = some P627L1083S7O0.box := by decide +kernel
+theorem sourceP627L865S0O0 : source (627,865,0,0) = some P627L865S0O0.box := rfl
+theorem sourceP627L1083S0O0 : source (627,1083,0,0) = some P627L1083S0O0.box := rfl
+theorem sourceP627L1083S1O0 : source (627,1083,1,0) = some P627L1083S1O0.box := rfl
+theorem sourceP627L1083S2O0 : source (627,1083,2,0) = some P627L1083S2O0.box := rfl
+theorem sourceP627L1083S3O0 : source (627,1083,3,0) = some P627L1083S3O0.box := rfl
+theorem sourceP627L1083S4O0 : source (627,1083,4,0) = some P627L1083S4O0.box := rfl
+theorem sourceP627L1083S5O0 : source (627,1083,5,0) = some P627L1083S5O0.box := rfl
+theorem sourceP627L1083S7O0 : source (627,1083,7,0) = some P627L1083S7O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (627,865,0,0) ∨ k = (627,1083,0,0) ∨ k = (627,1083,1,0) ∨ k = (627,1083,2,0) ∨ k = (627,1083,3,0) ∨ k = (627,1083,4,0) ∨ k = (627,1083,5,0) ∨ k = (627,1083,7,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

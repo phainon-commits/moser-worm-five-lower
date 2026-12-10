@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((765,35,1,0),P765L35S1O0.box),((765,35,3,0),P765L35S3O0.box),((765,35,6,0),P765L35S6O0.box),((765,35,8,0),P765L35S8O0.box),((765,35,9,0),P765L35S9O0.box),((765,35,10,0),P765L35S10O0.box),((765,35,12,0),P765L35S12O0.box),((765,35,14,0),P765L35S14O0.box),((765,35,16,0),P765L35S16O0.box),((765,35,17,0),P765L35S17O0.box),((765,35,19,0),P765L35S19O0.box),((765,35,21,0),P765L35S21O0.box),((765,35,22,0),P765L35S22O0.box),((765,35,23,0),P765L35S23O0.box),((765,35,24,0),P765L35S24O0.box),((765,51,0,0),P765L51S0O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP765L35S1O0 : source (765,35,1,0) = some P765L35S1O0.box := by decide +kernel
-theorem sourceP765L35S3O0 : source (765,35,3,0) = some P765L35S3O0.box := by decide +kernel
-theorem sourceP765L35S6O0 : source (765,35,6,0) = some P765L35S6O0.box := by decide +kernel
-theorem sourceP765L35S8O0 : source (765,35,8,0) = some P765L35S8O0.box := by decide +kernel
-theorem sourceP765L35S9O0 : source (765,35,9,0) = some P765L35S9O0.box := by decide +kernel
-theorem sourceP765L35S10O0 : source (765,35,10,0) = some P765L35S10O0.box := by decide +kernel
-theorem sourceP765L35S12O0 : source (765,35,12,0) = some P765L35S12O0.box := by decide +kernel
-theorem sourceP765L35S14O0 : source (765,35,14,0) = some P765L35S14O0.box := by decide +kernel
-theorem sourceP765L35S16O0 : source (765,35,16,0) = some P765L35S16O0.box := by decide +kernel
-theorem sourceP765L35S17O0 : source (765,35,17,0) = some P765L35S17O0.box := by decide +kernel
-theorem sourceP765L35S19O0 : source (765,35,19,0) = some P765L35S19O0.box := by decide +kernel
-theorem sourceP765L35S21O0 : source (765,35,21,0) = some P765L35S21O0.box := by decide +kernel
-theorem sourceP765L35S22O0 : source (765,35,22,0) = some P765L35S22O0.box := by decide +kernel
-theorem sourceP765L35S23O0 : source (765,35,23,0) = some P765L35S23O0.box := by decide +kernel
-theorem sourceP765L35S24O0 : source (765,35,24,0) = some P765L35S24O0.box := by decide +kernel
-theorem sourceP765L51S0O0 : source (765,51,0,0) = some P765L51S0O0.box := by decide +kernel
+theorem sourceP765L35S1O0 : source (765,35,1,0) = some P765L35S1O0.box := rfl
+theorem sourceP765L35S3O0 : source (765,35,3,0) = some P765L35S3O0.box := rfl
+theorem sourceP765L35S6O0 : source (765,35,6,0) = some P765L35S6O0.box := rfl
+theorem sourceP765L35S8O0 : source (765,35,8,0) = some P765L35S8O0.box := rfl
+theorem sourceP765L35S9O0 : source (765,35,9,0) = some P765L35S9O0.box := rfl
+theorem sourceP765L35S10O0 : source (765,35,10,0) = some P765L35S10O0.box := rfl
+theorem sourceP765L35S12O0 : source (765,35,12,0) = some P765L35S12O0.box := rfl
+theorem sourceP765L35S14O0 : source (765,35,14,0) = some P765L35S14O0.box := rfl
+theorem sourceP765L35S16O0 : source (765,35,16,0) = some P765L35S16O0.box := rfl
+theorem sourceP765L35S17O0 : source (765,35,17,0) = some P765L35S17O0.box := rfl
+theorem sourceP765L35S19O0 : source (765,35,19,0) = some P765L35S19O0.box := rfl
+theorem sourceP765L35S21O0 : source (765,35,21,0) = some P765L35S21O0.box := rfl
+theorem sourceP765L35S22O0 : source (765,35,22,0) = some P765L35S22O0.box := rfl
+theorem sourceP765L35S23O0 : source (765,35,23,0) = some P765L35S23O0.box := rfl
+theorem sourceP765L35S24O0 : source (765,35,24,0) = some P765L35S24O0.box := rfl
+theorem sourceP765L51S0O0 : source (765,51,0,0) = some P765L51S0O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (765,35,1,0) ∨ k = (765,35,3,0) ∨ k = (765,35,6,0) ∨ k = (765,35,8,0) ∨ k = (765,35,9,0) ∨ k = (765,35,10,0) ∨ k = (765,35,12,0) ∨ k = (765,35,14,0) ∨ k = (765,35,16,0) ∨ k = (765,35,17,0) ∨ k = (765,35,19,0) ∨ k = (765,35,21,0) ∨ k = (765,35,22,0) ∨ k = (765,35,23,0) ∨ k = (765,35,24,0) ∨ k = (765,51,0,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop
