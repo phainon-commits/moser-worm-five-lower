@@ -6,14 +6,14 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((497,435,12,0),P497L435S12O0.box),((497,435,13,0),P497L435S13O0.box),((497,664,0,0),P497L664S0O0.box),((497,664,1,0),P497L664S1O0.box),((497,664,2,0),P497L664S2O0.box),((497,664,3,0),P497L664S3O0.box),((497,664,4,0),P497L664S4O0.box),((497,1102,0,0),P497L1102S0O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP497L435S12O0 : source (497,435,12,0) = some P497L435S12O0.box := by decide +kernel
-theorem sourceP497L435S13O0 : source (497,435,13,0) = some P497L435S13O0.box := by decide +kernel
-theorem sourceP497L664S0O0 : source (497,664,0,0) = some P497L664S0O0.box := by decide +kernel
-theorem sourceP497L664S1O0 : source (497,664,1,0) = some P497L664S1O0.box := by decide +kernel
-theorem sourceP497L664S2O0 : source (497,664,2,0) = some P497L664S2O0.box := by decide +kernel
-theorem sourceP497L664S3O0 : source (497,664,3,0) = some P497L664S3O0.box := by decide +kernel
-theorem sourceP497L664S4O0 : source (497,664,4,0) = some P497L664S4O0.box := by decide +kernel
-theorem sourceP497L1102S0O0 : source (497,1102,0,0) = some P497L1102S0O0.box := by decide +kernel
+theorem sourceP497L435S12O0 : source (497,435,12,0) = some P497L435S12O0.box := rfl
+theorem sourceP497L435S13O0 : source (497,435,13,0) = some P497L435S13O0.box := rfl
+theorem sourceP497L664S0O0 : source (497,664,0,0) = some P497L664S0O0.box := rfl
+theorem sourceP497L664S1O0 : source (497,664,1,0) = some P497L664S1O0.box := rfl
+theorem sourceP497L664S2O0 : source (497,664,2,0) = some P497L664S2O0.box := rfl
+theorem sourceP497L664S3O0 : source (497,664,3,0) = some P497L664S3O0.box := rfl
+theorem sourceP497L664S4O0 : source (497,664,4,0) = some P497L664S4O0.box := rfl
+theorem sourceP497L1102S0O0 : source (497,1102,0,0) = some P497L1102S0O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (497,435,12,0) ∨ k = (497,435,13,0) ∨ k = (497,664,0,0) ∨ k = (497,664,1,0) ∨ k = (497,664,2,0) ∨ k = (497,664,3,0) ∨ k = (497,664,4,0) ∨ k = (497,1102,0,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

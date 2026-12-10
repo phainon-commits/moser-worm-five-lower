@@ -6,15 +6,15 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((31,77,0,0),P31L77S0O0.box),((31,77,1,0),P31L77S1O0.box),((31,106,0,0),P31L106S0O0.box),((31,106,2,0),P31L106S2O0.box),((31,106,3,0),P31L106S3O0.box),((31,109,0,0),P31L109S0O0.box),((31,109,1,0),P31L109S1O0.box),((31,109,2,0),P31L109S2O0.box),((31,109,4,0),P31L109S4O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP31L77S0O0 : source (31,77,0,0) = some P31L77S0O0.box := by decide +kernel
-theorem sourceP31L77S1O0 : source (31,77,1,0) = some P31L77S1O0.box := by decide +kernel
-theorem sourceP31L106S0O0 : source (31,106,0,0) = some P31L106S0O0.box := by decide +kernel
-theorem sourceP31L106S2O0 : source (31,106,2,0) = some P31L106S2O0.box := by decide +kernel
-theorem sourceP31L106S3O0 : source (31,106,3,0) = some P31L106S3O0.box := by decide +kernel
-theorem sourceP31L109S0O0 : source (31,109,0,0) = some P31L109S0O0.box := by decide +kernel
-theorem sourceP31L109S1O0 : source (31,109,1,0) = some P31L109S1O0.box := by decide +kernel
-theorem sourceP31L109S2O0 : source (31,109,2,0) = some P31L109S2O0.box := by decide +kernel
-theorem sourceP31L109S4O0 : source (31,109,4,0) = some P31L109S4O0.box := by decide +kernel
+theorem sourceP31L77S0O0 : source (31,77,0,0) = some P31L77S0O0.box := rfl
+theorem sourceP31L77S1O0 : source (31,77,1,0) = some P31L77S1O0.box := rfl
+theorem sourceP31L106S0O0 : source (31,106,0,0) = some P31L106S0O0.box := rfl
+theorem sourceP31L106S2O0 : source (31,106,2,0) = some P31L106S2O0.box := rfl
+theorem sourceP31L106S3O0 : source (31,106,3,0) = some P31L106S3O0.box := rfl
+theorem sourceP31L109S0O0 : source (31,109,0,0) = some P31L109S0O0.box := rfl
+theorem sourceP31L109S1O0 : source (31,109,1,0) = some P31L109S1O0.box := rfl
+theorem sourceP31L109S2O0 : source (31,109,2,0) = some P31L109S2O0.box := rfl
+theorem sourceP31L109S4O0 : source (31,109,4,0) = some P31L109S4O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (31,77,0,0) ∨ k = (31,77,1,0) ∨ k = (31,106,0,0) ∨ k = (31,106,2,0) ∨ k = (31,106,3,0) ∨ k = (31,109,0,0) ∨ k = (31,109,1,0) ∨ k = (31,109,2,0) ∨ k = (31,109,4,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

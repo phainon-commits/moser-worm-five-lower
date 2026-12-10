@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((225,266,0,0),P225L266S0O0.box),((225,266,1,0),P225L266S1O0.box),((225,266,3,0),P225L266S3O0.box),((225,266,5,0),P225L266S5O0.box),((225,266,7,0),P225L266S7O0.box),((225,281,1,0),P225L281S1O0.box),((225,281,2,0),P225L281S2O0.box),((225,281,4,0),P225L281S4O0.box),((225,281,9,0),P225L281S9O0.box),((225,281,10,0),P225L281S10O0.box),((225,281,11,0),P225L281S11O0.box),((225,281,12,0),P225L281S12O0.box),((225,281,13,0),P225L281S13O0.box),((225,281,14,0),P225L281S14O0.box),((225,284,0,0),P225L284S0O0.box),((225,284,1,0),P225L284S1O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP225L266S0O0 : source (225,266,0,0) = some P225L266S0O0.box := by decide +kernel
-theorem sourceP225L266S1O0 : source (225,266,1,0) = some P225L266S1O0.box := by decide +kernel
-theorem sourceP225L266S3O0 : source (225,266,3,0) = some P225L266S3O0.box := by decide +kernel
-theorem sourceP225L266S5O0 : source (225,266,5,0) = some P225L266S5O0.box := by decide +kernel
-theorem sourceP225L266S7O0 : source (225,266,7,0) = some P225L266S7O0.box := by decide +kernel
-theorem sourceP225L281S1O0 : source (225,281,1,0) = some P225L281S1O0.box := by decide +kernel
-theorem sourceP225L281S2O0 : source (225,281,2,0) = some P225L281S2O0.box := by decide +kernel
-theorem sourceP225L281S4O0 : source (225,281,4,0) = some P225L281S4O0.box := by decide +kernel
-theorem sourceP225L281S9O0 : source (225,281,9,0) = some P225L281S9O0.box := by decide +kernel
-theorem sourceP225L281S10O0 : source (225,281,10,0) = some P225L281S10O0.box := by decide +kernel
-theorem sourceP225L281S11O0 : source (225,281,11,0) = some P225L281S11O0.box := by decide +kernel
-theorem sourceP225L281S12O0 : source (225,281,12,0) = some P225L281S12O0.box := by decide +kernel
-theorem sourceP225L281S13O0 : source (225,281,13,0) = some P225L281S13O0.box := by decide +kernel
-theorem sourceP225L281S14O0 : source (225,281,14,0) = some P225L281S14O0.box := by decide +kernel
-theorem sourceP225L284S0O0 : source (225,284,0,0) = some P225L284S0O0.box := by decide +kernel
-theorem sourceP225L284S1O0 : source (225,284,1,0) = some P225L284S1O0.box := by decide +kernel
+theorem sourceP225L266S0O0 : source (225,266,0,0) = some P225L266S0O0.box := rfl
+theorem sourceP225L266S1O0 : source (225,266,1,0) = some P225L266S1O0.box := rfl
+theorem sourceP225L266S3O0 : source (225,266,3,0) = some P225L266S3O0.box := rfl
+theorem sourceP225L266S5O0 : source (225,266,5,0) = some P225L266S5O0.box := rfl
+theorem sourceP225L266S7O0 : source (225,266,7,0) = some P225L266S7O0.box := rfl
+theorem sourceP225L281S1O0 : source (225,281,1,0) = some P225L281S1O0.box := rfl
+theorem sourceP225L281S2O0 : source (225,281,2,0) = some P225L281S2O0.box := rfl
+theorem sourceP225L281S4O0 : source (225,281,4,0) = some P225L281S4O0.box := rfl
+theorem sourceP225L281S9O0 : source (225,281,9,0) = some P225L281S9O0.box := rfl
+theorem sourceP225L281S10O0 : source (225,281,10,0) = some P225L281S10O0.box := rfl
+theorem sourceP225L281S11O0 : source (225,281,11,0) = some P225L281S11O0.box := rfl
+theorem sourceP225L281S12O0 : source (225,281,12,0) = some P225L281S12O0.box := rfl
+theorem sourceP225L281S13O0 : source (225,281,13,0) = some P225L281S13O0.box := rfl
+theorem sourceP225L281S14O0 : source (225,281,14,0) = some P225L281S14O0.box := rfl
+theorem sourceP225L284S0O0 : source (225,284,0,0) = some P225L284S0O0.box := rfl
+theorem sourceP225L284S1O0 : source (225,284,1,0) = some P225L284S1O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (225,266,0,0) ∨ k = (225,266,1,0) ∨ k = (225,266,3,0) ∨ k = (225,266,5,0) ∨ k = (225,266,7,0) ∨ k = (225,281,1,0) ∨ k = (225,281,2,0) ∨ k = (225,281,4,0) ∨ k = (225,281,9,0) ∨ k = (225,281,10,0) ∨ k = (225,281,11,0) ∨ k = (225,281,12,0) ∨ k = (225,281,13,0) ∨ k = (225,281,14,0) ∨ k = (225,284,0,0) ∨ k = (225,284,1,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

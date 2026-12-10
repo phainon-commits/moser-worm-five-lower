@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((256,7989,2,0),P256L7989S2O0.box),((256,7989,4,0),P256L7989S4O0.box),((256,7989,6,0),P256L7989S6O0.box),((256,8214,0,0),P256L8214S0O0.box),((256,8214,1,0),P256L8214S1O0.box),((256,8255,0,0),P256L8255S0O0.box),((256,8255,1,0),P256L8255S1O0.box),((256,8255,2,0),P256L8255S2O0.box),((256,8258,0,0),P256L8258S0O0.box),((256,8390,0,0),P256L8390S0O0.box),((256,8392,2,0),P256L8392S2O0.box),((256,8392,4,0),P256L8392S4O0.box),((256,8392,5,0),P256L8392S5O0.box),((256,8392,6,0),P256L8392S6O0.box),((256,8621,0,0),P256L8621S0O0.box),((256,8621,2,0),P256L8621S2O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP256L7989S2O0 : source (256,7989,2,0) = some P256L7989S2O0.box := by decide +kernel
-theorem sourceP256L7989S4O0 : source (256,7989,4,0) = some P256L7989S4O0.box := by decide +kernel
-theorem sourceP256L7989S6O0 : source (256,7989,6,0) = some P256L7989S6O0.box := by decide +kernel
-theorem sourceP256L8214S0O0 : source (256,8214,0,0) = some P256L8214S0O0.box := by decide +kernel
-theorem sourceP256L8214S1O0 : source (256,8214,1,0) = some P256L8214S1O0.box := by decide +kernel
-theorem sourceP256L8255S0O0 : source (256,8255,0,0) = some P256L8255S0O0.box := by decide +kernel
-theorem sourceP256L8255S1O0 : source (256,8255,1,0) = some P256L8255S1O0.box := by decide +kernel
-theorem sourceP256L8255S2O0 : source (256,8255,2,0) = some P256L8255S2O0.box := by decide +kernel
-theorem sourceP256L8258S0O0 : source (256,8258,0,0) = some P256L8258S0O0.box := by decide +kernel
-theorem sourceP256L8390S0O0 : source (256,8390,0,0) = some P256L8390S0O0.box := by decide +kernel
-theorem sourceP256L8392S2O0 : source (256,8392,2,0) = some P256L8392S2O0.box := by decide +kernel
-theorem sourceP256L8392S4O0 : source (256,8392,4,0) = some P256L8392S4O0.box := by decide +kernel
-theorem sourceP256L8392S5O0 : source (256,8392,5,0) = some P256L8392S5O0.box := by decide +kernel
-theorem sourceP256L8392S6O0 : source (256,8392,6,0) = some P256L8392S6O0.box := by decide +kernel
-theorem sourceP256L8621S0O0 : source (256,8621,0,0) = some P256L8621S0O0.box := by decide +kernel
-theorem sourceP256L8621S2O0 : source (256,8621,2,0) = some P256L8621S2O0.box := by decide +kernel
+theorem sourceP256L7989S2O0 : source (256,7989,2,0) = some P256L7989S2O0.box := rfl
+theorem sourceP256L7989S4O0 : source (256,7989,4,0) = some P256L7989S4O0.box := rfl
+theorem sourceP256L7989S6O0 : source (256,7989,6,0) = some P256L7989S6O0.box := rfl
+theorem sourceP256L8214S0O0 : source (256,8214,0,0) = some P256L8214S0O0.box := rfl
+theorem sourceP256L8214S1O0 : source (256,8214,1,0) = some P256L8214S1O0.box := rfl
+theorem sourceP256L8255S0O0 : source (256,8255,0,0) = some P256L8255S0O0.box := rfl
+theorem sourceP256L8255S1O0 : source (256,8255,1,0) = some P256L8255S1O0.box := rfl
+theorem sourceP256L8255S2O0 : source (256,8255,2,0) = some P256L8255S2O0.box := rfl
+theorem sourceP256L8258S0O0 : source (256,8258,0,0) = some P256L8258S0O0.box := rfl
+theorem sourceP256L8390S0O0 : source (256,8390,0,0) = some P256L8390S0O0.box := rfl
+theorem sourceP256L8392S2O0 : source (256,8392,2,0) = some P256L8392S2O0.box := rfl
+theorem sourceP256L8392S4O0 : source (256,8392,4,0) = some P256L8392S4O0.box := rfl
+theorem sourceP256L8392S5O0 : source (256,8392,5,0) = some P256L8392S5O0.box := rfl
+theorem sourceP256L8392S6O0 : source (256,8392,6,0) = some P256L8392S6O0.box := rfl
+theorem sourceP256L8621S0O0 : source (256,8621,0,0) = some P256L8621S0O0.box := rfl
+theorem sourceP256L8621S2O0 : source (256,8621,2,0) = some P256L8621S2O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (256,7989,2,0) ∨ k = (256,7989,4,0) ∨ k = (256,7989,6,0) ∨ k = (256,8214,0,0) ∨ k = (256,8214,1,0) ∨ k = (256,8255,0,0) ∨ k = (256,8255,1,0) ∨ k = (256,8255,2,0) ∨ k = (256,8258,0,0) ∨ k = (256,8390,0,0) ∨ k = (256,8392,2,0) ∨ k = (256,8392,4,0) ∨ k = (256,8392,5,0) ∨ k = (256,8392,6,0) ∨ k = (256,8621,0,0) ∨ k = (256,8621,2,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

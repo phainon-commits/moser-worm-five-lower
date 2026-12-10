@@ -6,15 +6,15 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((321,249,4,0),P321L249S4O0.box),((321,251,0,0),P321L251S0O0.box),((321,310,0,0),P321L310S0O0.box),((321,310,1,0),P321L310S1O0.box),((321,310,2,0),P321L310S2O0.box),((321,310,3,0),P321L310S3O0.box),((321,310,4,0),P321L310S4O0.box),((321,315,0,0),P321L315S0O0.box),((321,315,1,0),P321L315S1O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP321L249S4O0 : source (321,249,4,0) = some P321L249S4O0.box := by decide +kernel
-theorem sourceP321L251S0O0 : source (321,251,0,0) = some P321L251S0O0.box := by decide +kernel
-theorem sourceP321L310S0O0 : source (321,310,0,0) = some P321L310S0O0.box := by decide +kernel
-theorem sourceP321L310S1O0 : source (321,310,1,0) = some P321L310S1O0.box := by decide +kernel
-theorem sourceP321L310S2O0 : source (321,310,2,0) = some P321L310S2O0.box := by decide +kernel
-theorem sourceP321L310S3O0 : source (321,310,3,0) = some P321L310S3O0.box := by decide +kernel
-theorem sourceP321L310S4O0 : source (321,310,4,0) = some P321L310S4O0.box := by decide +kernel
-theorem sourceP321L315S0O0 : source (321,315,0,0) = some P321L315S0O0.box := by decide +kernel
-theorem sourceP321L315S1O0 : source (321,315,1,0) = some P321L315S1O0.box := by decide +kernel
+theorem sourceP321L249S4O0 : source (321,249,4,0) = some P321L249S4O0.box := rfl
+theorem sourceP321L251S0O0 : source (321,251,0,0) = some P321L251S0O0.box := rfl
+theorem sourceP321L310S0O0 : source (321,310,0,0) = some P321L310S0O0.box := rfl
+theorem sourceP321L310S1O0 : source (321,310,1,0) = some P321L310S1O0.box := rfl
+theorem sourceP321L310S2O0 : source (321,310,2,0) = some P321L310S2O0.box := rfl
+theorem sourceP321L310S3O0 : source (321,310,3,0) = some P321L310S3O0.box := rfl
+theorem sourceP321L310S4O0 : source (321,310,4,0) = some P321L310S4O0.box := rfl
+theorem sourceP321L315S0O0 : source (321,315,0,0) = some P321L315S0O0.box := rfl
+theorem sourceP321L315S1O0 : source (321,315,1,0) = some P321L315S1O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (321,249,4,0) ∨ k = (321,251,0,0) ∨ k = (321,310,0,0) ∨ k = (321,310,1,0) ∨ k = (321,310,2,0) ∨ k = (321,310,3,0) ∨ k = (321,310,4,0) ∨ k = (321,315,0,0) ∨ k = (321,315,1,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

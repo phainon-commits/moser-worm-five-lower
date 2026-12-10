@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((81,68,3,0),P81L68S3O0.box),((81,68,4,0),P81L68S4O0.box),((81,68,5,0),P81L68S5O0.box),((81,68,6,0),P81L68S6O0.box),((81,69,0,0),P81L69S0O0.box),((81,69,1,0),P81L69S1O0.box),((81,69,2,0),P81L69S2O0.box),((81,80,0,0),P81L80S0O0.box),((81,80,1,0),P81L80S1O0.box),((81,81,0,0),P81L81S0O0.box),((81,86,0,0),P81L86S0O0.box),((81,86,1,0),P81L86S1O0.box),((81,86,2,0),P81L86S2O0.box),((81,86,3,0),P81L86S3O0.box),((81,86,4,0),P81L86S4O0.box),((81,86,5,0),P81L86S5O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP81L68S3O0 : source (81,68,3,0) = some P81L68S3O0.box := by decide +kernel
-theorem sourceP81L68S4O0 : source (81,68,4,0) = some P81L68S4O0.box := by decide +kernel
-theorem sourceP81L68S5O0 : source (81,68,5,0) = some P81L68S5O0.box := by decide +kernel
-theorem sourceP81L68S6O0 : source (81,68,6,0) = some P81L68S6O0.box := by decide +kernel
-theorem sourceP81L69S0O0 : source (81,69,0,0) = some P81L69S0O0.box := by decide +kernel
-theorem sourceP81L69S1O0 : source (81,69,1,0) = some P81L69S1O0.box := by decide +kernel
-theorem sourceP81L69S2O0 : source (81,69,2,0) = some P81L69S2O0.box := by decide +kernel
-theorem sourceP81L80S0O0 : source (81,80,0,0) = some P81L80S0O0.box := by decide +kernel
-theorem sourceP81L80S1O0 : source (81,80,1,0) = some P81L80S1O0.box := by decide +kernel
-theorem sourceP81L81S0O0 : source (81,81,0,0) = some P81L81S0O0.box := by decide +kernel
-theorem sourceP81L86S0O0 : source (81,86,0,0) = some P81L86S0O0.box := by decide +kernel
-theorem sourceP81L86S1O0 : source (81,86,1,0) = some P81L86S1O0.box := by decide +kernel
-theorem sourceP81L86S2O0 : source (81,86,2,0) = some P81L86S2O0.box := by decide +kernel
-theorem sourceP81L86S3O0 : source (81,86,3,0) = some P81L86S3O0.box := by decide +kernel
-theorem sourceP81L86S4O0 : source (81,86,4,0) = some P81L86S4O0.box := by decide +kernel
-theorem sourceP81L86S5O0 : source (81,86,5,0) = some P81L86S5O0.box := by decide +kernel
+theorem sourceP81L68S3O0 : source (81,68,3,0) = some P81L68S3O0.box := rfl
+theorem sourceP81L68S4O0 : source (81,68,4,0) = some P81L68S4O0.box := rfl
+theorem sourceP81L68S5O0 : source (81,68,5,0) = some P81L68S5O0.box := rfl
+theorem sourceP81L68S6O0 : source (81,68,6,0) = some P81L68S6O0.box := rfl
+theorem sourceP81L69S0O0 : source (81,69,0,0) = some P81L69S0O0.box := rfl
+theorem sourceP81L69S1O0 : source (81,69,1,0) = some P81L69S1O0.box := rfl
+theorem sourceP81L69S2O0 : source (81,69,2,0) = some P81L69S2O0.box := rfl
+theorem sourceP81L80S0O0 : source (81,80,0,0) = some P81L80S0O0.box := rfl
+theorem sourceP81L80S1O0 : source (81,80,1,0) = some P81L80S1O0.box := rfl
+theorem sourceP81L81S0O0 : source (81,81,0,0) = some P81L81S0O0.box := rfl
+theorem sourceP81L86S0O0 : source (81,86,0,0) = some P81L86S0O0.box := rfl
+theorem sourceP81L86S1O0 : source (81,86,1,0) = some P81L86S1O0.box := rfl
+theorem sourceP81L86S2O0 : source (81,86,2,0) = some P81L86S2O0.box := rfl
+theorem sourceP81L86S3O0 : source (81,86,3,0) = some P81L86S3O0.box := rfl
+theorem sourceP81L86S4O0 : source (81,86,4,0) = some P81L86S4O0.box := rfl
+theorem sourceP81L86S5O0 : source (81,86,5,0) = some P81L86S5O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (81,68,3,0) ∨ k = (81,68,4,0) ∨ k = (81,68,5,0) ∨ k = (81,68,6,0) ∨ k = (81,69,0,0) ∨ k = (81,69,1,0) ∨ k = (81,69,2,0) ∨ k = (81,80,0,0) ∨ k = (81,80,1,0) ∨ k = (81,81,0,0) ∨ k = (81,86,0,0) ∨ k = (81,86,1,0) ∨ k = (81,86,2,0) ∨ k = (81,86,3,0) ∨ k = (81,86,4,0) ∨ k = (81,86,5,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

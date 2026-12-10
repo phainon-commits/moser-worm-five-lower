@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((513,977,0,0),P513L977S0O0.box),((513,977,1,0),P513L977S1O0.box),((513,977,3,0),P513L977S3O0.box),((513,1051,1,0),P513L1051S1O0.box),((513,1051,2,0),P513L1051S2O0.box),((513,1064,0,0),P513L1064S0O0.box),((513,1064,2,0),P513L1064S2O0.box),((513,2172,0,0),P513L2172S0O0.box),((513,2172,2,0),P513L2172S2O0.box),((513,2665,0,0),P513L2665S0O0.box),((513,2665,1,0),P513L2665S1O0.box),((513,2738,0,0),P513L2738S0O0.box),((513,2788,3,0),P513L2788S3O0.box),((513,2788,6,0),P513L2788S6O0.box),((513,2802,1,0),P513L2802S1O0.box),((513,2830,0,0),P513L2830S0O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP513L977S0O0 : source (513,977,0,0) = some P513L977S0O0.box := by decide +kernel
-theorem sourceP513L977S1O0 : source (513,977,1,0) = some P513L977S1O0.box := by decide +kernel
-theorem sourceP513L977S3O0 : source (513,977,3,0) = some P513L977S3O0.box := by decide +kernel
-theorem sourceP513L1051S1O0 : source (513,1051,1,0) = some P513L1051S1O0.box := by decide +kernel
-theorem sourceP513L1051S2O0 : source (513,1051,2,0) = some P513L1051S2O0.box := by decide +kernel
-theorem sourceP513L1064S0O0 : source (513,1064,0,0) = some P513L1064S0O0.box := by decide +kernel
-theorem sourceP513L1064S2O0 : source (513,1064,2,0) = some P513L1064S2O0.box := by decide +kernel
-theorem sourceP513L2172S0O0 : source (513,2172,0,0) = some P513L2172S0O0.box := by decide +kernel
-theorem sourceP513L2172S2O0 : source (513,2172,2,0) = some P513L2172S2O0.box := by decide +kernel
-theorem sourceP513L2665S0O0 : source (513,2665,0,0) = some P513L2665S0O0.box := by decide +kernel
-theorem sourceP513L2665S1O0 : source (513,2665,1,0) = some P513L2665S1O0.box := by decide +kernel
-theorem sourceP513L2738S0O0 : source (513,2738,0,0) = some P513L2738S0O0.box := by decide +kernel
-theorem sourceP513L2788S3O0 : source (513,2788,3,0) = some P513L2788S3O0.box := by decide +kernel
-theorem sourceP513L2788S6O0 : source (513,2788,6,0) = some P513L2788S6O0.box := by decide +kernel
-theorem sourceP513L2802S1O0 : source (513,2802,1,0) = some P513L2802S1O0.box := by decide +kernel
-theorem sourceP513L2830S0O0 : source (513,2830,0,0) = some P513L2830S0O0.box := by decide +kernel
+theorem sourceP513L977S0O0 : source (513,977,0,0) = some P513L977S0O0.box := rfl
+theorem sourceP513L977S1O0 : source (513,977,1,0) = some P513L977S1O0.box := rfl
+theorem sourceP513L977S3O0 : source (513,977,3,0) = some P513L977S3O0.box := rfl
+theorem sourceP513L1051S1O0 : source (513,1051,1,0) = some P513L1051S1O0.box := rfl
+theorem sourceP513L1051S2O0 : source (513,1051,2,0) = some P513L1051S2O0.box := rfl
+theorem sourceP513L1064S0O0 : source (513,1064,0,0) = some P513L1064S0O0.box := rfl
+theorem sourceP513L1064S2O0 : source (513,1064,2,0) = some P513L1064S2O0.box := rfl
+theorem sourceP513L2172S0O0 : source (513,2172,0,0) = some P513L2172S0O0.box := rfl
+theorem sourceP513L2172S2O0 : source (513,2172,2,0) = some P513L2172S2O0.box := rfl
+theorem sourceP513L2665S0O0 : source (513,2665,0,0) = some P513L2665S0O0.box := rfl
+theorem sourceP513L2665S1O0 : source (513,2665,1,0) = some P513L2665S1O0.box := rfl
+theorem sourceP513L2738S0O0 : source (513,2738,0,0) = some P513L2738S0O0.box := rfl
+theorem sourceP513L2788S3O0 : source (513,2788,3,0) = some P513L2788S3O0.box := rfl
+theorem sourceP513L2788S6O0 : source (513,2788,6,0) = some P513L2788S6O0.box := rfl
+theorem sourceP513L2802S1O0 : source (513,2802,1,0) = some P513L2802S1O0.box := rfl
+theorem sourceP513L2830S0O0 : source (513,2830,0,0) = some P513L2830S0O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (513,977,0,0) ∨ k = (513,977,1,0) ∨ k = (513,977,3,0) ∨ k = (513,1051,1,0) ∨ k = (513,1051,2,0) ∨ k = (513,1064,0,0) ∨ k = (513,1064,2,0) ∨ k = (513,2172,0,0) ∨ k = (513,2172,2,0) ∨ k = (513,2665,0,0) ∨ k = (513,2665,1,0) ∨ k = (513,2738,0,0) ∨ k = (513,2788,3,0) ∨ k = (513,2788,6,0) ∨ k = (513,2802,1,0) ∨ k = (513,2830,0,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

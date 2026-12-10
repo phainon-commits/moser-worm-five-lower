@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((369,1431,1,0),P369L1431S1O0.box),((369,1431,7,0),P369L1431S7O0.box),((369,1434,7,0),P369L1434S7O0.box),((369,1434,8,0),P369L1434S8O0.box),((369,1434,9,0),P369L1434S9O0.box),((369,1434,10,0),P369L1434S10O0.box),((369,1434,11,0),P369L1434S11O0.box),((369,1434,18,0),P369L1434S18O0.box),((369,1458,0,0),P369L1458S0O0.box),((369,1458,3,0),P369L1458S3O0.box),((369,1458,4,0),P369L1458S4O0.box),((369,1458,9,0),P369L1458S9O0.box),((369,1458,10,0),P369L1458S10O0.box),((369,1469,0,0),P369L1469S0O0.box),((369,1469,1,0),P369L1469S1O0.box),((369,1471,0,0),P369L1471S0O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP369L1431S1O0 : source (369,1431,1,0) = some P369L1431S1O0.box := by decide +kernel
-theorem sourceP369L1431S7O0 : source (369,1431,7,0) = some P369L1431S7O0.box := by decide +kernel
-theorem sourceP369L1434S7O0 : source (369,1434,7,0) = some P369L1434S7O0.box := by decide +kernel
-theorem sourceP369L1434S8O0 : source (369,1434,8,0) = some P369L1434S8O0.box := by decide +kernel
-theorem sourceP369L1434S9O0 : source (369,1434,9,0) = some P369L1434S9O0.box := by decide +kernel
-theorem sourceP369L1434S10O0 : source (369,1434,10,0) = some P369L1434S10O0.box := by decide +kernel
-theorem sourceP369L1434S11O0 : source (369,1434,11,0) = some P369L1434S11O0.box := by decide +kernel
-theorem sourceP369L1434S18O0 : source (369,1434,18,0) = some P369L1434S18O0.box := by decide +kernel
-theorem sourceP369L1458S0O0 : source (369,1458,0,0) = some P369L1458S0O0.box := by decide +kernel
-theorem sourceP369L1458S3O0 : source (369,1458,3,0) = some P369L1458S3O0.box := by decide +kernel
-theorem sourceP369L1458S4O0 : source (369,1458,4,0) = some P369L1458S4O0.box := by decide +kernel
-theorem sourceP369L1458S9O0 : source (369,1458,9,0) = some P369L1458S9O0.box := by decide +kernel
-theorem sourceP369L1458S10O0 : source (369,1458,10,0) = some P369L1458S10O0.box := by decide +kernel
-theorem sourceP369L1469S0O0 : source (369,1469,0,0) = some P369L1469S0O0.box := by decide +kernel
-theorem sourceP369L1469S1O0 : source (369,1469,1,0) = some P369L1469S1O0.box := by decide +kernel
-theorem sourceP369L1471S0O0 : source (369,1471,0,0) = some P369L1471S0O0.box := by decide +kernel
+theorem sourceP369L1431S1O0 : source (369,1431,1,0) = some P369L1431S1O0.box := rfl
+theorem sourceP369L1431S7O0 : source (369,1431,7,0) = some P369L1431S7O0.box := rfl
+theorem sourceP369L1434S7O0 : source (369,1434,7,0) = some P369L1434S7O0.box := rfl
+theorem sourceP369L1434S8O0 : source (369,1434,8,0) = some P369L1434S8O0.box := rfl
+theorem sourceP369L1434S9O0 : source (369,1434,9,0) = some P369L1434S9O0.box := rfl
+theorem sourceP369L1434S10O0 : source (369,1434,10,0) = some P369L1434S10O0.box := rfl
+theorem sourceP369L1434S11O0 : source (369,1434,11,0) = some P369L1434S11O0.box := rfl
+theorem sourceP369L1434S18O0 : source (369,1434,18,0) = some P369L1434S18O0.box := rfl
+theorem sourceP369L1458S0O0 : source (369,1458,0,0) = some P369L1458S0O0.box := rfl
+theorem sourceP369L1458S3O0 : source (369,1458,3,0) = some P369L1458S3O0.box := rfl
+theorem sourceP369L1458S4O0 : source (369,1458,4,0) = some P369L1458S4O0.box := rfl
+theorem sourceP369L1458S9O0 : source (369,1458,9,0) = some P369L1458S9O0.box := rfl
+theorem sourceP369L1458S10O0 : source (369,1458,10,0) = some P369L1458S10O0.box := rfl
+theorem sourceP369L1469S0O0 : source (369,1469,0,0) = some P369L1469S0O0.box := rfl
+theorem sourceP369L1469S1O0 : source (369,1469,1,0) = some P369L1469S1O0.box := rfl
+theorem sourceP369L1471S0O0 : source (369,1471,0,0) = some P369L1471S0O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (369,1431,1,0) ∨ k = (369,1431,7,0) ∨ k = (369,1434,7,0) ∨ k = (369,1434,8,0) ∨ k = (369,1434,9,0) ∨ k = (369,1434,10,0) ∨ k = (369,1434,11,0) ∨ k = (369,1434,18,0) ∨ k = (369,1458,0,0) ∨ k = (369,1458,3,0) ∨ k = (369,1458,4,0) ∨ k = (369,1458,9,0) ∨ k = (369,1458,10,0) ∨ k = (369,1469,0,0) ∨ k = (369,1469,1,0) ∨ k = (369,1471,0,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop
