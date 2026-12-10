@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((880,22439,2,0),P880L22439S2O0.box),((880,22509,0,0),P880L22509S0O0.box),((880,22509,1,0),P880L22509S1O0.box),((880,22509,2,0),P880L22509S2O0.box),((880,22509,3,0),P880L22509S3O0.box),((880,22509,4,0),P880L22509S4O0.box),((880,22509,5,0),P880L22509S5O0.box),((880,22509,6,0),P880L22509S6O0.box),((880,22514,1,0),P880L22514S1O0.box),((880,22514,2,0),P880L22514S2O0.box),((880,22514,3,0),P880L22514S3O0.box),((880,22514,4,0),P880L22514S4O0.box),((880,22514,5,0),P880L22514S5O0.box),((880,22804,4,0),P880L22804S4O0.box),((880,22872,0,0),P880L22872S0O0.box),((880,22872,1,0),P880L22872S1O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP880L22439S2O0 : source (880,22439,2,0) = some P880L22439S2O0.box := by decide +kernel
-theorem sourceP880L22509S0O0 : source (880,22509,0,0) = some P880L22509S0O0.box := by decide +kernel
-theorem sourceP880L22509S1O0 : source (880,22509,1,0) = some P880L22509S1O0.box := by decide +kernel
-theorem sourceP880L22509S2O0 : source (880,22509,2,0) = some P880L22509S2O0.box := by decide +kernel
-theorem sourceP880L22509S3O0 : source (880,22509,3,0) = some P880L22509S3O0.box := by decide +kernel
-theorem sourceP880L22509S4O0 : source (880,22509,4,0) = some P880L22509S4O0.box := by decide +kernel
-theorem sourceP880L22509S5O0 : source (880,22509,5,0) = some P880L22509S5O0.box := by decide +kernel
-theorem sourceP880L22509S6O0 : source (880,22509,6,0) = some P880L22509S6O0.box := by decide +kernel
-theorem sourceP880L22514S1O0 : source (880,22514,1,0) = some P880L22514S1O0.box := by decide +kernel
-theorem sourceP880L22514S2O0 : source (880,22514,2,0) = some P880L22514S2O0.box := by decide +kernel
-theorem sourceP880L22514S3O0 : source (880,22514,3,0) = some P880L22514S3O0.box := by decide +kernel
-theorem sourceP880L22514S4O0 : source (880,22514,4,0) = some P880L22514S4O0.box := by decide +kernel
-theorem sourceP880L22514S5O0 : source (880,22514,5,0) = some P880L22514S5O0.box := by decide +kernel
-theorem sourceP880L22804S4O0 : source (880,22804,4,0) = some P880L22804S4O0.box := by decide +kernel
-theorem sourceP880L22872S0O0 : source (880,22872,0,0) = some P880L22872S0O0.box := by decide +kernel
-theorem sourceP880L22872S1O0 : source (880,22872,1,0) = some P880L22872S1O0.box := by decide +kernel
+theorem sourceP880L22439S2O0 : source (880,22439,2,0) = some P880L22439S2O0.box := rfl
+theorem sourceP880L22509S0O0 : source (880,22509,0,0) = some P880L22509S0O0.box := rfl
+theorem sourceP880L22509S1O0 : source (880,22509,1,0) = some P880L22509S1O0.box := rfl
+theorem sourceP880L22509S2O0 : source (880,22509,2,0) = some P880L22509S2O0.box := rfl
+theorem sourceP880L22509S3O0 : source (880,22509,3,0) = some P880L22509S3O0.box := rfl
+theorem sourceP880L22509S4O0 : source (880,22509,4,0) = some P880L22509S4O0.box := rfl
+theorem sourceP880L22509S5O0 : source (880,22509,5,0) = some P880L22509S5O0.box := rfl
+theorem sourceP880L22509S6O0 : source (880,22509,6,0) = some P880L22509S6O0.box := rfl
+theorem sourceP880L22514S1O0 : source (880,22514,1,0) = some P880L22514S1O0.box := rfl
+theorem sourceP880L22514S2O0 : source (880,22514,2,0) = some P880L22514S2O0.box := rfl
+theorem sourceP880L22514S3O0 : source (880,22514,3,0) = some P880L22514S3O0.box := rfl
+theorem sourceP880L22514S4O0 : source (880,22514,4,0) = some P880L22514S4O0.box := rfl
+theorem sourceP880L22514S5O0 : source (880,22514,5,0) = some P880L22514S5O0.box := rfl
+theorem sourceP880L22804S4O0 : source (880,22804,4,0) = some P880L22804S4O0.box := rfl
+theorem sourceP880L22872S0O0 : source (880,22872,0,0) = some P880L22872S0O0.box := rfl
+theorem sourceP880L22872S1O0 : source (880,22872,1,0) = some P880L22872S1O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (880,22439,2,0) ∨ k = (880,22509,0,0) ∨ k = (880,22509,1,0) ∨ k = (880,22509,2,0) ∨ k = (880,22509,3,0) ∨ k = (880,22509,4,0) ∨ k = (880,22509,5,0) ∨ k = (880,22509,6,0) ∨ k = (880,22514,1,0) ∨ k = (880,22514,2,0) ∨ k = (880,22514,3,0) ∨ k = (880,22514,4,0) ∨ k = (880,22514,5,0) ∨ k = (880,22804,4,0) ∨ k = (880,22872,0,0) ∨ k = (880,22872,1,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

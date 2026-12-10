@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((992,44,6,0),P992L44S6O0.box),((992,44,13,0),P992L44S13O0.box),((992,44,16,0),P992L44S16O0.box),((992,331,0,0),P992L331S0O0.box),((992,331,1,0),P992L331S1O0.box),((992,331,2,0),P992L331S2O0.box),((992,661,0,0),P992L661S0O0.box),((992,1457,0,0),P992L1457S0O0.box),((992,1457,4,0),P992L1457S4O0.box),((992,1457,5,0),P992L1457S5O0.box),((992,1457,7,0),P992L1457S7O0.box),((992,1457,8,0),P992L1457S8O0.box),((992,1457,10,0),P992L1457S10O0.box),((992,1835,0,0),P992L1835S0O0.box),((992,1835,2,0),P992L1835S2O0.box),((992,1941,2,0),P992L1941S2O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP992L44S6O0 : source (992,44,6,0) = some P992L44S6O0.box := by decide +kernel
-theorem sourceP992L44S13O0 : source (992,44,13,0) = some P992L44S13O0.box := by decide +kernel
-theorem sourceP992L44S16O0 : source (992,44,16,0) = some P992L44S16O0.box := by decide +kernel
-theorem sourceP992L331S0O0 : source (992,331,0,0) = some P992L331S0O0.box := by decide +kernel
-theorem sourceP992L331S1O0 : source (992,331,1,0) = some P992L331S1O0.box := by decide +kernel
-theorem sourceP992L331S2O0 : source (992,331,2,0) = some P992L331S2O0.box := by decide +kernel
-theorem sourceP992L661S0O0 : source (992,661,0,0) = some P992L661S0O0.box := by decide +kernel
-theorem sourceP992L1457S0O0 : source (992,1457,0,0) = some P992L1457S0O0.box := by decide +kernel
-theorem sourceP992L1457S4O0 : source (992,1457,4,0) = some P992L1457S4O0.box := by decide +kernel
-theorem sourceP992L1457S5O0 : source (992,1457,5,0) = some P992L1457S5O0.box := by decide +kernel
-theorem sourceP992L1457S7O0 : source (992,1457,7,0) = some P992L1457S7O0.box := by decide +kernel
-theorem sourceP992L1457S8O0 : source (992,1457,8,0) = some P992L1457S8O0.box := by decide +kernel
-theorem sourceP992L1457S10O0 : source (992,1457,10,0) = some P992L1457S10O0.box := by decide +kernel
-theorem sourceP992L1835S0O0 : source (992,1835,0,0) = some P992L1835S0O0.box := by decide +kernel
-theorem sourceP992L1835S2O0 : source (992,1835,2,0) = some P992L1835S2O0.box := by decide +kernel
-theorem sourceP992L1941S2O0 : source (992,1941,2,0) = some P992L1941S2O0.box := by decide +kernel
+theorem sourceP992L44S6O0 : source (992,44,6,0) = some P992L44S6O0.box := rfl
+theorem sourceP992L44S13O0 : source (992,44,13,0) = some P992L44S13O0.box := rfl
+theorem sourceP992L44S16O0 : source (992,44,16,0) = some P992L44S16O0.box := rfl
+theorem sourceP992L331S0O0 : source (992,331,0,0) = some P992L331S0O0.box := rfl
+theorem sourceP992L331S1O0 : source (992,331,1,0) = some P992L331S1O0.box := rfl
+theorem sourceP992L331S2O0 : source (992,331,2,0) = some P992L331S2O0.box := rfl
+theorem sourceP992L661S0O0 : source (992,661,0,0) = some P992L661S0O0.box := rfl
+theorem sourceP992L1457S0O0 : source (992,1457,0,0) = some P992L1457S0O0.box := rfl
+theorem sourceP992L1457S4O0 : source (992,1457,4,0) = some P992L1457S4O0.box := rfl
+theorem sourceP992L1457S5O0 : source (992,1457,5,0) = some P992L1457S5O0.box := rfl
+theorem sourceP992L1457S7O0 : source (992,1457,7,0) = some P992L1457S7O0.box := rfl
+theorem sourceP992L1457S8O0 : source (992,1457,8,0) = some P992L1457S8O0.box := rfl
+theorem sourceP992L1457S10O0 : source (992,1457,10,0) = some P992L1457S10O0.box := rfl
+theorem sourceP992L1835S0O0 : source (992,1835,0,0) = some P992L1835S0O0.box := rfl
+theorem sourceP992L1835S2O0 : source (992,1835,2,0) = some P992L1835S2O0.box := rfl
+theorem sourceP992L1941S2O0 : source (992,1941,2,0) = some P992L1941S2O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (992,44,6,0) ∨ k = (992,44,13,0) ∨ k = (992,44,16,0) ∨ k = (992,331,0,0) ∨ k = (992,331,1,0) ∨ k = (992,331,2,0) ∨ k = (992,661,0,0) ∨ k = (992,1457,0,0) ∨ k = (992,1457,4,0) ∨ k = (992,1457,5,0) ∨ k = (992,1457,7,0) ∨ k = (992,1457,8,0) ∨ k = (992,1457,10,0) ∨ k = (992,1835,0,0) ∨ k = (992,1835,2,0) ∨ k = (992,1941,2,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

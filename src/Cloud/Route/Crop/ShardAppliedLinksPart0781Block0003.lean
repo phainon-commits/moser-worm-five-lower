@@ -6,11 +6,11 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((781,822,1,0),P781L822S1O0.box),((781,822,4,0),P781L822S4O0.box),((781,822,5,0),P781L822S5O0.box),((781,822,6,0),P781L822S6O0.box),((781,822,7,0),P781L822S7O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP781L822S1O0 : source (781,822,1,0) = some P781L822S1O0.box := by decide +kernel
-theorem sourceP781L822S4O0 : source (781,822,4,0) = some P781L822S4O0.box := by decide +kernel
-theorem sourceP781L822S5O0 : source (781,822,5,0) = some P781L822S5O0.box := by decide +kernel
-theorem sourceP781L822S6O0 : source (781,822,6,0) = some P781L822S6O0.box := by decide +kernel
-theorem sourceP781L822S7O0 : source (781,822,7,0) = some P781L822S7O0.box := by decide +kernel
+theorem sourceP781L822S1O0 : source (781,822,1,0) = some P781L822S1O0.box := rfl
+theorem sourceP781L822S4O0 : source (781,822,4,0) = some P781L822S4O0.box := rfl
+theorem sourceP781L822S5O0 : source (781,822,5,0) = some P781L822S5O0.box := rfl
+theorem sourceP781L822S6O0 : source (781,822,6,0) = some P781L822S6O0.box := rfl
+theorem sourceP781L822S7O0 : source (781,822,7,0) = some P781L822S7O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (781,822,1,0) ∨ k = (781,822,4,0) ∨ k = (781,822,5,0) ∨ k = (781,822,6,0) ∨ k = (781,822,7,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop

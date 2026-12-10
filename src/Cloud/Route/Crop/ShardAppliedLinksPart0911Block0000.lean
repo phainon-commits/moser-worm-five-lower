@@ -6,22 +6,22 @@ set_option maxRecDepth 131072
 set_option maxHeartbeats 0
 def rows : List CropIntegerSnapshot.Entry := [((911,260,0,0),P911L260S0O0.box),((911,260,1,0),P911L260S1O0.box),((911,260,2,0),P911L260S2O0.box),((911,260,3,0),P911L260S3O0.box),((911,260,4,0),P911L260S4O0.box),((911,260,5,0),P911L260S5O0.box),((911,599,0,0),P911L599S0O0.box),((911,599,1,0),P911L599S1O0.box),((911,599,2,0),P911L599S2O0.box),((911,1464,0,0),P911L1464S0O0.box),((911,1464,1,0),P911L1464S1O0.box),((911,1464,2,0),P911L1464S2O0.box),((911,1704,0,0),P911L1704S0O0.box),((911,1704,1,0),P911L1704S1O0.box),((911,1704,3,0),P911L1704S3O0.box),((911,1704,4,0),P911L1704S4O0.box)]
 def source : Ledger := CropIntegerSnapshot.ledger rows
-theorem sourceP911L260S0O0 : source (911,260,0,0) = some P911L260S0O0.box := by decide +kernel
-theorem sourceP911L260S1O0 : source (911,260,1,0) = some P911L260S1O0.box := by decide +kernel
-theorem sourceP911L260S2O0 : source (911,260,2,0) = some P911L260S2O0.box := by decide +kernel
-theorem sourceP911L260S3O0 : source (911,260,3,0) = some P911L260S3O0.box := by decide +kernel
-theorem sourceP911L260S4O0 : source (911,260,4,0) = some P911L260S4O0.box := by decide +kernel
-theorem sourceP911L260S5O0 : source (911,260,5,0) = some P911L260S5O0.box := by decide +kernel
-theorem sourceP911L599S0O0 : source (911,599,0,0) = some P911L599S0O0.box := by decide +kernel
-theorem sourceP911L599S1O0 : source (911,599,1,0) = some P911L599S1O0.box := by decide +kernel
-theorem sourceP911L599S2O0 : source (911,599,2,0) = some P911L599S2O0.box := by decide +kernel
-theorem sourceP911L1464S0O0 : source (911,1464,0,0) = some P911L1464S0O0.box := by decide +kernel
-theorem sourceP911L1464S1O0 : source (911,1464,1,0) = some P911L1464S1O0.box := by decide +kernel
-theorem sourceP911L1464S2O0 : source (911,1464,2,0) = some P911L1464S2O0.box := by decide +kernel
-theorem sourceP911L1704S0O0 : source (911,1704,0,0) = some P911L1704S0O0.box := by decide +kernel
-theorem sourceP911L1704S1O0 : source (911,1704,1,0) = some P911L1704S1O0.box := by decide +kernel
-theorem sourceP911L1704S3O0 : source (911,1704,3,0) = some P911L1704S3O0.box := by decide +kernel
-theorem sourceP911L1704S4O0 : source (911,1704,4,0) = some P911L1704S4O0.box := by decide +kernel
+theorem sourceP911L260S0O0 : source (911,260,0,0) = some P911L260S0O0.box := rfl
+theorem sourceP911L260S1O0 : source (911,260,1,0) = some P911L260S1O0.box := rfl
+theorem sourceP911L260S2O0 : source (911,260,2,0) = some P911L260S2O0.box := rfl
+theorem sourceP911L260S3O0 : source (911,260,3,0) = some P911L260S3O0.box := rfl
+theorem sourceP911L260S4O0 : source (911,260,4,0) = some P911L260S4O0.box := rfl
+theorem sourceP911L260S5O0 : source (911,260,5,0) = some P911L260S5O0.box := rfl
+theorem sourceP911L599S0O0 : source (911,599,0,0) = some P911L599S0O0.box := rfl
+theorem sourceP911L599S1O0 : source (911,599,1,0) = some P911L599S1O0.box := rfl
+theorem sourceP911L599S2O0 : source (911,599,2,0) = some P911L599S2O0.box := rfl
+theorem sourceP911L1464S0O0 : source (911,1464,0,0) = some P911L1464S0O0.box := rfl
+theorem sourceP911L1464S1O0 : source (911,1464,1,0) = some P911L1464S1O0.box := rfl
+theorem sourceP911L1464S2O0 : source (911,1464,2,0) = some P911L1464S2O0.box := rfl
+theorem sourceP911L1704S0O0 : source (911,1704,0,0) = some P911L1704S0O0.box := rfl
+theorem sourceP911L1704S1O0 : source (911,1704,1,0) = some P911L1704S1O0.box := rfl
+theorem sourceP911L1704S3O0 : source (911,1704,3,0) = some P911L1704S3O0.box := rfl
+theorem sourceP911L1704S4O0 : source (911,1704,4,0) = some P911L1704S4O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (911,260,0,0) ∨ k = (911,260,1,0) ∨ k = (911,260,2,0) ∨ k = (911,260,3,0) ∨ k = (911,260,4,0) ∨ k = (911,260,5,0) ∨ k = (911,599,0,0) ∨ k = (911,599,1,0) ∨ k = (911,599,2,0) ∨ k = (911,1464,0,0) ∨ k = (911,1464,1,0) ∨ k = (911,1464,2,0) ∨ k = (911,1704,0,0) ∨ k = (911,1704,1,0) ∨ k = (911,1704,3,0) ∨ k = (911,1704,4,0) := by
   simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
   aesop
