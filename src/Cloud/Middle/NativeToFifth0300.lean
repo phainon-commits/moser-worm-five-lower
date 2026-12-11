@@ -6,9 +6,7 @@ open WormCoverage.Historical.Later FifthStrict
 namespace FifthStrict.CloudMiddle.NativeToFifth0300
 set_option maxRecDepth 131072
 set_option maxHeartbeats 0
-def landed : Array (Later.SourceId × Later.SourceId × Box) := #[
-((300,159,0,0),(300,159,0,0),[(4716158501352293,9432317002704587),(127336279536511924,141484755040568805),(0,7074237752028440),(-5439393586742557,0),(2152720621883097,4305441243766194),(0,5439393586742556),(0,8610882487532388),(-5439393586742557,0),(-2152720621883098,0)])
-]
+def landed : Array (Later.SourceId × Later.SourceId × Box) := CloudMiddle.parseLanded "300,159,0,0,300,159,0,0,4716158501352293,9432317002704587,127336279536511924,141484755040568805,0,7074237752028440,-5439393586742557,0,2152720621883097,4305441243766194,0,5439393586742556,0,8610882487532388,-5439393586742557,0,-2152720621883098,0"
 
 private theorem landed_check : CloudMiddle.checkLandedPart native3View fifth0View 300 landed = true := by native_decide
 theorem landed_exact : ∀ i : Fin landed.size,
