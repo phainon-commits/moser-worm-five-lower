@@ -121,6 +121,21 @@ theorem sourceComplete_of_fast {view : Snapshot} {part : Nat}
     obtain ⟨i, hi, rfl⟩ := Array.mem_iff_getElem.mp (Array.mem_toList_iff.mp hy)
     exact .inr ⟨⟨i, hi⟩, hyx.symm⟩
 
+def parseLanded (s : String) : Array (Later.SourceId × Later.SourceId × Box) :=
+  let rec go (toks : List String) (acc : Array (Later.SourceId × Later.SourceId × Box)) :
+      Array (Later.SourceId × Later.SourceId × Box) :=
+    match toks with
+    | a1::b1::c1::d1::a2::b2::c2::d2::x0::y0::x1::y1::x2::y2::x3::y3::x4::y4::x5::y5::x6::y6::x7::y7::x8::y8::rest =>
+      let e : Later.SourceId × Later.SourceId × Box :=
+        ((a1.toNat!, b1.toNat!, c1.toNat!, d1.toNat!),
+         (a2.toNat!, b2.toNat!, c2.toNat!, d2.toNat!),
+         [(x0.toInt!, y0.toInt!), (x1.toInt!, y1.toInt!), (x2.toInt!, y2.toInt!),
+          (x3.toInt!, y3.toInt!), (x4.toInt!, y4.toInt!), (x5.toInt!, y5.toInt!),
+          (x6.toInt!, y6.toInt!), (x7.toInt!, y7.toInt!), (x8.toInt!, y8.toInt!)])
+      go rest (acc.push e)
+    | _ => acc
+  if s.isEmpty then #[] else go (s.splitOn ",") #[]
+
 end FifthStrict.CloudMiddle
 
 
