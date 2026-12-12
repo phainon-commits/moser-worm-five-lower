@@ -121,7 +121,7 @@ theorem sourceComplete_of_fast {view : Snapshot} {part : Nat}
     obtain ⟨i, hi, rfl⟩ := Array.mem_iff_getElem.mp (Array.mem_toList_iff.mp hy)
     exact .inr ⟨⟨i, hi⟩, hyx.symm⟩
 
-def parseLanded (s : String) : Array (Later.SourceId × Later.SourceId × Box) :=
+opaque parseLanded (s : String) : Array (Later.SourceId × Later.SourceId × Box) :=
   let rec go (toks : List String) (acc : Array (Later.SourceId × Later.SourceId × Box)) :
       Array (Later.SourceId × Later.SourceId × Box) :=
     match toks with

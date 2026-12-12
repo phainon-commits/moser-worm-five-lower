@@ -31285,8 +31285,8 @@
       "name": "Cloud.Middle.SnapshotCoverage",
       "owner": "base",
       "path": "src/Cloud/Middle/SnapshotCoverage.lean",
-      "sha256": "68f1957a539aab5abd2c2018d81d2f23e8333ca6a5d23bce6b7d861eca64c996",
-      "size_bytes": 6523,
+      "sha256": "260f941582638350ab7e5549842589022fb48b5e6a6c67e4d8e3503ca1c2b1b2",
+      "size_bytes": 6526,
       "topo_level": 47
     },
     {
