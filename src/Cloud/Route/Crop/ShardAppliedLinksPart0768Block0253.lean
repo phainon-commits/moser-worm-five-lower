@@ -23,8 +23,9 @@ theorem sourceP768L34626S11O0 : source (768,34626,11,0) = some P768L34626S11O0.b
 theorem sourceP768L34626S24O0 : source (768,34626,24,0) = some P768L34626S24O0.box := rfl
 theorem sourceP768L34626S29O0 : source (768,34626,29,0) = some P768L34626S29O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (768,34624,8,0) ∨ k = (768,34624,12,0) ∨ k = (768,34624,20,0) ∨ k = (768,34624,22,0) ∨ k = (768,34624,23,0) ∨ k = (768,34625,3,0) ∨ k = (768,34625,4,0) ∨ k = (768,34625,8,0) ∨ k = (768,34625,15,0) ∨ k = (768,34625,16,0) ∨ k = (768,34626,6,0) ∨ k = (768,34626,7,0) ∨ k = (768,34626,10,0) ∨ k = (768,34626,11,0) ∨ k = (768,34626,24,0) ∨ k = (768,34626,29,0) := by
-  simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
-  aesop
+  have hk : k ∈ rows.map Prod.fst :=
+    List.mem_map.mpr ⟨(k,b), FifthStrict.CloudRoute.SparseInteger.lookup_mem rows k b h, rfl⟩
+  simpa only [rows, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] using hk
 
 theorem carries (p : Placement) (w : ℂ ≃ᵢ ℂ) (hit : member (nativeCoord p) source) :
     U4 < normArea5 p w ∨ member (nativeCoord p) Target0768.ledger := by

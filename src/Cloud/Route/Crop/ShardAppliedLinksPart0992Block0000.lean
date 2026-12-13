@@ -1,4 +1,5 @@
 import Cloud.Route.Crop.AppliedLinksPart0992Block0000
+import Cloud.Route.SparseInteger
 open MoserWorm WormCoverage WormCoverage.Historical WormCoverage.Historical.Upstream WormCoverage.Historical.Later
 open FifthStrict.CloudRoute.Crop
 namespace FifthStrict.CloudRoute.Crop.ShardAppliedLinksPart0992Block0000
@@ -23,8 +24,9 @@ theorem sourceP992L44S0O0 : source (992,44,0,0) = some P992L44S0O0.box := rfl
 theorem sourceP992L44S4O0 : source (992,44,4,0) = some P992L44S4O0.box := rfl
 theorem sourceP992L44S5O0 : source (992,44,5,0) = some P992L44S5O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (992,29,1,0) ∨ k = (992,29,2,0) ∨ k = (992,29,4,0) ∨ k = (992,29,5,0) ∨ k = (992,29,6,0) ∨ k = (992,29,7,0) ∨ k = (992,29,8,0) ∨ k = (992,29,9,0) ∨ k = (992,29,10,0) ∨ k = (992,29,11,0) ∨ k = (992,29,13,0) ∨ k = (992,29,14,0) ∨ k = (992,29,15,0) ∨ k = (992,44,0,0) ∨ k = (992,44,4,0) ∨ k = (992,44,5,0) := by
-  simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
-  aesop
+  have hk : k ∈ rows.map Prod.fst :=
+    List.mem_map.mpr ⟨(k,b), FifthStrict.CloudRoute.SparseInteger.lookup_mem rows k b h, rfl⟩
+  simpa only [rows, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] using hk
 
 theorem carries (p : Placement) (w : ℂ ≃ᵢ ℂ) (hit : member (nativeCoord p) source) :
     U4 < normArea5 p w ∨ member (nativeCoord p) Target0992.ledger := by

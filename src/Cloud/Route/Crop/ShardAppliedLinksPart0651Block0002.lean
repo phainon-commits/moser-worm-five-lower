@@ -15,8 +15,9 @@ theorem sourceP651L324S5O0 : source (651,324,5,0) = some P651L324S5O0.box := rfl
 theorem sourceP651L324S6O0 : source (651,324,6,0) = some P651L324S6O0.box := rfl
 theorem sourceP651L324S7O0 : source (651,324,7,0) = some P651L324S7O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (651,319,7,0) ∨ k = (651,324,0,0) ∨ k = (651,324,1,0) ∨ k = (651,324,2,0) ∨ k = (651,324,4,0) ∨ k = (651,324,5,0) ∨ k = (651,324,6,0) ∨ k = (651,324,7,0) := by
-  simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
-  aesop
+  have hk : k ∈ rows.map Prod.fst :=
+    List.mem_map.mpr ⟨(k,b), FifthStrict.CloudRoute.SparseInteger.lookup_mem rows k b h, rfl⟩
+  simpa only [rows, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] using hk
 
 theorem carries (p : Placement) (w : ℂ ≃ᵢ ℂ) (hit : member (nativeCoord p) source) :
     U4 < normArea5 p w ∨ member (nativeCoord p) Target0651.ledger := by

@@ -19,8 +19,9 @@ theorem sourceP371L1011S3O0 : source (371,1011,3,0) = some P371L1011S3O0.box := 
 theorem sourceP371L1011S4O0 : source (371,1011,4,0) = some P371L1011S4O0.box := rfl
 theorem sourceP371L1011S5O0 : source (371,1011,5,0) = some P371L1011S5O0.box := rfl
 theorem source_cases (k : Endpoint.Key) (b : Box) (h : source k = some b) : k = (371,517,0,0) ∨ k = (371,517,4,0) ∨ k = (371,517,5,0) ∨ k = (371,542,0,0) ∨ k = (371,542,1,0) ∨ k = (371,542,2,0) ∨ k = (371,542,3,0) ∨ k = (371,1011,0,0) ∨ k = (371,1011,2,0) ∨ k = (371,1011,3,0) ∨ k = (371,1011,4,0) ∨ k = (371,1011,5,0) := by
-  simp [source, CropIntegerSnapshot.ledger, rows, List.findSome?] at h
-  aesop
+  have hk : k ∈ rows.map Prod.fst :=
+    List.mem_map.mpr ⟨(k,b), FifthStrict.CloudRoute.SparseInteger.lookup_mem rows k b h, rfl⟩
+  simpa only [rows, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] using hk
 
 theorem carries (p : Placement) (w : ℂ ≃ᵢ ℂ) (hit : member (nativeCoord p) source) :
     U4 < normArea5 p w ∨ member (nativeCoord p) Target0371.ledger := by
