@@ -14,6 +14,11 @@ import subprocess
 import sys
 import threading
 
+if sys.platform.startswith("linux"):
+    import resource
+else:
+    resource = None
+
 _ACTIVE_PROCS = set()
 _ACTIVE_LOCK = threading.Lock()
 
@@ -100,8 +105,14 @@ def compile_owned(root, work, entries, modules, args, env):
         output.parent.mkdir(parents=True,exist_ok=True)
         log=logs/(name+'.log')
         started=stamp()
-        text=run([args.lean,'-j1','-s','131072','-DmaxHeartbeats=0','-DmaxRecDepth=131072','--root='+str(root/'src'),
-                  '-o',str(output),str(root/m['path'])],root,env,log)
+        print(f"starting Lean {name}", flush=True)
+        try:
+            text=run([args.lean,'-j1','-s','131072','-DmaxHeartbeats=0','-DmaxRecDepth=131072','--root='+str(root/'src'),
+                      '-o',str(output),str(root/m['path'])],root,env,log)
+        finally:
+            if resource is not None and args.jobs == 1:
+                print(f"Lean {name}: cumulative child peak RSS "
+                      f"{resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss} KiB", flush=True)
         insist(output.is_file(), f"Lean returned without creating {name}")
         insist(not re.search(r"uses\s+['`]?sorry\b",text),f"Source has sorry: {name}")
         # Full transitive kernel verification is performed in final_check() via

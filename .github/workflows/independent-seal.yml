@@ -142,6 +142,36 @@ jobs:
           done
           echo 'Disk after cleanup'
           df -h / "$RUNNER_TEMP"
+      - name: Add temporary swap on GitHub-hosted shard
+        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+        run: |
+          if ! (
+            [[ "${GITHUB_ACTIONS:-}" == true && "$(uname -s)" == Linux ]] || exit 1
+            . /etc/os-release
+            [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
+
+            # Keep 48 GiB for restored build objects and 16 GiB for tools and overhead.
+            temp="${RUNNER_TEMP:-}"
+            [[ "$temp" == /* && "$temp" != / && -d "$temp" && ! -L "$temp" && -O "$temp" ]] || exit 1
+            [[ "$(realpath -e -- "$temp")" == "$temp" ]] || exit 1
+            available="$(df -Pk -- "$temp" | awk 'NR == 2 { print $4 }')"
+            [[ "$available" =~ ^[0-9]+$ ]] && (( available >= 80 * 1024 * 1024 )) || exit 1
+
+            umask 077
+            swap="$(mktemp -- "$temp/lean-seal-swap.XXXXXXXX")" || exit 1
+            [[ -f "$swap" && ! -L "$swap" && -O "$swap" ]] || exit 1
+            if ! chmod 0600 -- "$swap" ||
+               ! fallocate -l 16G -- "$swap" ||
+               ! sudo -n mkswap -- "$swap" ||
+               ! sudo -n swapon -- "$swap"; then
+              rm -f -- "$swap"
+              exit 1
+            fi
+            echo 'Added 16 GiB temporary swap for this shard runner'
+            free -k || true
+          ); then
+            echo '::warning::Temporary shard swap unavailable. Continuing with runner defaults.'
+          fi
       - uses: actions/checkout@v4
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
       - uses: ./.github/actions/proof
