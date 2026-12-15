@@ -6,9 +6,22 @@ This source tree provides the unconditional Lean declaration
 `FifthStrict.GlobalStrict.fifth_worm_strict` of type `FifthStrict.mu4 < FifthStrict.mu5`.
 The final source integration discharges the 200 previously pending physical boxes and their
 908 recorded subbox obligations. Part 113 contributes 187 source boxes with 711 obligations;
-part 768 contributes 13 with 197. The declaration and its complete axiom dependencies still
-require the full Ubuntu cold build and independent kernel replay.
-A verified mathematical seal is recorded only when the final workflow writes `seal.json`.
+part 768 contributes 13 with 197.
+
+## Verified Cloud Seal
+
+The full Ubuntu cold build and independent `leanchecker` kernel replay of all **51,748** modules has completed and written `seal.json` (`status: "sealed"`):
+
+- **Theorem**: `FifthStrict.GlobalStrict.fifth_worm_strict : FifthStrict.mu4 < FifthStrict.mu5` (module `GlobalStrict`)
+- **Toolchain**: `Lean 4.33.1` (`x86_64-unknown-linux-gnu`, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) + `leanchecker --verbose GlobalStrict`
+- **Base & shard build run**: [Actions Run #23 (`49235954150`)](https://github.com/phainon-commits/moser-worm-five-lower/actions/runs/49235954150) (`base-1/2/3` + `96/96` leaf shards)
+- **Final join & kernel seal run**: [Actions Run #25 (`49518656365`)](https://github.com/phainon-commits/moser-worm-five-lower/actions/runs/49518656365) at commit `b1f68d71e6b9f457ac0c225285831a26c8624c91`
+- **Axiom dependencies**: 3 standard Lean axioms (`Classical.choice`, `Quot.sound`, `propext`) + 36,206 recognized `native_decide` compiler-trust axioms (0 `sorryAx`, 0 custom axioms)
+- **Checked-in receipts** (`verification/run-49518656365/`):
+  - [`seal.json`](verification/run-49518656365/seal.json)
+  - [`audit-receipt.json`](verification/run-49518656365/audit-receipt.json)
+  - [`provenance.txt`](verification/run-49518656365/provenance.txt)
+  - [`verification-receipts.zip`](verification/run-49518656365/verification-receipts.zip) (untouched Actions artifact archive containing the above plus `final-contract.log`, `final-global-kernel.log`, and `final-kernel.log`; raw `.log` files remain inside the archive to satisfy `check_tree.py`)
 
 The repository includes its frozen build-manifest.json. Validate the checked-in sources before starting any compilation.
 
