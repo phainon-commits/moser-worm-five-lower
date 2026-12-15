@@ -6,15 +6,15 @@ from pathlib import Path
 import shutil
 
 from fetch_seal import OWNERS, SHA, read_lock
-from replay import VOLUME_BYTES, digest, insist, object_paths, owner_name
+from replay import VOLUME_BYTES, digest, insist, object_paths, owner_name, seal_input_manifest
 
 MANIFEST = "1233c3e8ee147721e95672deb9289c87fac40f03eda382dc2a742620bc8aa4c2"
 GIB = 1024**3
 
 
 def validate_receipts(groups, incoming, manifest, *, require_volumes=True):
-    insist(digest(manifest) == MANIFEST, "unexpected manifest bytes")
     doc = json.loads(manifest.read_bytes())
+    insist(seal_input_manifest(doc, digest(manifest)) == MANIFEST, "unexpected input manifest")
     expected = defaultdict(set)
     for module in doc["modules"]:
         expected[owner_name(module["owner"])].add(module["name"])

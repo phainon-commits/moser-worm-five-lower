@@ -47,7 +47,7 @@ def main():
     p.add_argument('--work',type=Path,required=True)
     p.add_argument('--lean',default='lean')
     p.add_argument('--checker',default='leanchecker')
-    p.add_argument('--case',choices=['success','native','conditional','absent-endpoint','missing-module','forbidden-axiom'])
+    p.add_argument('--case',choices=['success','native','private-native','conditional','absent-endpoint','missing-module','forbidden-axiom'])
     a=p.parse_args()
     area=Path(tempfile.mkdtemp(prefix='fixture-',dir=a.work))
     start=datetime.now(UTC).isoformat()
@@ -55,6 +55,8 @@ def main():
     for case,final,okay in [
         ('success','theorem fifth_worm_strict : mu4 < mu5 := by decide',True),
         ('native','theorem fifth_worm_strict : mu4 < mu5 := by native_decide',True),
+        ('private-native','private theorem batchOK : mu4 < mu5 := by native_decide\n'
+                          'theorem fifth_worm_strict : mu4 < mu5 := batchOK',True),
         ('conditional','theorem fifth_worm_strict (h : mu4 < mu5) : mu4 < mu5 := h',False),
         ('absent-endpoint','theorem fifth_worm_strict_of_route (h : mu4 < mu5) : mu4 < mu5 := h',False),
         ('missing-module',None,False),
@@ -106,9 +108,11 @@ def main():
         result=d/'join' if incoming else d/'cloud-work/join'
         assert (result/'audit-receipt.json').is_file()
         assert (result/'seal.json').is_file()==okay
-        if case=='native':
+        if case in ('native','private-native'):
             seal=json.loads((result/'seal.json').read_bytes())
             assert any('._native.native_decide.ax_' in a for a in seal['endpoint']['native_decide_trust'])
+            if case=='private-native':
+                assert any(a.startswith('_private.') for a in seal['endpoint']['native_decide_trust'])
         outcomes[case]=True
     receipt=area/'test-receipt.json'
     receipt.write_text(json.dumps(dict(start=start,end=datetime.now(UTC).isoformat(),

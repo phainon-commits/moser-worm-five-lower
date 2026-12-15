@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 import argparse
 import heapq
+import io
 import json
 import os
 import re
@@ -45,7 +46,7 @@ def object_paths(name):
     path = module_path(name).with_suffix('')
     return [path.with_suffix(suffix).as_posix() for suffix in OBJECT_SUFFIXES]
 
-def run(command, root, env=None, output=None):
+def run(command, root, env=None, output=None, *, failure_log=None):
     proc=subprocess.Popen(command, cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           encoding='utf-8', errors='replace')
     with _ACTIVE_LOCK:
@@ -57,8 +58,34 @@ def run(command, root, env=None, output=None):
             _ACTIVE_PROCS.discard(proc)
     if output:
         output.write_text(stdout,encoding='utf-8')
+    if proc.returncode or failure_log:
+        errors=[]
+        for number,line in enumerate(io.StringIO(stdout),1):
+            if re.search(r"(?:^|:\s+)error:",line):
+                errors.append(f"output line {number}: {line.rstrip()[:2000]}\n")
+                if len(errors)==8:
+                    break
+        if proc.returncode or errors:
+            diagnostic=f"Command exited {proc.returncode}: {command[0]} {command[-1]}"
+            if not proc.returncode:
+                diagnostic+=" (reported error; exit status unchanged)"
+            sections=[diagnostic+'\n']
+            if errors:
+                sections.extend(['First error lines:\n',*errors])
+            if proc.returncode:
+                if len(stdout)<=10000:
+                    sections.append(stdout)
+                else:
+                    sections.extend(['Output start:\n',stdout[:4000],'\nOutput end:\n',stdout[-4000:]])
+            sys.stderr.write(''.join(sections)+'\n')
     if proc.returncode:
-        sys.stderr.write(stdout[-10000:])
+        if failure_log:
+            # A parallel join may observe more than one failed subprocess.
+            try:
+                with failure_log.open('x',encoding='utf-8') as log:
+                    log.write(stdout)
+            except FileExistsError:
+                pass
         raise RuntimeError(f"Command exited {proc.returncode}: {command[0]} {command[-1]}")
     return stdout
 
@@ -108,7 +135,8 @@ def compile_owned(root, work, entries, modules, args, env):
         print(f"starting Lean {name}", flush=True)
         try:
             text=run([args.lean,'-j1','-s','131072','-DmaxHeartbeats=0','-DmaxRecDepth=131072','--root='+str(root/'src'),
-                      '-o',str(output),str(root/m['path'])],root,env,log)
+                      '-o',str(output),str(root/m['path'])],root,env,log,
+                     failure_log=logs/'final-lean-failure.log' if args.stage=='join' else None)
         finally:
             if resource is not None and args.jobs == 1:
                 print(f"Lean {name}: cumulative child peak RSS "
@@ -241,15 +269,49 @@ def restore(directories, work, modules, manifest_sha, budget, fetch=None, volume
         records.update(receipt['modules'])
     return records
 
+# Run 23 objects were built before two join-only proof edits. Accept the
+# old receipts only for this exact source manifest and reproduce the old
+# digest with just those two source records reverted. Join always recompiles.
+SEAL_MANIFEST = 'd20dd81ee7fffabd555a8f73bed8d8c9f8f02f77791a39bdbe327585c06170ff'
+SOURCE_MANIFEST = '1233c3e8ee147721e95672deb9289c87fac40f03eda382dc2a742620bc8aa4c2'
+ORIGINAL_JOIN = {
+    'Cloud.Route.Crop.HashHistoricalAll':
+        (11705, 'bcb2c988ae36391dc4b42c7cbc2d5dc341afe324cddce0d2849f252cebcd4022'),
+    'Cloud.Route.Crop.HistoricalAll':
+        (11648, 'cf870405165cee116871ea90e06950aabda33e09e28ce7f12e63bb3ded9f2c4a'),
+}
+
+
+def seal_input_manifest(document, current):
+    from hashlib import sha256
+
+    def fingerprint(doc):
+        # Preserve the byte representation of the original Windows export.
+        return sha256(dumps(doc).replace('\n', '\r\n').encode('utf-8')).hexdigest()
+
+    insist(current == SEAL_MANIFEST and fingerprint(document) == current,
+           'Unexpected seal source manifest')
+    original = []
+    for record in document['modules']:
+        previous = ORIGINAL_JOIN.get(record['name'])
+        if previous is not None:
+            insist(record['owner'] == 'join', 'Cannot substitute a transferred module')
+            record = dict(record, size_bytes=previous[0], sha256=previous[1])
+        original.append(record)
+    insist(fingerprint(dict(document, modules=original)) == SOURCE_MANIFEST,
+           'Source differs outside the two rebuilt join proofs')
+    return SOURCE_MANIFEST
+
+
 def final_check(root,work,args,env,manifest):
     final=manifest['final']
     insist(final['present'],f"Required final module {FINAL['module']} is absent; Audit cannot seal this build")
     src=work/'CloudSealEndpoint.lean'
     detailed=run([args.checker,'--verbose',final['module']],root,env,work/'logs/final-global-kernel.log')
     print(detailed,flush=True)
-    src.write_text(f"import {final['module']}\n#check {final['theorem']}\n#print axioms {final['theorem']}\n"
+    src.write_text(f"import {final['module']}\n#check {final['theorem']}\nset_option pp.privateNames true in\n#print axioms {final['theorem']}\n"
                    f"theorem cloudSealEndpoint : FifthStrict.mu4 < FifthStrict.mu5 := {final['theorem']}\n"
-                   "#print axioms cloudSealEndpoint\n",encoding='utf-8')
+                   "set_option pp.privateNames true in\n#print axioms cloudSealEndpoint\n",encoding='utf-8')
     output=work/'lib/CloudSealEndpoint.olean'
     log=work/'logs/final-contract.log'
     text=run([args.lean,'-j1','-DmaxHeartbeats=0','--root='+str(work),'-o',str(output),str(src)],root,env,log)
@@ -287,8 +349,12 @@ def stage(args,root,doc,manifest_sha):
         return (args.incoming/('proof-'+name)) if args.incoming else root.parent/'cloud-work'/name/'out'
     def fetch(o, filename, dest):
         run(['node',str(root/'artifact.mjs'),'download',owner_name(o),filename,str(dest)],root,env)
+    input_sha=manifest_sha
+    if owner=='join' and args.incoming and manifest_sha==SEAL_MANIFEST:
+        input_sha=seal_input_manifest(doc,manifest_sha)
+        print(f"Validated source run manifest {input_sha}", flush=True)
     prior=restore([(work/'incoming'/owner_name(o) if args.remote else transferred(o),o) for o in inbound],
-                  work,modules,manifest_sha,args.max_download_bytes,fetch if args.remote else None,args.volume_bytes)
+                  work,modules,input_sha,args.max_download_bytes,fetch if args.remote else None,args.volume_bytes)
     if owner=='base-1':
         entries=[m for m in doc['modules'] if m['owner']=='base' and m['topo_level']<=BASE_SPLIT_LEVEL]
     elif owner=='base-2':
@@ -313,6 +379,8 @@ def stage(args,root,doc,manifest_sha):
     if doc['audit_module']:
         # The module was independently replayed as part of join. Its status is separate.
         print(f"Audit module checked: {doc['audit_module']}",flush=True)
+    if input_sha!=manifest_sha:
+        receipt['input_manifest']=input_sha
     put_json(work/'audit-receipt.json',dict(receipt, status='kernel-replayed', count=len(modules)))
     endpoint=final_check(root,work,args,env,doc)
     put_json(work/'seal.json',dict(receipt,status='sealed',count=len(modules),endpoint=endpoint))

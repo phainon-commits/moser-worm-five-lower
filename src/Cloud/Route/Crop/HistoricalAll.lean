@@ -136,9 +136,8 @@ theorem all_good : CloudAdaptive.Good mixedView stationaryView ids := by
   apply CloudAdaptive.good_append HistoricalGroup0063.good
   exact CloudAdaptive.good_nil _ _
 theorem carries : SemanticRoute.Carries mixedView.lookup stationaryView.lookup := by
-  apply CloudAdaptive.all_parts ids all_good
-  rw [ids_range]
-  congr 1
-  decide +kernel
+  exact CloudAdaptive.all_parts ids all_good
+    (ids_range.trans (congrArg List.range
+      (show 1024 = mixedView.shardRows.size by decide +kernel)))
 #print axioms carries
 end FifthStrict.CloudRoute.Crop.HistoricalAll
