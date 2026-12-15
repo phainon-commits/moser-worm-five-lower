@@ -4,19 +4,20 @@ on:
   workflow_dispatch:
     inputs:
       jobs_per_runner:
-        description: Lean processes per 16 GB runner
+        description: Lean processes on the seal runner
         required: true
         type: choice
-        default: "2"
-        options: ["1", "2", "3", "4"]
+        default: "1"
+        options: ["1"]
       max_object_bytes:
-        description: Maximum expanded input object bytes
-        default: "17179869184"
+        description: Exact expanded object bytes for run 23
+        default: "53793442336"
         required: true
         type: string
 
 permissions:
   contents: read
+  actions: read
 
 env:
   MAX_OBJECT_BYTES: ${{ inputs.max_object_bytes }}
@@ -27,12 +28,9 @@ defaults:
     shell: bash
 
 jobs:
-  base-1:
+  seal:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
-    outputs:
-      shards: ${{ steps.plan.outputs.shards }}
-      count: ${{ steps.plan.outputs.count }}
     steps:
       - name: Free disk on the GitHub-hosted Ubuntu runner
         if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
@@ -50,112 +48,43 @@ jobs:
           echo 'Disk after cleanup'
           df -h / "$RUNNER_TEMP"
       - uses: actions/checkout@v4
-      - name: Validate source manifest and runner
-        id: plan
+        with:
+          persist-credentials: false
+      - name: Verify source, single process and disk capacity
         run: |
+          test "$LEAN_JOBS" = 1
+          test "$MAX_OBJECT_BYTES" = 53793442336
           test "$(nproc)" -ge 4
           awk '/^MemTotal:/ { exit !($2 >= 14336000) }' /proc/meminfo
           python3 -B check_tree.py
-          plan="$(python3 -B replay.py plan)"
-          echo "$plan"
-          echo "shards=$(jq -c '.shards' <<< "$plan")" >> "$GITHUB_OUTPUT"
-          echo "count=$(jq '.shards | length' <<< "$plan")" >> "$GITHUB_OUTPUT"
-      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
-      - uses: ./.github/actions/proof
-        with:
-          stage: base-1
-
-  base-2:
-    needs: base-1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 350
-    steps:
-      - name: Free disk on the GitHub-hosted Ubuntu runner
-        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+          echo "200bb192a08a18dd0d54da031df958c4fda816e124e137ec9607c0f111586e54  seal-inputs.json" | sha256sum -c -
+          # Reserve room for the compressed downloads, staging and dependencies.
+          free_bytes="$(df -B1 --output=avail . | tail -1)"
+          (( free_bytes >= MAX_OBJECT_BYTES + 13644439792 + 20 * 1024**3 ))
+      - name: Restore locked artifacts from run 49235954150
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          test "${GITHUB_ACTIONS:-}" = true
-          . /etc/os-release
-          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
-          echo 'Disk before cleanup'
-          df -h / "$RUNNER_TEMP"
-          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
-            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
-              sudo rm -rf --one-file-system -- "$path"
-            fi
-          done
-          echo 'Disk after cleanup'
-          df -h / "$RUNNER_TEMP"
-      - uses: actions/checkout@v4
-      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
-      - uses: ./.github/actions/proof
-        with:
-          stage: base-2
-
-  base-3:
-    needs: base-2
-    runs-on: ubuntu-24.04
-    timeout-minutes: 350
-    steps:
-      - name: Free disk on the GitHub-hosted Ubuntu runner
-        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+          python3 -B fetch_seal.py --lock seal-inputs.json --incoming "$RUNNER_TEMP/proof-inputs"
+      - name: Verify all 97 receipts before extraction
         run: |
-          test "${GITHUB_ACTIONS:-}" = true
-          . /etc/os-release
-          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
-          echo 'Disk before cleanup'
+          python3 -B check_seal_inputs.py --incoming "$RUNNER_TEMP/proof-inputs" --limit "$MAX_OBJECT_BYTES"
           df -h / "$RUNNER_TEMP"
-          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
-            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
-              sudo rm -rf --one-file-system -- "$path"
-            fi
-          done
-          echo 'Disk after cleanup'
-          df -h / "$RUNNER_TEMP"
-      - uses: actions/checkout@v4
-      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
-      - uses: ./.github/actions/proof
-        with:
-          stage: base-3
-
-  shards:
-    needs: [base-1, base-2, base-3]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        k: ${{ fromJSON(needs.base-1.outputs.shards) }}
-    steps:
-      - name: Free disk on the GitHub-hosted Ubuntu runner
-        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
-        run: |
-          test "${GITHUB_ACTIONS:-}" = true
-          . /etc/os-release
-          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
-          echo 'Disk before cleanup'
-          df -h / "$RUNNER_TEMP"
-          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
-            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
-              sudo rm -rf --one-file-system -- "$path"
-            fi
-          done
-          echo 'Disk after cleanup'
-          df -h / "$RUNNER_TEMP"
-      - name: Add temporary swap on GitHub-hosted shard
+      - name: Add temporary swap on GitHub-hosted seal runner
         if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
         run: |
           if ! (
+            [[ "$MAX_OBJECT_BYTES" == "53793442336" ]] || exit 1
             [[ "${GITHUB_ACTIONS:-}" == true && "$(uname -s)" == Linux ]] || exit 1
             . /etc/os-release
             [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
 
-            # Keep 48 GiB for restored build objects and 16 GiB for tools and overhead.
+            # Inputs are staged. Keep the full expanded size and 20 GiB for tools and join outputs.
             temp="${RUNNER_TEMP:-}"
             [[ "$temp" == /* && "$temp" != / && -d "$temp" && ! -L "$temp" && -O "$temp" ]] || exit 1
             [[ "$(realpath -e -- "$temp")" == "$temp" ]] || exit 1
             available="$(df -Pk -- "$temp" | awk 'NR == 2 { print $4 }')"
-            [[ "$available" =~ ^[0-9]+$ ]] && (( available >= 80 * 1024 * 1024 )) || exit 1
+            [[ "$available" =~ ^[0-9]+$ ]] && (( available * 1024 >= MAX_OBJECT_BYTES + 36 * 1024**3 )) || exit 1
 
             umask 077
             swap="$(mktemp -- "$temp/lean-seal-swap.XXXXXXXX")" || exit 1
@@ -167,50 +96,36 @@ jobs:
               rm -f -- "$swap"
               exit 1
             fi
-            echo 'Added 16 GiB temporary swap for this shard runner'
+            echo 'Added 16 GiB temporary swap for the seal runner'
             free -k || true
           ); then
-            echo '::warning::Temporary shard swap unavailable. Continuing with runner defaults.'
+            echo '::warning::Temporary seal swap unavailable. Continuing with runner defaults.'
           fi
-      - uses: actions/checkout@v4
-      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
-      - uses: ./.github/actions/proof
-        with:
-          stage: leaves
-          shard: ${{ matrix.k }}/${{ needs.base-1.outputs.count }}
-
-  seal:
-    needs: [base-1, base-2, base-3, shards]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 350
-    steps:
-      - name: Free disk on the GitHub-hosted Ubuntu runner
-        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+      - name: Compile the join and run both kernel checks
         run: |
-          test "${GITHUB_ACTIONS:-}" = true
-          . /etc/os-release
-          [[ "$ID" == ubuntu && "$VERSION_ID" == 24.04 ]] || exit 1
-          echo 'Disk before cleanup'
-          df -h / "$RUNNER_TEMP"
-          for path in /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; do
-            if [[ -d "$path" && ! -L "$path" && "$(realpath -e -- "$path")" == "$path" ]]; then
-              sudo rm -rf --one-file-system -- "$path"
+          work="$RUNNER_TEMP/cloud-work"
+          bash bootstrap.sh "$work" final --work "$work/join" --jobs "$LEAN_JOBS" \
+            --incoming "$RUNNER_TEMP/proof-inputs" --max-download-bytes "$MAX_OBJECT_BYTES"
+          test -s "$work/join/audit-receipt.json"
+          test -s "$work/join/seal.json"
+      - name: Stage verification receipts and available diagnostics
+        if: always()
+        run: |
+          join="$RUNNER_TEMP/cloud-work/join"
+          dest="$RUNNER_TEMP/seal-reports"
+          mkdir "$dest"
+          printf 'source_run=49235954150\nseal_commit=%s\nmax_object_bytes=%s\n' \
+            "$GITHUB_SHA" "$MAX_OBJECT_BYTES" > "$dest/provenance.txt"
+          for report in "$join/audit-receipt.json" "$join/seal.json" "$join"/logs/final-*.log; do
+            if [[ -f "$report" && ! -L "$report" ]]; then
+              cp -- "$report" "$dest/"
             fi
           done
-          echo 'Disk after cleanup'
-          df -h / "$RUNNER_TEMP"
-      - uses: actions/checkout@v4
-      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @actions/artifact@4.0.0
-      - uses: ./.github/actions/proof
-        with:
-          stage: final
+          ls -lh "$dest"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: verification-receipts
-          path: |
-            ../cloud-work/join/audit-receipt.json
-            ../cloud-work/join/seal.json
-            ../cloud-work/join/logs/final-*.log
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/seal-reports
+          if-no-files-found: error
           retention-days: 7
